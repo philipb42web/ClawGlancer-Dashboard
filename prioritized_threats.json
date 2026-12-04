@@ -1,32 +1,44 @@
 [
   {
-    "cve_id": "CVE-2024-36401",
-    "published": "2024-07-01T16:15:04.120",
-    "last_modified": "2026-11-30T19:14:34.723",
+    "cve_id": "CVE-2026-111497",
+    "published": "2026-10-22T14:17:37.190",
+    "last_modified": "2026-12-03T21:17:53.297",
     "cvss_v3": 9.8,
     "severity": "CRITICAL",
     "affected": [],
-    "summary": "GeoServer is an open source server that allows users to share and edit geospatial data. Prior to versions 2.22.6, 2.23.6, 2.24.4, and 2.25.2, multiple OGC request parameters allow Remote Code Execution (RCE) by unauthenticated users through specially crafted input against a default GeoServer installation due to unsafely evaluating property names as XPath expressions.\n\nThe GeoTools library API that GeoServer calls evaluates property/attribute names for feature types in a way that unsafely passes them to the commons-jxpath library which can execute arbitrary code when evaluating XPath expressions. This XPath evaluation is intended to be used only by complex feature types (i.e., Application Schema data stores) but is incorrectly being applied to simple feature types as well which makes this vulnerability apply to **ALL** GeoServer instances. No public PoC is provided but this vulnerability has been confirmed to be exploitable through WFS GetFeature, WFS GetPropertyValue, WMS GetMap, WMS GetFeatureInfo, WMS GetLegendGraphic and WPS Execute requests. This vulnerability can lead to executing arbitrary code.\n\nVersions 2.22.6, 2.23.6, 2.24.4, and 2.25.2 contain a patch for the issue. A workaround exists by removing the `gt-complex-x.y.jar` file from the GeoServer where `x.y` is the GeoTools version (e.g., `gt-complex-31.1.jar` if running GeoServer 2.25.1). This will remove the vulnerable code from GeoServer but may break some GeoServer functionality or prevent GeoServer from deploying if the gt-complex module is needed.",
+    "summary": "A buffer overflow vulnerability in the Brotli decoder (c/dec/decode.c) in Google Brotli versions 1.0.3 through 1.2.0 on all platforms allows a remote unauthenticated attacker to corrupt adjacent decoder state memory, disclose sensitive memory contents, cause a denial of service, or potentially execute arbitrary code using a crafted Brotli-compressed stream.\n\n\n\n\n\nUsers need to update any Brotli libraries or binaries between 1.0.3 through 1.2.0 to the latest available version: 1.0.10 or 1.1.1 or 1.2.1.",
     "references": [
-      "https://github.com/Warxim/CVE-2022-41852?tab=readme-ov-file#workaround-for-cve-2022-41852",
-      "https://github.com/geoserver/geoserver/security/advisories/GHSA-6jj6-gm7p-fcvv",
-      "https://github.com/geotools/geotools/pull/4797",
-      "https://github.com/geotools/geotools/security/advisories/GHSA-w3pj-wh35-fq8w",
-      "https://osgeo-org.atlassian.net/browse/GEOT-7587",
-      "https://github.com/Warxim/CVE-2022-41852?tab=readme-ov-file#workaround-for-cve-2022-41852",
-      "https://github.com/geoserver/geoserver/security/advisories/GHSA-6jj6-gm7p-fcvv",
-      "https://github.com/geotools/geotools/pull/4797",
-      "https://github.com/geotools/geotools/security/advisories/GHSA-w3pj-wh35-fq8w",
-      "https://osgeo-org.atlassian.net/browse/GEOT-7587",
-      "https://www.vicarius.io/vsociety/posts/geoserver-rce-cve-2024-36401",
-      "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-36401"
+      "https://github.com/andybalholm/brotli/releases/tag/v1.2.7",
+      "https://nodejs.org/en/blog/vulnerability/october-2026-security-releases#nodejs-brotli-decoder-out-of-bounds-write-permits-remote-code-execution-cve-2026-111497---high",
+      "http://www.openwall.com/lists/oss-security/2026/10/23/25",
+      "http://www.openwall.com/lists/oss-security/2026/10/24/6",
+      "http://www.openwall.com/lists/oss-security/2026/10/26/12",
+      "http://www.openwall.com/lists/oss-security/2026/10/26/13",
+      "http://www.openwall.com/lists/oss-security/2026/10/26/16",
+      "http://www.openwall.com/lists/oss-security/2026/11/03/2",
+      "https://broccoli2shell.com",
+      "https://github.com/advisories/GHSA-9v8h-qqgm-4m35",
+      "https://github.com/dotnet/announcements/issues/494",
+      "https://github.com/google/brotli/releases/tag/v1.0.10",
+      "https://github.com/google/brotli/releases/tag/v1.1.1",
+      "https://github.com/google/brotli/releases/tag/v1.2.1",
+      "https://lists.debian.org/debian-lts-announce/2026/10/msg00049.html",
+      "https://patchtheplanet.org/brotli",
+      "https://www.aikido.dev/blog/node2shell-nodejs-brotli-rce-cve-2026-111497",
+      "https://cert-portal.siemens.com/productcert/html/ssa-045512.html",
+      "https://cert-portal.siemens.com/productcert/html/ssa-242944.html",
+      "https://cert-portal.siemens.com/productcert/html/ssa-443410.html",
+      "https://cert-portal.siemens.com/productcert/html/ssa-678870.html",
+      "https://cert-portal.siemens.com/productcert/html/ssa-898633.html",
+      "https://ellio.tech/en/blog/node2shell-cve-2026-111497-rce-on-stock-nodejs-builds/",
+      "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-111497"
     ],
     "source": "NVD",
     "cisa_kev": true,
     "ransomware_campaign": false,
     "pre_auth": true,
     "weaponized": true,
-    "epss": 99.8,
+    "epss": 100.0,
     "epss_percentile": 100.0,
     "score_breakdown": {
       "base_cvss": 49.0,
@@ -37,8 +49,8 @@
           "points": 30
         },
         {
-          "signal": "Tag: poc",
-          "points": 20
+          "signal": "Tag: dos",
+          "points": 3
         },
         {
           "signal": "Pre-Auth Remote Execution",
@@ -53,7 +65,7 @@
           "points": 40
         },
         {
-          "signal": "High EPSS (99.8%)",
+          "signal": "High EPSS (100.0%)",
           "points": 25
         }
       ]
@@ -61,21 +73,21 @@
     "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
     "tags": [
       "cisa_kev",
+      "dos",
       "in_the_wild",
-      "poc",
       "pre_auth",
       "rce",
       "weaponized"
     ],
-    "intel_score": 224.0,
+    "intel_score": 207.0,
     "reasons": [
       "recently modified (last 48h)",
       "rce+30",
-      "poc+20",
+      "dos+3",
       "Pre-Auth Remote Execution (+25)",
       "Weaponized Exploit / Public PoC verified (+25)",
       "CISA KEV active exploitation (+40)",
-      "High EPSS exploit prob 99.8% (+25)"
+      "High EPSS exploit prob 100.0% (+25)"
     ]
   },
   {
@@ -97,8 +109,8 @@
     "ransomware_campaign": false,
     "pre_auth": true,
     "weaponized": true,
-    "epss": 6.5,
-    "epss_percentile": 93.9,
+    "epss": 55.3,
+    "epss_percentile": 99.1,
     "score_breakdown": {
       "base_cvss": 49.0,
       "freshness": 10,
@@ -118,6 +130,10 @@
         {
           "signal": "CISA KEV Active Exploit",
           "points": 40
+        },
+        {
+          "signal": "High EPSS (55.3%)",
+          "points": 25
         }
       ]
     },
@@ -129,13 +145,73 @@
       "rce",
       "weaponized"
     ],
-    "intel_score": 179.0,
+    "intel_score": 204.0,
     "reasons": [
       "recently modified (last 48h)",
       "rce+30",
       "Pre-Auth Remote Execution (+25)",
       "Weaponized Exploit / Public PoC verified (+25)",
-      "CISA KEV active exploitation (+40)"
+      "CISA KEV active exploitation (+40)",
+      "High EPSS exploit prob 55.3% (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-48356",
+    "published": "2026-07-14T20:17:08.437",
+    "last_modified": "2026-12-03T21:18:14.100",
+    "cvss_v3": 9.3,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "Adobe Commerce is affected by an Unrestricted Upload of File with Dangerous Type vulnerability that could result in arbitrary code execution in the context of the current user, potentially gaining elevated access or control over the victim's account or session. Exploitation of this issue requires user interaction in that a victim must visit a maliciously crafted URL or interact with a compromised web page. Scope is changed.",
+    "references": [
+      "https://helpx.adobe.com/security/products/magento/apsb26-73.html",
+      "https://sansec.io/research/magento-cms-block-loader-deepveindrilling#indicators-of-compromise",
+      "https://sansec.io/research/polyshell-mass-attack-wave",
+      "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-48356"
+    ],
+    "source": "NVD",
+    "cisa_kev": true,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 81.6,
+    "epss_percentile": 99.6,
+    "score_breakdown": {
+      "base_cvss": 46.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: rce",
+          "points": 30
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        },
+        {
+          "signal": "CISA KEV Active Exploit",
+          "points": 40
+        },
+        {
+          "signal": "High EPSS (81.6%)",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:N",
+    "tags": [
+      "cisa_kev",
+      "in_the_wild",
+      "pre_auth",
+      "rce"
+    ],
+    "intel_score": 176.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "rce+30",
+      "Pre-Auth Remote Execution (+25)",
+      "CISA KEV active exploitation (+40)",
+      "High EPSS exploit prob 81.6% (+25)"
     ]
   },
   {
@@ -201,7 +277,7 @@
   {
     "cve_id": "CVE-2026-133469",
     "published": "2026-11-23T17:17:31.780",
-    "last_modified": "2026-12-01T20:18:24.463",
+    "last_modified": "2026-12-03T20:17:36.720",
     "cvss_v3": 9.8,
     "severity": "CRITICAL",
     "affected": [],
@@ -275,7 +351,7 @@
     "pre_auth": false,
     "weaponized": false,
     "epss": 0.4,
-    "epss_percentile": 34.5,
+    "epss_percentile": 34.6,
     "score_breakdown": {
       "base_cvss": 39.0,
       "freshness": 10,
@@ -315,26 +391,25 @@
     ]
   },
   {
-    "cve_id": "CVE-2023-35042",
-    "published": "2023-06-12T15:15:09.820",
-    "last_modified": "2026-11-30T19:14:34.723",
+    "cve_id": "CVE-2026-82489",
+    "published": "2026-11-25T15:17:52.040",
+    "last_modified": "2026-12-01T17:17:43.710",
     "cvss_v3": 9.8,
     "severity": "CRITICAL",
     "affected": [],
-    "summary": "GeoServer 2, in some configurations, allows remote attackers to execute arbitrary code via java.lang.Runtime.getRuntime().exec in wps:LiteralData within a wps:Execute request, as exploited in the wild in June 2023. NOTE: the vendor states that they are unable to reproduce this in any version.",
+    "summary": "openIMIS before 2026-10 contains an unauthenticated remote code execution vulnerability in the report module (openimis-be-report_py) where the /api/report/reportbro/preview endpoint evaluates printIf expressions server-side using simpleeval with an insufficient name-prefix blocklist. An attacker can craft an expression that reaches sys.modules['os'] via datetime.sys to execute arbitrary operating-system commands as root, and can also exploit the same endpoint's key parameter for unauthenticated arbitrary file read, enabling full host compromise including exposure of database credentials and JWT signing keys.",
     "references": [
-      "https://docs.geoserver.org/stable/en/user/services/wps/operations.html#execute",
-      "https://isc.sans.edu/diary/29936",
-      "https://docs.geoserver.org/stable/en/user/services/wps/operations.html#execute",
-      "https://isc.sans.edu/diary/29936"
+      "https://codeant.ai/security-research/cve-2026-82489-openimis-reportbro-preview-rce",
+      "https://openimis.atlassian.net/wiki/spaces/OP/pages/5166989313/Release+2026-10",
+      "https://www.vulncheck.com/advisories/openimis-2026-10-report-module-unauthenticated-rce-via-reportbro-preview"
     ],
     "source": "NVD",
     "cisa_kev": false,
     "ransomware_campaign": false,
     "pre_auth": true,
-    "weaponized": false,
-    "epss": 44.8,
-    "epss_percentile": 98.8,
+    "weaponized": true,
+    "epss": 1.4,
+    "epss_percentile": 73.0,
     "score_breakdown": {
       "base_cvss": 49.0,
       "freshness": 10,
@@ -344,60 +419,69 @@
           "points": 30
         },
         {
-          "signal": "Tag: in_the_wild",
-          "points": 35
+          "signal": "Tag: path_traversal",
+          "points": 15
+        },
+        {
+          "signal": "Tag: file_write",
+          "points": 15
         },
         {
           "signal": "Pre-Auth Remote Execution",
           "points": 25
         },
         {
-          "signal": "Moderate EPSS (44.8%)",
-          "points": 10
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
         }
       ]
     },
     "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
     "tags": [
-      "in_the_wild",
+      "file_write",
+      "path_traversal",
       "pre_auth",
-      "rce"
+      "rce",
+      "weaponized"
     ],
-    "intel_score": 159.0,
+    "intel_score": 169.0,
     "reasons": [
       "recently modified (last 48h)",
       "rce+30",
-      "in_the_wild+35",
+      "path_traversal+15",
+      "file_write+15",
       "Pre-Auth Remote Execution (+25)",
-      "Moderate EPSS prob 44.8% (+10)"
+      "Weaponized Exploit / Public PoC verified (+25)"
     ]
   },
   {
-    "cve_id": "CVE-2026-124283",
-    "published": "2026-11-24T03:17:07.440",
-    "last_modified": "2026-11-30T14:18:08.987",
-    "cvss_v3": 9.8,
-    "severity": "CRITICAL",
+    "cve_id": "CVE-2026-77230",
+    "published": "2026-11-25T19:17:39.077",
+    "last_modified": "2026-12-03T21:20:33.313",
+    "cvss_v3": 8.1,
+    "severity": "HIGH",
     "affected": [],
-    "summary": "Deserialization of Untrusted Data vulnerability in ash-project ash allows an unauthenticated attacker to execute arbitrary code or inject SQL through a forged keyset pagination cursor.\n\nAsh.Page.Keyset.filter/4 in lib/ash/page/keyset.ex decodes the client-supplied page[:after] or page[:before] cursor from Erlang external term format and rejects decoded expressions with Ash.Expr.expr?/1. That check does not examine the fields of a struct. The cast of each value against the type of its sort field accepts structs for the :ci_string, :map, :struct and :term types. A struct in the cursor value for such a sort field therefore reaches the data layer. With AshPostgres, the read passes such a struct to inspect/1, which runs the Inspect implementation of the struct module that the attacker selected. A chain of struct modules from ecto and db_connection then calls a function that the cursor names, which permits OS command execution. An %Ash.Query.Function.Fragment{} inside an %Ash.CiString{} value is written into the SQL query as raw text.\n\nThis issue affects ash: from 3.31.3 before 3.38.0.",
+    "summary": "Camunda 8.8.0 before 8.8.47, 8.9.0 before 8.9.29, 8.10.0 before 8.10.10, and 8.11.0-alpha1 contain an insecure deserialization vulnerability in the persistent web session feature, which stores session attributes as Java-serialized data in secondary storage and deserializes them via an ObjectInputStream without an ObjectInputFilter. Attackers with write access to the web session index, such as an unauthenticated Elasticsearch cluster deployed via Camunda's docker-compose files, can plant a crafted serialized object and trigger deserialization by presenting a matching session cookie, which combined with a gadget chain like the bundled Commons Collections 3.1-RC1 library can lead to code execution as the Camunda service account.",
     "references": [
-      "https://cna.erlef.org/cves/CVE-2026-124283.html",
-      "https://cna.erlef.org/cves/CVE-2026-67579.html",
-      "https://github.com/ash-project/ash/commit/8da3fe514975ac93682f8377c5439baefaf50bad",
-      "https://github.com/ash-project/ash/commit/91874dd5435bc0ffebd8a254acfa573b39b74520",
-      "https://github.com/ash-project/ash/security/advisories/GHSA-m5v6-3qwf-6w9r",
-      "https://osv.dev/vulnerability/EEF-CVE-2026-124283",
-      "https://github.com/ash-project/ash/security/advisories/GHSA-m5v6-3qwf-6w9r"
+      "https://codeant.ai/security-research/cve-2026-77224-camunda-external-task-client-xxe",
+      "https://github.com/camunda/camunda/commit/5870c91d4ec8c2dae96db60f3261daed2273baf2",
+      "https://github.com/camunda/camunda/commit/82b490cd41a685118b63a378d8963334711b7d8d",
+      "https://github.com/camunda/camunda/commit/aaf0498ec37dc9b43dbbab2616f3bf5303f911ce",
+      "https://github.com/camunda/camunda/commit/fc363d6d0fc7999463f23d98700b292af1737916",
+      "https://github.com/camunda/camunda/releases/tag/8.10.10",
+      "https://github.com/camunda/camunda/releases/tag/8.8.47",
+      "https://github.com/camunda/camunda/releases/tag/8.9.29",
+      "https://www.vulncheck.com/advisories/camunda-8-insecure-deserialization-via-web-session-storage"
     ],
     "source": "NVD",
     "cisa_kev": false,
     "ransomware_campaign": false,
     "pre_auth": true,
-    "weaponized": false,
-    "epss": 4.9,
-    "epss_percentile": 92.3,
+    "weaponized": true,
+    "epss": 1.9,
+    "epss_percentile": 80.0,
     "score_breakdown": {
-      "base_cvss": 49.0,
+      "base_cvss": 40.5,
       "freshness": 10,
       "components": [
         {
@@ -409,29 +493,29 @@
           "points": 20
         },
         {
-          "signal": "Tag: command_injection",
-          "points": 18
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
         },
         {
-          "signal": "Pre-Auth Remote Execution",
+          "signal": "Verified Weaponized Exploit",
           "points": 25
         }
       ]
     },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
     "tags": [
-      "command_injection",
       "deserialization",
       "pre_auth",
-      "rce"
+      "rce",
+      "weaponized"
     ],
-    "intel_score": 152.0,
+    "intel_score": 150.5,
     "reasons": [
       "recently modified (last 48h)",
       "rce+30",
       "deserialization+20",
-      "command_injection+18",
-      "Pre-Auth Remote Execution (+25)"
+      "Pre-Auth Remote Execution (+25)",
+      "Weaponized Exploit / Public PoC verified (+25)"
     ]
   },
   {
@@ -533,7 +617,7 @@
     "pre_auth": true,
     "weaponized": true,
     "epss": 0.6,
-    "epss_percentile": 48.9,
+    "epss_percentile": 49.0,
     "score_breakdown": {
       "base_cvss": 37.5,
       "freshness": 10,
@@ -590,7 +674,7 @@
     "pre_auth": true,
     "weaponized": true,
     "epss": 0.7,
-    "epss_percentile": 53.0,
+    "epss_percentile": 53.1,
     "score_breakdown": {
       "base_cvss": 37.5,
       "freshness": 10,
@@ -693,7 +777,7 @@
   {
     "cve_id": "CVE-2026-133323",
     "published": "2026-11-19T17:18:52.880",
-    "last_modified": "2026-12-01T20:18:23.883",
+    "last_modified": "2026-12-03T21:17:58.523",
     "cvss_v3": 10.0,
     "severity": "CRITICAL",
     "affected": [],
@@ -744,60 +828,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-135796",
-    "published": "2026-11-24T19:18:14.430",
-    "last_modified": "2026-11-30T20:17:47.283",
-    "cvss_v3": 9.9,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "A vulnerability was determined in Volans NGFW Next-Generation Firewall r5.1. This issue affects the function exec/system of the file modules/assets/port_serve_scan.mds of the component Web Management UI. This manipulation of the argument task_name/where/path causes os command injection. Remote exploitation of the attack is possible. The exploit has been publicly disclosed and may be utilized. The vendor was contacted early about this disclosure but did not respond in any way.",
-    "references": [
-      "https://github.com/nenghun/IoT/blob/main/Volans%20NGFW%20(nf51)/RCE/RCE.md",
-      "https://vuldb.com/cve/CVE-2026-135796",
-      "https://vuldb.com/submit/1055816",
-      "https://vuldb.com/vuln/442766",
-      "https://vuldb.com/vuln/442766/cti"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 2.5,
-    "epss_percentile": 85.5,
-    "score_breakdown": {
-      "base_cvss": 49.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: edge_perimeter",
-          "points": 35
-        },
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Tag: command_injection",
-          "points": 18
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-    "tags": [
-      "command_injection",
-      "edge_perimeter",
-      "rce"
-    ],
-    "intel_score": 142.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "edge_perimeter+35",
-      "rce+30",
-      "command_injection+18"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-103406",
     "published": "2026-10-28T17:17:25.830",
     "last_modified": "2026-12-01T20:17:43.990",
@@ -815,7 +845,7 @@
     "pre_auth": true,
     "weaponized": false,
     "epss": 1.8,
-    "epss_percentile": 79.4,
+    "epss_percentile": 79.5,
     "score_breakdown": {
       "base_cvss": 49.0,
       "freshness": 10,
@@ -847,58 +877,6 @@
       "command_injection+18",
       "Pre-Auth Remote Execution (+25)",
       "CISA KEV active exploitation (+40)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2025-58360",
-    "published": "2025-11-25T21:15:56.363",
-    "last_modified": "2026-11-30T19:14:34.723",
-    "cvss_v3": 8.2,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "GeoServer is an open source server that allows users to share and edit geospatial data. From version 2.26.0 to before 2.26.2 and before 2.25.6, an XML External Entity (XXE) vulnerability was identified. The application accepts XML input through a specific endpoint /geoserver/wms operation GetMap. However, this input is not sufficiently sanitized or restricted, allowing an attacker to define external entities within the XML request. This issue has been patched in GeoServer 2.25.6, GeoServer 2.26.3, and GeoServer 2.27.0.",
-    "references": [
-      "https://github.com/geoserver/geoserver/security/advisories/GHSA-fjf5-xgmq-5525",
-      "https://osgeo-org.atlassian.net/browse/GEOS-11682",
-      "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-58360"
-    ],
-    "source": "NVD",
-    "cisa_kev": true,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": true,
-    "epss": 61.2,
-    "epss_percentile": 99.2,
-    "score_breakdown": {
-      "base_cvss": 41.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Verified Weaponized Exploit",
-          "points": 25
-        },
-        {
-          "signal": "CISA KEV Active Exploit",
-          "points": 40
-        },
-        {
-          "signal": "High EPSS (61.2%)",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:L",
-    "tags": [
-      "cisa_kev",
-      "in_the_wild",
-      "weaponized"
-    ],
-    "intel_score": 141.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "Weaponized Exploit / Public PoC verified (+25)",
-      "CISA KEV active exploitation (+40)",
-      "High EPSS exploit prob 61.2% (+25)"
     ]
   },
   {
@@ -974,81 +952,28 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-95732",
-    "published": "2026-11-03T20:18:21.320",
-    "last_modified": "2026-11-30T18:54:25.233",
-    "cvss_v3": 9.6,
+    "cve_id": "CVE-2018-25443",
+    "published": "2026-11-18T16:17:48.500",
+    "last_modified": "2026-12-03T21:37:37.460",
+    "cvss_v3": 9.8,
     "severity": "CRITICAL",
     "affected": [],
-    "summary": "An authentication bypass vulnerability exists in the underlying operating system of HPE Networking Fabric Composer. Successful exploitation could allow an unauthenticated adjacent attacker to execute arbitrary code on the affected system.",
+    "summary": "Baidu UEditor 1.4.0 through 1.4.3.3 contains an unrestricted file upload vulnerability in the catchimage action of /ueditor/net/controller.ashx that only validates the Content-Type header. Unauthenticated attackers can supply a source[] URL like x.jpg?.aspx to retain a malicious extension and write an executable .aspx file for remote code execution. Exploitation evidence was first observed by the Shadowserver Foundation on 2023-10-17.",
     "references": [
-      "https://support.hpe.com/hpesc/public/docDisplay?docId=hpesbnw05172en_us&docLocale=en_US"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.3,
-    "epss_percentile": 27.4,
-    "score_breakdown": {
-      "base_cvss": 48.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Tag: auth_bypass",
-          "points": 25
-        },
-        {
-          "signal": "Pre-Auth Remote Execution",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-    "tags": [
-      "auth_bypass",
-      "pre_auth",
-      "rce"
-    ],
-    "intel_score": 138.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30",
-      "auth_bypass+25",
-      "Pre-Auth Remote Execution (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-136184",
-    "published": "2026-11-24T17:18:46.180",
-    "last_modified": "2026-11-30T19:17:51.883",
-    "cvss_v3": 9.6,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "compose-farm 0.19.0 before 1.22.0 contains a cross-site WebSocket hijacking and cross-site request forgery vulnerability because its unauthenticated web UI performs no Origin validation. Malicious websites visited by users can open /ws/shell/{host} or /ws/exec sockets, or abuse unquoted service parameters and PUT /api/console/file, to execute commands on all managed hosts.",
-    "references": [
-      "https://github.com/basnijholt/compose-farm/blob/v1.21.5/src/compose_farm/web/ws.py#L250-L256",
-      "https://github.com/basnijholt/compose-farm/commit/244d56c022de61d2c6b3543b5c973ced97de6cc8",
-      "https://github.com/basnijholt/compose-farm/commit/d944a28f0aca4ef2bd20f397bc75c7869f1efe7c",
-      "https://github.com/basnijholt/compose-farm/commit/df21578fcc8e6ed439406591e57b4f5673a51863",
-      "https://github.com/basnijholt/compose-farm/releases/tag/v1.22.0",
-      "https://github.com/basnijholt/compose-farm/security/advisories/GHSA-64fv-7j6v-8vjj",
-      "https://www.vulncheck.com/advisories/compose-farm-0.19.0-before-1.22.0-cross-site-websocket-hijacking-rce-via-web-ui"
+      "https://github.com/fex-team/ueditor/blob/v1.4.3.3/net/App_Code/CrawlerHandler.cs",
+      "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/vulnerabilities/other/ueditor-file-upload.yaml",
+      "https://web.archive.org/web/20190612114715/https://www.freebuf.com/vuls/181814.html",
+      "https://www.vulncheck.com/advisories/baidu-ueditor-1.4.0-1.4.3.3-unrestricted-file-upload-via-controller-ashx"
     ],
     "source": "NVD",
     "cisa_kev": false,
     "ransomware_campaign": false,
     "pre_auth": true,
     "weaponized": true,
-    "epss": 0.3,
-    "epss_percentile": 28.5,
+    "epss": 0.8,
+    "epss_percentile": 56.4,
     "score_breakdown": {
-      "base_cvss": 48.0,
+      "base_cvss": 49.0,
       "freshness": 10,
       "components": [
         {
@@ -1065,122 +990,18 @@
         }
       ]
     },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
     "tags": [
       "pre_auth",
       "rce",
       "weaponized"
     ],
-    "intel_score": 138.0,
+    "intel_score": 139.0,
     "reasons": [
       "recently modified (last 48h)",
       "rce+30",
       "Pre-Auth Remote Execution (+25)",
       "Weaponized Exploit / Public PoC verified (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-135797",
-    "published": "2026-11-24T19:18:14.630",
-    "last_modified": "2026-11-30T18:18:32.430",
-    "cvss_v3": 10.0,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "A vulnerability was identified in Volans NGFW Next-Generation Firewall r5.1. Impacted is the function exec of the file sslvpn/sslvpn_client.php of the component SSLVPN Client. Such manipulation of the argument img leads to os command injection. The attack can be executed remotely. The exploit is publicly available and might be used. The vendor was contacted early about this disclosure but did not respond in any way.",
-    "references": [
-      "https://github.com/nenghun/IoT/blob/main/Volans%20NGFW%20(nf51)/Root_RCE/Volans%20NGFW%20(nf51)_rce.md",
-      "https://vuldb.com/cve/CVE-2026-135797",
-      "https://vuldb.com/submit/1055817",
-      "https://vuldb.com/vuln/442767",
-      "https://vuldb.com/vuln/442767/cti"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 2.3,
-    "epss_percentile": 84.1,
-    "score_breakdown": {
-      "base_cvss": 50.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: edge_perimeter",
-          "points": 35
-        },
-        {
-          "signal": "Tag: command_injection",
-          "points": 18
-        },
-        {
-          "signal": "Pre-Auth Remote Execution",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-    "tags": [
-      "command_injection",
-      "edge_perimeter",
-      "pre_auth"
-    ],
-    "intel_score": 138.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "edge_perimeter+35",
-      "command_injection+18",
-      "Pre-Auth Remote Execution (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-126256",
-    "published": "2026-11-11T22:17:25.783",
-    "last_modified": "2026-11-30T10:16:46.160",
-    "cvss_v3": 7.4,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "A out-of-bounds read vulnerability in Fortinet FortiOS 8.0.0 through 8.0.1, FortiOS 7.6.0 through 7.6.7, FortiOS 7.4.0 through 7.4.12, FortiOS 7.2.0 through 7.2.13 may allow an unauthenticated attacker to execute arbitrary code or command via crafted packets.",
-    "references": [
-      "https://fortiguard.fortinet.com/psirt/FG-IR-26-270"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.5,
-    "epss_percentile": 46.1,
-    "score_breakdown": {
-      "base_cvss": 37.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: edge_perimeter",
-          "points": 35
-        },
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Pre-Auth Remote Execution",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:H",
-    "tags": [
-      "edge_perimeter",
-      "pre_auth",
-      "rce"
-    ],
-    "intel_score": 137.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "edge_perimeter+35",
-      "rce+30",
-      "Pre-Auth Remote Execution (+25)"
     ]
   },
   {
@@ -1200,7 +1021,7 @@
     "pre_auth": false,
     "weaponized": false,
     "epss": 0.6,
-    "epss_percentile": 49.2,
+    "epss_percentile": 49.3,
     "score_breakdown": {
       "base_cvss": 39.0,
       "freshness": 10,
@@ -1250,7 +1071,7 @@
     "pre_auth": false,
     "weaponized": false,
     "epss": 0.6,
-    "epss_percentile": 49.2,
+    "epss_percentile": 49.3,
     "score_breakdown": {
       "base_cvss": 39.0,
       "freshness": 10,
@@ -1300,7 +1121,7 @@
     "pre_auth": false,
     "weaponized": false,
     "epss": 0.4,
-    "epss_percentile": 34.5,
+    "epss_percentile": 34.6,
     "score_breakdown": {
       "base_cvss": 39.0,
       "freshness": 10,
@@ -1350,7 +1171,7 @@
     "pre_auth": false,
     "weaponized": false,
     "epss": 0.3,
-    "epss_percentile": 24.5,
+    "epss_percentile": 24.6,
     "score_breakdown": {
       "base_cvss": 39.0,
       "freshness": 10,
@@ -1434,25 +1255,26 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-136437",
-    "published": "2026-11-24T19:18:19.643",
-    "last_modified": "2026-11-30T21:17:22.093",
-    "cvss_v3": 7.8,
-    "severity": "HIGH",
+    "cve_id": "CVE-2026-102095",
+    "published": "2026-09-30T21:16:56.120",
+    "last_modified": "2026-12-03T21:17:49.153",
+    "cvss_v3": 9.1,
+    "severity": "CRITICAL",
     "affected": [],
-    "summary": "DeepSpeed parse_optim_states Deserialization of Untrusted Data Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of DeepSpeed. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file.\n\nThe specific flaw exists within the parsing of checkpoint data. The issue results from the lack of proper validation of user-supplied data, which can result in deserialization of untrusted data. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-29243.",
+    "summary": "Kiteworks Email Protection Gateway before version 9.5.0 is vulnerable to Server-Side Request Forgery. Kiteworks Email Protection Gateway performed server-side fetches of URLs contained in the message content it processed, without adequately restricting the fetch destination. A remote, unauthenticated sender could craft a message that caused the gateway to issue requests to internal services and cloud instance metadata endpoints and return the responses, potentially disclosing sensitive internal data and, depending on the internal service reached, affecting its state.",
     "references": [
-      "https://www.zerodayinitiative.com/advisories/ZDI-26-1063/"
+      "https://github.com/kiteworks/security-advisories/security/advisories/GHSA-f252-4w8q-g74g",
+      "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/IT/white/2026/va-26-274-01.json"
     ],
     "source": "NVD",
     "cisa_kev": false,
     "ransomware_campaign": false,
-    "pre_auth": false,
+    "pre_auth": true,
     "weaponized": false,
-    "epss": 0.3,
-    "epss_percentile": 22.0,
+    "epss": 0.4,
+    "epss_percentile": 37.2,
     "score_breakdown": {
-      "base_cvss": 39.0,
+      "base_cvss": 45.5,
       "freshness": 10,
       "components": [
         {
@@ -1460,27 +1282,283 @@
           "points": 35
         },
         {
+          "signal": "Tag: ssrf",
+          "points": 18
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+    "tags": [
+      "edge_perimeter",
+      "pre_auth",
+      "ssrf"
+    ],
+    "intel_score": 133.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "edge_perimeter+35",
+      "ssrf+18",
+      "Pre-Auth Remote Execution (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-102102",
+    "published": "2026-09-30T21:16:57.000",
+    "last_modified": "2026-12-03T21:17:50.880",
+    "cvss_v3": 9.1,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "Kiteworks Email Protection Gateway before version 9.5.0 is vulnerable to Server-Side Request Forgery (SSRF). A server-side request forgery (SSRF) weakness in Kiteworks Email Protection Gateway could allow a remote, unauthenticated attacker to induce the gateway to issue crafted requests to internal or otherwise unintended network destinations. The requests are triggered while the gateway retrieves an issuer certificate in an inbound message. Depending on the services reachable from the gateway, this could disclose sensitive internal information or disrupt gateway operation.",
+    "references": [
+      "https://github.com/kiteworks/security-advisories/security/advisories/GHSA-jxv9-v53f-c79m",
+      "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/IT/white/2026/va-26-274-01.json"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 0.8,
+    "epss_percentile": 58.3,
+    "score_breakdown": {
+      "base_cvss": 45.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: edge_perimeter",
+          "points": 35
+        },
+        {
+          "signal": "Tag: ssrf",
+          "points": 18
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H",
+    "tags": [
+      "edge_perimeter",
+      "pre_auth",
+      "ssrf"
+    ],
+    "intel_score": 133.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "edge_perimeter+35",
+      "ssrf+18",
+      "Pre-Auth Remote Execution (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-102103",
+    "published": "2026-09-30T21:16:57.127",
+    "last_modified": "2026-12-03T21:17:51.077",
+    "cvss_v3": 9.1,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "Kiteworks Email Protection Gateway before version 9.5.0 is vulnerable to Server-Side Request Forgery (SSRF). A server-side request forgery (SSRF) weakness in Kiteworks Email Protection Gateway could allow a remote, unauthenticated attacker to induce the gateway to issue crafted requests to internal or otherwise unintended network destinations. The requests are triggered while the gateway retrieves a certificate revocation list in an inbound message. Depending on the services reachable from the gateway, this could disclose sensitive internal information or disrupt gateway operation.",
+    "references": [
+      "https://github.com/kiteworks/security-advisories/security/advisories/GHSA-p435-6c3j-4gh5",
+      "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/IT/white/2026/va-26-274-01.json"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 0.7,
+    "epss_percentile": 55.1,
+    "score_breakdown": {
+      "base_cvss": 45.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: edge_perimeter",
+          "points": 35
+        },
+        {
+          "signal": "Tag: ssrf",
+          "points": 18
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H",
+    "tags": [
+      "edge_perimeter",
+      "pre_auth",
+      "ssrf"
+    ],
+    "intel_score": 133.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "edge_perimeter+35",
+      "ssrf+18",
+      "Pre-Auth Remote Execution (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-102104",
+    "published": "2026-09-30T21:16:57.250",
+    "last_modified": "2026-12-03T22:17:18.800",
+    "cvss_v3": 9.1,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "Kiteworks Email Protection Gateway before version 9.5.0 is vulnerable to Server-Side Request Forgery (SSRF). A server-side request forgery (SSRF) weakness in Kiteworks Email Protection Gateway could allow a remote, unauthenticated attacker to induce the gateway to issue crafted requests to internal or otherwise unintended network destinations. The requests are triggered while the gateway performs an online certificate status check for an inbound message. Depending on the services reachable from the gateway, this could disclose sensitive internal information or disrupt gateway operation.",
+    "references": [
+      "https://github.com/kiteworks/security-advisories/security/advisories/GHSA-mqw3-m87w-4fx4",
+      "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/IT/white/2026/va-26-274-01.json"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 0.7,
+    "epss_percentile": 55.1,
+    "score_breakdown": {
+      "base_cvss": 45.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: edge_perimeter",
+          "points": 35
+        },
+        {
+          "signal": "Tag: ssrf",
+          "points": 18
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H",
+    "tags": [
+      "edge_perimeter",
+      "pre_auth",
+      "ssrf"
+    ],
+    "intel_score": 133.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "edge_perimeter+35",
+      "ssrf+18",
+      "Pre-Auth Remote Execution (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-102105",
+    "published": "2026-09-30T21:16:57.370",
+    "last_modified": "2026-12-03T22:17:19.003",
+    "cvss_v3": 9.1,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "Kiteworks Email Protection Gateway before version 9.5.0 is vulnerable to Server-Side Request Forgery (SSRF). A server-side request forgery (SSRF) weakness in Kiteworks Email Protection Gateway could allow a remote, unauthenticated attacker to induce the gateway to issue crafted requests to internal or otherwise unintended network destinations. The requests are triggered while the gateway renders message content that references external resources. Depending on the services reachable from the gateway, this could disclose sensitive internal information or trigger unintended actions on internal systems.",
+    "references": [
+      "https://github.com/kiteworks/security-advisories/security/advisories/GHSA-hq47-4whq-9hgv",
+      "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/IT/white/2026/va-26-274-01.json"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 0.5,
+    "epss_percentile": 46.0,
+    "score_breakdown": {
+      "base_cvss": 45.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: edge_perimeter",
+          "points": 35
+        },
+        {
+          "signal": "Tag: ssrf",
+          "points": 18
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+    "tags": [
+      "edge_perimeter",
+      "pre_auth",
+      "ssrf"
+    ],
+    "intel_score": 133.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "edge_perimeter+35",
+      "ssrf+18",
+      "Pre-Auth Remote Execution (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2020-17144",
+    "published": "2020-12-10T00:15:16.120",
+    "last_modified": "2026-12-04T05:18:38.370",
+    "cvss_v3": 8.4,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Microsoft Exchange Remote Code Execution Vulnerability",
+    "references": [
+      "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2020-17144",
+      "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2020-17144",
+      "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-17144"
+    ],
+    "source": "NVD",
+    "cisa_kev": true,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 36.5,
+    "epss_percentile": 98.5,
+    "score_breakdown": {
+      "base_cvss": 42.0,
+      "freshness": 10,
+      "components": [
+        {
           "signal": "Tag: rce",
           "points": 30
         },
         {
-          "signal": "Tag: deserialization",
-          "points": 20
+          "signal": "CISA KEV Active Exploit",
+          "points": 40
+        },
+        {
+          "signal": "Moderate EPSS (36.5%)",
+          "points": 10
         }
       ]
     },
-    "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:R/S:C/C:H/I:H/A:H",
     "tags": [
-      "deserialization",
-      "edge_perimeter",
+      "cisa_kev",
+      "in_the_wild",
       "rce"
     ],
-    "intel_score": 134.0,
+    "intel_score": 132.0,
     "reasons": [
       "recently modified (last 48h)",
-      "edge_perimeter+35",
       "rce+30",
-      "deserialization+20"
+      "CISA KEV active exploitation (+40)",
+      "Moderate EPSS prob 36.5% (+10)"
     ]
   },
   {
@@ -1500,7 +1578,7 @@
     "pre_auth": false,
     "weaponized": false,
     "epss": 0.7,
-    "epss_percentile": 52.5,
+    "epss_percentile": 52.6,
     "score_breakdown": {
       "base_cvss": 39.0,
       "freshness": 10,
@@ -1536,7 +1614,7 @@
   {
     "cve_id": "CVE-2026-136434",
     "published": "2026-11-24T19:18:19.273",
-    "last_modified": "2026-11-30T21:17:21.963",
+    "last_modified": "2026-12-03T19:35:09.053",
     "cvss_v3": 9.8,
     "severity": "CRITICAL",
     "affected": [],
@@ -1550,7 +1628,7 @@
     "pre_auth": true,
     "weaponized": false,
     "epss": 2.0,
-    "epss_percentile": 81.5,
+    "epss_percentile": 81.6,
     "score_breakdown": {
       "base_cvss": 49.0,
       "freshness": 10,
@@ -1584,6 +1662,58 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-137456",
+    "published": "2026-11-26T16:17:53.343",
+    "last_modified": "2026-12-03T21:10:11.247",
+    "cvss_v3": 8.2,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "FreeRDP before 3.33.0 contains an integer overflow in the client GDI handling of accumulated drawing-order bounds: wrapped INT32 coordinates yield a zero-width clip region that causes clipping to be skipped in gdi_FillRect. A malicious RDP server can send many ORDER_BOUNDS orders followed by an OPAQUE_RECT order to trigger a heap out-of-bounds write past the client's drawing bitmap, potentially leading to code execution.",
+    "references": [
+      "https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-2hm9-2h5q-x525",
+      "https://www.vulncheck.com/advisories/freerdp-before-3.33.0-heap-out-of-bounds-write-via-order-bounds-integer-overflow",
+      "https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-2hm9-2h5q-x525"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": true,
+    "epss": 0.6,
+    "epss_percentile": 52.2,
+    "score_breakdown": {
+      "base_cvss": 41.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: rce",
+          "points": 30
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:L",
+    "tags": [
+      "pre_auth",
+      "rce",
+      "weaponized"
+    ],
+    "intel_score": 131.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "rce+30",
+      "Pre-Auth Remote Execution (+25)",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
     "cve_id": "CVE-2026-121902",
     "published": "2026-11-10T22:18:27.143",
     "last_modified": "2026-12-01T18:09:48.190",
@@ -1600,7 +1730,7 @@
     "pre_auth": true,
     "weaponized": false,
     "epss": 1.0,
-    "epss_percentile": 64.5,
+    "epss_percentile": 64.6,
     "score_breakdown": {
       "base_cvss": 47.0,
       "freshness": 10,
@@ -1650,7 +1780,7 @@
     "pre_auth": false,
     "weaponized": false,
     "epss": 1.9,
-    "epss_percentile": 80.0,
+    "epss_percentile": 80.1,
     "score_breakdown": {
       "base_cvss": 42.0,
       "freshness": 10,
@@ -1700,7 +1830,7 @@
     "pre_auth": false,
     "weaponized": false,
     "epss": 0.7,
-    "epss_percentile": 55.9,
+    "epss_percentile": 56.0,
     "score_breakdown": {
       "base_cvss": 39.0,
       "freshness": 10,
@@ -1736,7 +1866,7 @@
   {
     "cve_id": "CVE-2026-136535",
     "published": "2026-11-24T21:18:20.720",
-    "last_modified": "2026-12-01T05:18:36.440",
+    "last_modified": "2026-12-03T16:05:18.923",
     "cvss_v3": 7.2,
     "severity": "HIGH",
     "affected": [],
@@ -1750,7 +1880,7 @@
     "pre_auth": false,
     "weaponized": false,
     "epss": 1.5,
-    "epss_percentile": 75.6,
+    "epss_percentile": 75.7,
     "score_breakdown": {
       "base_cvss": 36.0,
       "freshness": 10,
@@ -1784,178 +1914,57 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-136630",
-    "published": "2026-11-25T03:17:49.700",
-    "last_modified": "2026-11-30T19:17:54.267",
-    "cvss_v3": 7.5,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Electerm before 5.9.0 contains an origin validation vulnerability in the MCP Server widget that allows remote attackers to execute commands by bypassing Host and Origin checks through DNS rebinding. Attackers can lure users to a page that rebinds to 127.0.0.1 and calls unauthenticated MCP tools on port 30837 to run OS commands locally and on open SSH sessions.",
-    "references": [
-      "https://github.com/electerm/electerm/blob/v5.8.0/src/app/widgets/widget-mcp-server.js#L1142-L1161",
-      "https://github.com/electerm/electerm/blob/v5.8.0/src/app/widgets/widget-mcp-server.js#L1191-L1222",
-      "https://github.com/electerm/electerm/commit/572551df2be4bdd7964fa0f9102b42f49bc8de7b",
-      "https://github.com/electerm/electerm/releases/tag/v5.9.0",
-      "https://github.com/electerm/electerm/security/advisories/GHSA-45rj-2wq9-r9mr",
-      "https://www.vulncheck.com/advisories/electerm-before-5.9.0-rce-via-dns-rebinding-in-mcp-server-widget"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": true,
-    "epss": 0.4,
-    "epss_percentile": 33.5,
-    "score_breakdown": {
-      "base_cvss": 37.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Pre-Auth Remote Execution",
-          "points": 25
-        },
-        {
-          "signal": "Verified Weaponized Exploit",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [
-      "pre_auth",
-      "rce",
-      "weaponized"
-    ],
-    "intel_score": 127.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30",
-      "Pre-Auth Remote Execution (+25)",
-      "Weaponized Exploit / Public PoC verified (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-134642",
-    "published": "2026-11-25T04:17:33.360",
-    "last_modified": "2026-11-30T19:17:46.563",
-    "cvss_v3": 7.5,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Webmin through 2.670 contains a missing authentication vulnerability in fastrpc.cgi that allows unauthenticated network peers to connect to tcpwrite and tcpread file-transfer listeners without session checks. Attackers can race to connect to the predictable transfer port during cluster operations to steal transferred files or replace staged packages, achieving root code execution.",
-    "references": [
-      "https://doi.org/10.5281/zenodo.24396540",
-      "https://github.com/webmin/webmin",
-      "https://github.com/webmin/webmin/blob/2.670/fastrpc.cgi#L209",
-      "https://github.com/webmin/webmin/blob/2.670/fastrpc.cgi#L293",
-      "https://github.com/webmin/webmin/commit/0678fbfa6bfb14aab7bc7de72c448d78e9149dfb",
-      "https://github.com/webmin/webmin/issues/2941",
-      "https://www.vulncheck.com/advisories/webmin-through-2.670-missing-authentication-on-fastrpc-cgi-file-transfer-sockets"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": true,
-    "epss": 0.7,
-    "epss_percentile": 53.7,
-    "score_breakdown": {
-      "base_cvss": 37.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Pre-Auth Remote Execution",
-          "points": 25
-        },
-        {
-          "signal": "Verified Weaponized Exploit",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [
-      "pre_auth",
-      "rce",
-      "weaponized"
-    ],
-    "intel_score": 127.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30",
-      "Pre-Auth Remote Execution (+25)",
-      "Weaponized Exploit / Public PoC verified (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2024-3566",
-    "published": "2024-04-10T16:15:16.083",
-    "last_modified": "2026-12-01T01:17:08.767",
+    "cve_id": "CVE-2026-104998",
+    "published": "2026-11-26T15:17:22.833",
+    "last_modified": "2026-12-01T18:17:19.410",
     "cvss_v3": 9.8,
     "severity": "CRITICAL",
     "affected": [],
-    "summary": "A command inject vulnerability allows an attacker to perform command injection on Windows applications that indirectly depend on the CreateProcess function when the specific conditions are satisfied.",
+    "summary": "The Product Input Fields for WooCommerce plugin for WordPress is vulnerable to Arbitrary File Upload in all versions up to, and including, 2.1.0 via the process_file_input_field function. This is due to missing file type validation in the process_file_input_field function, which accepts the client-supplied multipart Content-Type header as the sole type gate and writes the uploaded file to the unprotected pif_temp directory using the verbatim client-supplied filename. This makes it possible for unauthenticated attackers to upload files that may be executable, which makes remote code execution possible. Exploitation requires that an administrator has configured at least one product with a File-type Product Input Field with the \"Show thumbnail\" option enabled, which is a standard use of the feature; additionally, the pif_temp/ upload directory is created without .htaccess or index.php restrictions, leaving written files directly web-accessible and executable on default Apache/mod_php configurations.",
     "references": [
-      "https://flatt.tech/research/posts/batbadbut-you-cant-securely-execute-commands-on-windows/",
-      "https://kb.cert.org/vuls/id/123335",
-      "https://learn.microsoft.com/en-us/archive/blogs/twistylittlepassagesallalike/everyone-quotes-command-line-arguments-the-wrong-way",
-      "https://www.cve.org/CVERecord?id=CVE-2024-1874",
-      "https://www.cve.org/CVERecord?id=CVE-2024-22423",
-      "https://www.cve.org/CVERecord?id=CVE-2024-24576",
-      "https://www.kb.cert.org/vuls/id/123335",
-      "https://flatt.tech/research/posts/batbadbut-you-cant-securely-execute-commands-on-windows/",
-      "https://github.com/nu11secur1ty/Windows11Exploits/tree/main/2024/CVE-2024-3566",
-      "https://kb.cert.org/vuls/id/123335",
-      "https://learn.microsoft.com/en-us/archive/blogs/twistylittlepassagesallalike/everyone-quotes-command-line-arguments-the-wrong-way",
-      "https://www.cve.org/CVERecord?id=CVE-2024-1874",
-      "https://www.cve.org/CVERecord?id=CVE-2024-22423",
-      "https://www.cve.org/CVERecord?id=CVE-2024-24576",
-      "https://www.kb.cert.org/vuls/id/123335"
+      "https://plugins.trac.wordpress.org/browser/product-input-fields-for-woocommerce/tags/2.1.0/includes/class-pif-cart.php#L205",
+      "https://plugins.trac.wordpress.org/browser/product-input-fields-for-woocommerce/tags/2.1.0/includes/class-pif-cart.php#L295",
+      "https://plugins.trac.wordpress.org/browser/product-input-fields-for-woocommerce/tags/2.1.0/includes/class-pif-cart.php#L342",
+      "https://plugins.trac.wordpress.org/changeset?reponame=&old=3819954%40product-input-fields-for-woocommerce&new=3819954%40product-input-fields-for-woocommerce",
+      "https://www.wordfence.com/threat-intel/vulnerabilities/id/2b729c88-9a7e-4729-bec1-6e5f9bef4f2d?source=cve"
     ],
     "source": "NVD",
     "cisa_kev": false,
     "ransomware_campaign": false,
     "pre_auth": true,
-    "weaponized": true,
-    "epss": 6.8,
-    "epss_percentile": 94.2,
+    "weaponized": false,
+    "epss": 1.3,
+    "epss_percentile": 71.6,
     "score_breakdown": {
       "base_cvss": 49.0,
       "freshness": 10,
       "components": [
         {
-          "signal": "Tag: command_injection",
-          "points": 18
+          "signal": "Tag: rce",
+          "points": 30
+        },
+        {
+          "signal": "Tag: file_write",
+          "points": 15
         },
         {
           "signal": "Pre-Auth Remote Execution",
-          "points": 25
-        },
-        {
-          "signal": "Verified Weaponized Exploit",
           "points": 25
         }
       ]
     },
     "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
     "tags": [
-      "command_injection",
+      "file_write",
       "pre_auth",
-      "weaponized"
+      "rce"
     ],
-    "intel_score": 127.0,
+    "intel_score": 129.0,
     "reasons": [
       "recently modified (last 48h)",
-      "command_injection+18",
-      "Pre-Auth Remote Execution (+25)",
-      "Weaponized Exploit / Public PoC verified (+25)"
+      "rce+30",
+      "file_write+15",
+      "Pre-Auth Remote Execution (+25)"
     ]
   },
   {
@@ -2010,48 +2019,516 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-21510",
-    "published": "2026-02-10T18:16:33.170",
-    "last_modified": "2026-11-30T16:17:42.127",
+    "cve_id": "CVE-2026-102089",
+    "published": "2026-09-30T21:16:55.350",
+    "last_modified": "2026-12-03T21:17:47.920",
+    "cvss_v3": 7.2,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Kiteworks Email Protection Gateway before version 9.5.0 is vulnerable to a path traversal weakness in an administrative import function allowed an authenticated administrator to write files to arbitrary locations on the server. This could potentially be leveraged to execute arbitrary code on the underlying system.",
+    "references": [
+      "https://github.com/kiteworks/security-advisories/security/advisories/GHSA-p853-p65q-2vc8",
+      "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/IT/white/2026/va-26-274-01.json"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 1.5,
+    "epss_percentile": 75.9,
+    "score_breakdown": {
+      "base_cvss": 36.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: edge_perimeter",
+          "points": 35
+        },
+        {
+          "signal": "Tag: rce",
+          "points": 30
+        },
+        {
+          "signal": "Tag: path_traversal",
+          "points": 15
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [
+      "edge_perimeter",
+      "path_traversal",
+      "rce"
+    ],
+    "intel_score": 126.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "edge_perimeter+35",
+      "rce+30",
+      "path_traversal+15"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-101866",
+    "published": "2026-11-23T23:17:01.517",
+    "last_modified": "2026-12-03T21:37:37.460",
+    "cvss_v3": 8.2,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "EUSurvey through 1.6, prior to commit 118facd, contains an authorization bypass vulnerability in the public POST /runner/draft/runner endpoint that allows unauthenticated attackers to overwrite another participant's saved draft and obtain its private invitation token. The draft save handler in RunnerController and AnswerService loads an existing draft by invitation alone without checking that the submitted survey, participation group and invitation belong together, then replaces the draft's answers, reassigns it to the submitted survey, and returns a resume link containing the private invitation token.",
+    "references": [
+      "https://github.com/EUSurvey/EUSURVEY/commit/118facd00c26cae7e449745f9944490e95acd2bd",
+      "https://github.com/je-lv/eusurvey-security-research",
+      "https://www.vulncheck.com/advisories/eusurvey-1.6-authorization-bypass-via-runner-draft-runner"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": true,
+    "epss": 0.4,
+    "epss_percentile": 37.9,
+    "score_breakdown": {
+      "base_cvss": 41.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: auth_bypass",
+          "points": 25
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:N",
+    "tags": [
+      "auth_bypass",
+      "pre_auth",
+      "weaponized"
+    ],
+    "intel_score": 126.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "auth_bypass+25",
+      "Pre-Auth Remote Execution (+25)",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-101862",
+    "published": "2026-11-23T23:17:01.047",
+    "last_modified": "2026-12-03T16:32:30.987",
     "cvss_v3": 8.8,
     "severity": "HIGH",
     "affected": [],
-    "summary": "Protection mechanism failure in Windows Shell allows an unauthorized attacker to bypass a security feature over a network.",
+    "summary": "EUSurvey through 1.6, prior to commit 0669a36, contains a path traversal vulnerability in the survey import function that allows authenticated attackers with the Form Manager role to execute arbitrary code on the server. The POST /noform/management/importSurvey endpoint trusts archive entry names when SurveyExportHelper writes imported files through FileService, so a crafted survey archive can write a JSP file outside the survey storage directory into the application directory, where Tomcat executes it with the privileges of the EUSurvey process",
     "references": [
-      "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-21510",
-      "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-21510"
+      "https://github.com/EUSurvey/EUSURVEY/commit/0669a368475f21157950aca423a119e0dc503d37",
+      "https://github.com/je-lv/eusurvey-security-research",
+      "https://www.vulncheck.com/advisories/eusurvey-1.6-path-traversal-rce-via-importsurvey"
     ],
     "source": "NVD",
-    "cisa_kev": true,
+    "cisa_kev": false,
     "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 61.2,
-    "epss_percentile": 99.2,
+    "pre_auth": false,
+    "weaponized": true,
+    "epss": 1.1,
+    "epss_percentile": 67.4,
     "score_breakdown": {
       "base_cvss": 44.0,
       "freshness": 10,
       "components": [
         {
-          "signal": "CISA KEV Active Exploit",
-          "points": 40
+          "signal": "Tag: rce",
+          "points": 30
         },
         {
-          "signal": "High EPSS (61.2%)",
+          "signal": "Tag: path_traversal",
+          "points": 15
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
           "points": 25
         }
       ]
     },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
     "tags": [
-      "cisa_kev",
-      "in_the_wild"
+      "path_traversal",
+      "rce",
+      "weaponized"
+    ],
+    "intel_score": 124.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "rce+30",
+      "path_traversal+15",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-101868",
+    "published": "2026-11-23T23:17:01.790",
+    "last_modified": "2026-12-03T16:32:30.987",
+    "cvss_v3": 7.5,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "EUSurvey through 1.6, prior to commit 4bf95a3, contains an authorization bypass vulnerability in the GET /preparepublishedcontribution/{id} endpoint that allows unauthenticated attackers to read private responses submitted to published surveys. The contribution PDF handler in ContributionController looks up a response by its sequential database ID and skips the normal response access checks, so attackers can enumerate IDs to retrieve other respondents' answers, including free-text answers that may contain personal data, across surveys.",
+    "references": [
+      "https://github.com/EUSurvey/EUSURVEY/commit/4bf95a32b0f0be73a3c76d9028951f40447b59cc",
+      "https://github.com/je-lv/eusurvey-security-research",
+      "https://www.vulncheck.com/advisories/eusurvey-1.6-authorization-bypass-via-preparepublishedcontribution-endpoint"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": true,
+    "epss": 0.5,
+    "epss_percentile": 46.1,
+    "score_breakdown": {
+      "base_cvss": 37.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: auth_bypass",
+          "points": 25
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+    "tags": [
+      "auth_bypass",
+      "pre_auth",
+      "weaponized"
+    ],
+    "intel_score": 122.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "auth_bypass+25",
+      "Pre-Auth Remote Execution (+25)",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-101870",
+    "published": "2026-11-23T23:17:02.070",
+    "last_modified": "2026-12-03T21:37:37.460",
+    "cvss_v3": 7.5,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "EUSurvey through 1.6, prior to commit e7066cc, contains an authorization bypass vulnerability in the public POST /editcontribution/{code} endpoint that allows unauthenticated attackers to overwrite another respondent's submitted answers. The handler in ContributionController selects the survey and answer set from body parameters by numeric contribution ID and never checks that the private edit code in the URL matches that contribution, so an attacker who knows a contribution ID can replace its saved answers without the respondent's edit link.",
+    "references": [
+      "https://github.com/EUSurvey/EUSURVEY/commit/e7066cc844e9212171c70c955b84e6eaaaa35132",
+      "https://github.com/je-lv/eusurvey-security-research",
+      "https://www.vulncheck.com/advisories/eusurvey-1.6-unauthenticated-contribution-overwrite-via-edit-endpoint"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": true,
+    "epss": 0.7,
+    "epss_percentile": 55.9,
+    "score_breakdown": {
+      "base_cvss": 37.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: auth_bypass",
+          "points": 25
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+    "tags": [
+      "auth_bypass",
+      "pre_auth",
+      "weaponized"
+    ],
+    "intel_score": 122.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "auth_bypass+25",
+      "Pre-Auth Remote Execution (+25)",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-131814",
+    "published": "2026-11-25T21:17:16.477",
+    "last_modified": "2026-12-02T19:15:09.743",
+    "cvss_v3": 7.8,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "ChargePoint Home Flex dwnldlogsm tar Command Injection Local Privilege Escalation Vulnerability. This vulnerability allows local attackers to escalate privileges on affected installations of ChargePoint Home Flex EV chargers. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability.\n\nThe specific flaw exists within the tar function. The issue results from the lack of proper validation of a user-supplied string before using it to execute a system call. An attacker can leverage this vulnerability to escalate privileges and execute arbitrary code in the context of root. Was ZDI-CAN-29057.",
+    "references": [
+      "https://www.zerodayinitiative.com/advisories/ZDI-26-1110/"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 0.7,
+    "epss_percentile": 54.1,
+    "score_breakdown": {
+      "base_cvss": 39.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: rce",
+          "points": 30
+        },
+        {
+          "signal": "Tag: priv_esc",
+          "points": 25
+        },
+        {
+          "signal": "Tag: command_injection",
+          "points": 18
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [
+      "command_injection",
+      "priv_esc",
+      "rce"
+    ],
+    "intel_score": 122.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "rce+30",
+      "priv_esc+25",
+      "command_injection+18"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-136613",
+    "published": "2026-11-24T23:17:32.180",
+    "last_modified": "2026-12-03T16:05:18.923",
+    "cvss_v3": 7.5,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "GNU Inetutils FTP Client File Retrieval Command Injection Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of GNU Inetutils FTP Client. User interaction is required to exploit this vulnerability in that the target must interact with a malicious FTP server.\n\nThe specific flaw exists within the processing of filenames. The issue results from the lack of proper validation of a user-supplied string before using it to execute a system call. An attacker can leverage this vulnerability to execute code in the context of the current user. Was ZDI-CAN-29119.",
+    "references": [
+      "https://www.zerodayinitiative.com/advisories/ZDI-26-1044/"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 0.9,
+    "epss_percentile": 59.8,
+    "score_breakdown": {
+      "base_cvss": 37.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: rce",
+          "points": 30
+        },
+        {
+          "signal": "Tag: command_injection",
+          "points": 18
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+    "tags": [
+      "command_injection",
+      "pre_auth",
+      "rce"
+    ],
+    "intel_score": 120.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "rce+30",
+      "command_injection+18",
+      "Pre-Auth Remote Execution (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-136923",
+    "published": "2026-11-25T15:17:50.847",
+    "last_modified": "2026-12-01T16:18:16.740",
+    "cvss_v3": 7.8,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "asar-py before 0.1.4 contains a path traversal vulnerability in AsarArchive.extract() and extract_archive() that allows attackers to write files outside the destination directory via crafted archive headers. Attackers can supply a .asar archive with '..' path components or malicious symlink targets to write files such as usercustomize.py, leading to code execution.",
+    "references": [
+      "https://github.com/black-06/asar-py/blob/v0.1.3/asar/asar.py#L181-L230",
+      "https://github.com/black-06/asar-py/commit/d978a7e8fc882bbb781f13218f754f43ff634de0",
+      "https://github.com/black-06/asar-py/issues/4",
+      "https://github.com/black-06/asar-py/releases/tag/v0.1.4",
+      "https://www.vulncheck.com/advisories/asar-py-before-0.1.4-path-traversal-via-asararchive-extract",
+      "https://github.com/black-06/asar-py/issues/4"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": true,
+    "epss": 0.5,
+    "epss_percentile": 43.7,
+    "score_breakdown": {
+      "base_cvss": 39.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: rce",
+          "points": 30
+        },
+        {
+          "signal": "Tag: path_traversal",
+          "points": 15
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+    "tags": [
+      "path_traversal",
+      "rce",
+      "weaponized"
     ],
     "intel_score": 119.0,
     "reasons": [
       "recently modified (last 48h)",
-      "CISA KEV active exploitation (+40)",
-      "High EPSS exploit prob 61.2% (+25)"
+      "rce+30",
+      "path_traversal+15",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-131815",
+    "published": "2026-11-25T21:17:16.607",
+    "last_modified": "2026-12-02T19:15:09.743",
+    "cvss_v3": 7.8,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "ChargePoint Home Flex uploadsm filetype Link Following Local Privilege Escalation Vulnerability. This vulnerability allows local attackers to escalate privileges on affected installations of ChargePoint Home Flex EV chargers. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability.\n\nThe specific flaw exists within the handling of the filetype parameter passed to the uploadsm endpoint. By creating a symbolic link, an attacker can abuse the service to write an arbitrary file. An attacker can leverage this vulnerability to escalate privileges and execute arbitrary code in the context of root. Was ZDI-CAN-29096.",
+    "references": [
+      "https://www.zerodayinitiative.com/advisories/ZDI-26-1111/"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 0.3,
+    "epss_percentile": 18.5,
+    "score_breakdown": {
+      "base_cvss": 39.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: rce",
+          "points": 30
+        },
+        {
+          "signal": "Tag: priv_esc",
+          "points": 25
+        },
+        {
+          "signal": "Tag: file_write",
+          "points": 15
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [
+      "file_write",
+      "priv_esc",
+      "rce"
+    ],
+    "intel_score": 119.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "rce+30",
+      "priv_esc+25",
+      "file_write+15"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-123903",
+    "published": "2026-11-26T11:17:00.283",
+    "last_modified": "2026-12-03T16:17:51.903",
+    "cvss_v3": 9.8,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "VMware vCenter contains an authentication bypass vulnerability in the VMware Directory Service. Broadcom has evaluated the severity of this issue to be in the Critical severity range with a maximum CVSSv3 base score of 9.8.\nAffected versions:\nVMware vCenter Server 9.1.x.x: fixed in 9.1.2\nVMware vCenter Server 9.0.x.x: fixed in 9.0.2.0300\nVMware vCenter Server 8.0: fixed in 8.0 U3m\nVMware Cloud Foundation 5.x: fixed in 5.2.5\nVMware Telco Cloud Platform 3.0: fixed in KB463501\nVMware Telco Cloud Platform 4.x: fixed in KB463501\nVMware Telco Cloud Platform 5.0.x: fixed in KB463501\nVMware Telco Cloud Platform 5.1.x: fixed in KB463501\nVMware Telco Cloud Platform 5.2: fixed in KB463501\nVMware Telco Cloud Infrastructure 3.0: fixed in KB463501",
+    "references": [
+      "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 20.7,
+    "epss_percentile": 97.6,
+    "score_breakdown": {
+      "base_cvss": 49.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: auth_bypass",
+          "points": 25
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        },
+        {
+          "signal": "Moderate EPSS (20.7%)",
+          "points": 10
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [
+      "auth_bypass",
+      "pre_auth"
+    ],
+    "intel_score": 119.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "auth_bypass+25",
+      "Pre-Auth Remote Execution (+25)",
+      "Moderate EPSS prob 20.7% (+10)"
     ]
   },
   {
@@ -2071,7 +2548,7 @@
     "pre_auth": true,
     "weaponized": false,
     "epss": 0.5,
-    "epss_percentile": 43.2,
+    "epss_percentile": 43.3,
     "score_breakdown": {
       "base_cvss": 37.5,
       "freshness": 10,
@@ -2105,9 +2582,54 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-102149",
+    "published": "2026-09-30T21:17:03.760",
+    "last_modified": "2026-12-03T21:17:51.257",
+    "cvss_v3": 9.4,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "Kiteworks Email Protection Gateway did not sufficiently restrict which account a certificate could be assigned to. This could allow an attacker to associate a certificate with another user's account, affecting the confidentiality and integrity of that account's encrypted mail and, where certificate-based login is enabled, potentially permitting unauthorized access to the account.",
+    "references": [
+      "https://github.com/kiteworks/security-advisories/security/advisories/GHSA-c9w5-4frw-7wqq",
+      "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/IT/white/2026/va-26-274-01.json"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 0.2,
+    "epss_percentile": 16.0,
+    "score_breakdown": {
+      "base_cvss": 47.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: edge_perimeter",
+          "points": 35
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:L",
+    "tags": [
+      "edge_perimeter",
+      "pre_auth"
+    ],
+    "intel_score": 117.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "edge_perimeter+35",
+      "Pre-Auth Remote Execution (+25)"
+    ]
+  },
+  {
     "cve_id": "CVE-2025-41450",
     "published": "2025-05-08T10:15:18.380",
-    "last_modified": "2026-12-01T20:17:43.283",
+    "last_modified": "2026-12-03T20:17:31.983",
     "cvss_v3": 8.2,
     "severity": "HIGH",
     "affected": [],
@@ -2152,6 +2674,51 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-102106",
+    "published": "2026-09-30T21:16:57.490",
+    "last_modified": "2026-12-03T22:17:19.170",
+    "cvss_v3": 9.1,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "Improper authentication in a Kiteworks Email Protection Gateway administrative service. An administrative service in Kiteworks Email Protection Gateway did not consistently enforce administrator authentication, so the required password check could be bypassed. An attacker who referenced a valid administrator account could potentially create, modify, or delete internal users and managed domains and change their security-feature configuration without authenticating; deleting a managed domain also removes its user accounts and could lock administrators out of the gateway.",
+    "references": [
+      "https://github.com/kiteworks/security-advisories/security/advisories/GHSA-wwv8-qhqg-4q76",
+      "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/IT/white/2026/va-26-274-01.json"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 1.1,
+    "epss_percentile": 66.0,
+    "score_breakdown": {
+      "base_cvss": 45.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: edge_perimeter",
+          "points": 35
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H",
+    "tags": [
+      "edge_perimeter",
+      "pre_auth"
+    ],
+    "intel_score": 115.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "edge_perimeter+35",
+      "Pre-Auth Remote Execution (+25)"
+    ]
+  },
+  {
     "cve_id": "CVE-2026-121353",
     "published": "2026-11-10T22:18:25.217",
     "last_modified": "2026-12-01T15:49:19.350",
@@ -2168,7 +2735,7 @@
     "pre_auth": true,
     "weaponized": false,
     "epss": 1.1,
-    "epss_percentile": 66.3,
+    "epss_percentile": 66.4,
     "score_breakdown": {
       "base_cvss": 50.0,
       "freshness": 10,
@@ -2216,7 +2783,7 @@
     "pre_auth": true,
     "weaponized": false,
     "epss": 0.8,
-    "epss_percentile": 56.7,
+    "epss_percentile": 56.8,
     "score_breakdown": {
       "base_cvss": 50.0,
       "freshness": 10,
@@ -2237,53 +2804,6 @@
       "rce"
     ],
     "intel_score": 115.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30",
-      "Pre-Auth Remote Execution (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2024-3660",
-    "published": "2024-04-16T21:15:08.603",
-    "last_modified": "2026-12-01T01:17:09.020",
-    "cvss_v3": 9.8,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "A arbitrary code injection vulnerability in TensorFlow's Keras framework (<2.13) allows attackers to execute arbitrary code with the same permissions as the application using a model that allow arbitrary code irrespective of the application.",
-    "references": [
-      "https://kb.cert.org/vuls/id/253266",
-      "https://www.kb.cert.org/vuls/id/253266",
-      "https://kb.cert.org/vuls/id/253266",
-      "https://www.kb.cert.org/vuls/id/253266"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 1.7,
-    "epss_percentile": 78.5,
-    "score_breakdown": {
-      "base_cvss": 49.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Pre-Auth Remote Execution",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [
-      "pre_auth",
-      "rce"
-    ],
-    "intel_score": 114.0,
     "reasons": [
       "recently modified (last 48h)",
       "rce+30",
@@ -2379,50 +2899,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-76744",
-    "published": "2026-10-06T20:17:29.727",
-    "last_modified": "2026-11-30T18:11:52.610",
-    "cvss_v3": 9.8,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "Buffer overflow vulnerabilities exist in the affected interface of AOS-S. Successful exploitation could allow an unauthenticated remote attacker to execute arbitrary code.",
-    "references": [
-      "https://support.hpe.com/hpesc/public/docDisplay?docId=hpesbnw05156en_us&docLocale=en_US"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.5,
-    "epss_percentile": 45.1,
-    "score_breakdown": {
-      "base_cvss": 49.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Pre-Auth Remote Execution",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [
-      "pre_auth",
-      "rce"
-    ],
-    "intel_score": 114.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30",
-      "Pre-Auth Remote Execution (+25)"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-127024",
     "published": "2026-11-22T06:17:11.240",
     "last_modified": "2026-12-01T20:18:05.483",
@@ -2439,7 +2915,7 @@
     "pre_auth": true,
     "weaponized": false,
     "epss": 0.9,
-    "epss_percentile": 62.2,
+    "epss_percentile": 62.3,
     "score_breakdown": {
       "base_cvss": 49.0,
       "freshness": 10,
@@ -2530,7 +3006,7 @@
     "pre_auth": false,
     "weaponized": false,
     "epss": 0.5,
-    "epss_percentile": 41.2,
+    "epss_percentile": 41.3,
     "score_breakdown": {
       "base_cvss": 39.0,
       "freshness": 10,
@@ -2574,7 +3050,7 @@
     "pre_auth": true,
     "weaponized": false,
     "epss": 1.1,
-    "epss_percentile": 65.4,
+    "epss_percentile": 65.5,
     "score_breakdown": {
       "base_cvss": 49.0,
       "freshness": 10,
@@ -2602,117 +3078,33 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-76745",
-    "published": "2026-10-06T20:17:29.840",
-    "last_modified": "2026-11-30T18:11:55.013",
-    "cvss_v3": 9.6,
-    "severity": "CRITICAL",
+    "cve_id": "CVE-2026-119159",
+    "published": "2026-11-26T16:17:49.830",
+    "last_modified": "2026-12-01T20:17:49.597",
+    "cvss_v3": 7.2,
+    "severity": "HIGH",
     "affected": [],
-    "summary": "Memory corruption vulnerabilities exist in AOS-S that are reachable by an unauthenticated adjacent attacker. Successful exploitation could allow an attacker to execute arbitrary code.",
+    "summary": "The Hide My WP Ghost – Security & Firewall plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 7.0.15 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires that the plugin's URL rewriting mode is active (hmwp_mode set to a non-default value) and that the attacker has one previously approved comment from the same author/email address, after which WordPress auto-approves the attack comment without moderator intervention.",
     "references": [
-      "https://support.hpe.com/hpesc/public/docDisplay?docId=hpesbnw05156en_us&docLocale=en_US"
+      "https://plugins.trac.wordpress.org/browser/hide-my-wp/tags/7.0.14/classes/Tools.php#L1022",
+      "https://plugins.trac.wordpress.org/browser/hide-my-wp/tags/7.0.14/controllers/Rewrite.php#L510",
+      "https://plugins.trac.wordpress.org/browser/hide-my-wp/tags/7.0.14/models/Rewrite.php#L118",
+      "https://plugins.trac.wordpress.org/browser/hide-my-wp/tags/7.0.14/models/Rewrite.php#L2566",
+      "https://plugins.trac.wordpress.org/browser/hide-my-wp/tags/7.0.14/models/Rewrite.php#L2778",
+      "https://plugins.trac.wordpress.org/browser/hide-my-wp/tags/7.0.14/models/Rewrite.php#L2795",
+      "https://plugins.trac.wordpress.org/browser/hide-my-wp/tags/7.0.14/models/Rewrite.php#L2880",
+      "https://plugins.trac.wordpress.org/changeset?reponame=&old=3773758%40hide-my-wp&new=3773758%40hide-my-wp",
+      "https://www.wordfence.com/threat-intel/vulnerabilities/id/449e9346-c316-46f6-9a44-e211a9794030?source=cve"
     ],
     "source": "NVD",
     "cisa_kev": false,
     "ransomware_campaign": false,
     "pre_auth": true,
     "weaponized": false,
-    "epss": 0.2,
-    "epss_percentile": 15.5,
+    "epss": 0.5,
+    "epss_percentile": 44.5,
     "score_breakdown": {
-      "base_cvss": 48.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Pre-Auth Remote Execution",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-    "tags": [
-      "pre_auth",
-      "rce"
-    ],
-    "intel_score": 113.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30",
-      "Pre-Auth Remote Execution (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-95733",
-    "published": "2026-11-03T20:18:21.433",
-    "last_modified": "2026-11-30T18:57:42.280",
-    "cvss_v3": 9.6,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "A vulnerability exists in a component of HPE Networking Fabric Composer. Successful exploitation could allow an unauthenticated adjacent attacker to execute arbitrary code on the affected system.",
-    "references": [
-      "https://support.hpe.com/hpesc/public/docDisplay?docId=hpesbnw05172en_us&docLocale=en_US"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.3,
-    "epss_percentile": 20.9,
-    "score_breakdown": {
-      "base_cvss": 48.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Pre-Auth Remote Execution",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-    "tags": [
-      "pre_auth",
-      "rce"
-    ],
-    "intel_score": 113.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30",
-      "Pre-Auth Remote Execution (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-135791",
-    "published": "2026-11-24T18:19:02.880",
-    "last_modified": "2026-11-30T18:18:32.270",
-    "cvss_v3": 9.9,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "A flaw has been found in Panabit Smart Application Gateway TANGr7p10. This vulnerability affects the function edit_data_pie of the file /cgi-bin/flowcontrol/ajax_data_pie. This manipulation of the argument Name causes os command injection. The attack may be initiated remotely. The exploit has been published and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
-    "references": [
-      "https://github.com/nenghun/IoT/blob/main/Panabit/rce2/RCE2.md",
-      "https://vuldb.com/cve/CVE-2026-135791",
-      "https://vuldb.com/submit/1055812",
-      "https://vuldb.com/vuln/442754",
-      "https://vuldb.com/vuln/442754/cti"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 1.9,
-    "epss_percentile": 80.8,
-    "score_breakdown": {
-      "base_cvss": 49.5,
+      "base_cvss": 36.0,
       "freshness": 10,
       "components": [
         {
@@ -2720,73 +3112,252 @@
           "points": 35
         },
         {
-          "signal": "Tag: command_injection",
-          "points": 18
+          "signal": "Tag: xss",
+          "points": 8
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
         }
       ]
     },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
     "tags": [
-      "command_injection",
-      "edge_perimeter"
+      "edge_perimeter",
+      "pre_auth",
+      "xss"
     ],
-    "intel_score": 112.5,
+    "intel_score": 114.0,
     "reasons": [
       "recently modified (last 48h)",
       "edge_perimeter+35",
-      "command_injection+18"
+      "xss+8",
+      "Pre-Auth Remote Execution (+25)"
     ]
   },
   {
-    "cve_id": "CVE-2026-136455",
-    "published": "2026-11-24T20:18:53.817",
-    "last_modified": "2026-11-30T18:18:34.740",
-    "cvss_v3": 8.8,
+    "cve_id": "CVE-2026-102097",
+    "published": "2026-09-30T21:16:56.370",
+    "last_modified": "2026-12-03T21:17:49.860",
+    "cvss_v3": 7.2,
     "severity": "HIGH",
     "affected": [],
-    "summary": "borg-ui before 2.4.1 contains a privilege escalation vulnerability that allows a repository-scoped operator to escalate to full administrator by exploiting an unrestricted source_directories field in the backup-plan API that lacks path allow-listing. Attackers can configure a backup plan to archive the application's data directory, download the resulting archive to extract the static HS256 .secret_key, and use it to forge a JWT with sub\":\"admin\" to access admin-only endpoints like GET /api/auth/users, achieving full application takeover without admin credentials, XSS, or CSRF.",
+    "summary": "Kiteworks Email Protection Gateway before version 9.5.0 is vulnerable to Remote Code Execution. Kiteworks Email Protection Gateway allowed an authenticated administrator to import configuration whose contents were not sufficiently validated before being processed. A crafted submission could potentially allow arbitrary commands to be executed on the affected gateway.",
     "references": [
-      "https://github.com/karanhudia/borg-ui/commit/b9cca22da2e9bb9d07c3fb7b2dd4c95f02964cc8",
-      "https://github.com/karanhudia/borg-ui/releases#release-v2.4.1",
-      "https://www.vulncheck.com/advisories/borg-ui-before-2.4.1-privilege-escalation-via-backup-plan-path-traversal"
+      "https://github.com/kiteworks/security-advisories/security/advisories/GHSA-465g-wpvm-8qmr",
+      "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/IT/white/2026/va-26-274-01.json"
     ],
     "source": "NVD",
     "cisa_kev": false,
     "ransomware_campaign": false,
     "pre_auth": false,
-    "weaponized": true,
-    "epss": 0.5,
-    "epss_percentile": 47.1,
+    "weaponized": false,
+    "epss": 2.2,
+    "epss_percentile": 82.9,
     "score_breakdown": {
-      "base_cvss": 44.0,
+      "base_cvss": 36.0,
       "freshness": 10,
       "components": [
         {
-          "signal": "Tag: priv_esc",
-          "points": 25
+          "signal": "Tag: edge_perimeter",
+          "points": 35
         },
         {
-          "signal": "Tag: xss",
-          "points": 8
-        },
-        {
-          "signal": "Verified Weaponized Exploit",
-          "points": 25
+          "signal": "Tag: rce",
+          "points": 30
         }
       ]
     },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
     "tags": [
-      "priv_esc",
-      "weaponized",
-      "xss"
+      "edge_perimeter",
+      "rce"
     ],
-    "intel_score": 112.0,
+    "intel_score": 111.0,
     "reasons": [
       "recently modified (last 48h)",
-      "priv_esc+25",
-      "xss+8",
-      "Weaponized Exploit / Public PoC verified (+25)"
+      "edge_perimeter+35",
+      "rce+30"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-102108",
+    "published": "2026-09-30T21:16:57.737",
+    "last_modified": "2026-12-03T22:17:19.490",
+    "cvss_v3": 7.2,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "An authenticated administrator of Kiteworks Email Protection Gateway could submit a crafted serialized object to a cluster management interface that was deserialized without sufficient validation, potentially allowing arbitrary code execution in the context of the gateway service account. Exploitation requires an administrator account holding a specific queue-management privilege.",
+    "references": [
+      "https://github.com/kiteworks/security-advisories/security/advisories/GHSA-837h-99j2-hxjr",
+      "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/IT/white/2026/va-26-274-01.json"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 1.5,
+    "epss_percentile": 74.4,
+    "score_breakdown": {
+      "base_cvss": 36.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: edge_perimeter",
+          "points": 35
+        },
+        {
+          "signal": "Tag: rce",
+          "points": 30
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [
+      "edge_perimeter",
+      "rce"
+    ],
+    "intel_score": 111.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "edge_perimeter+35",
+      "rce+30"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-102116",
+    "published": "2026-09-30T21:16:59.360",
+    "last_modified": "2026-12-03T22:17:20.767",
+    "cvss_v3": 7.2,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "-A weakness could have allowed an authenticated Kiteworks Email Protection Gateway administrator to write a file outside its intended location and cause the application to execute it, potentially resulting in remote code execution as the underlying service account.",
+    "references": [
+      "https://github.com/kiteworks/security-advisories/security/advisories/GHSA-pf8p-p269-4mjv",
+      "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/IT/white/2026/va-26-274-01.json"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 2.0,
+    "epss_percentile": 81.0,
+    "score_breakdown": {
+      "base_cvss": 36.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: edge_perimeter",
+          "points": 35
+        },
+        {
+          "signal": "Tag: rce",
+          "points": 30
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [
+      "edge_perimeter",
+      "rce"
+    ],
+    "intel_score": 111.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "edge_perimeter+35",
+      "rce+30"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-102130",
+    "published": "2026-09-30T21:17:01.533",
+    "last_modified": "2026-12-03T22:17:22.890",
+    "cvss_v3": 7.2,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Kiteworks Email Protection Gateway did not sufficiently validate the content of an uploaded backup, and allowed an administrator to influence how the application loaded it. An authenticated administrator could potentially use this to execute arbitrary code on the gateway as the underlying service account.",
+    "references": [
+      "https://github.com/kiteworks/security-advisories/security/advisories/GHSA-m92m-q8cf-rcch",
+      "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/IT/white/2026/va-26-274-01.json"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 1.2,
+    "epss_percentile": 68.8,
+    "score_breakdown": {
+      "base_cvss": 36.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: edge_perimeter",
+          "points": 35
+        },
+        {
+          "signal": "Tag: rce",
+          "points": 30
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [
+      "edge_perimeter",
+      "rce"
+    ],
+    "intel_score": 111.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "edge_perimeter+35",
+      "rce+30"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-102131",
+    "published": "2026-09-30T21:17:01.667",
+    "last_modified": "2026-12-03T22:17:23.047",
+    "cvss_v3": 7.2,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Kiteworks Email Protection Gateway rejected certain configuration settings, but its validation did not recognize every form in which they could be supplied. An authenticated administrator could potentially use an unrecognized form to have a file of their choosing written to the gateway and executed, resulting in code execution as the gateway service account.",
+    "references": [
+      "https://github.com/kiteworks/security-advisories/security/advisories/GHSA-62f6-c955-4fhq",
+      "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/IT/white/2026/va-26-274-01.json"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 1.2,
+    "epss_percentile": 68.8,
+    "score_breakdown": {
+      "base_cvss": 36.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: edge_perimeter",
+          "points": 35
+        },
+        {
+          "signal": "Tag: rce",
+          "points": 30
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [
+      "edge_perimeter",
+      "rce"
+    ],
+    "intel_score": 111.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "edge_perimeter+35",
+      "rce+30"
     ]
   },
   {
@@ -2807,7 +3378,7 @@
     "pre_auth": false,
     "weaponized": false,
     "epss": 1.1,
-    "epss_percentile": 66.9,
+    "epss_percentile": 67.0,
     "score_breakdown": {
       "base_cvss": 36.0,
       "freshness": 10,
@@ -2905,7 +3476,7 @@
     "pre_auth": false,
     "weaponized": false,
     "epss": 0.3,
-    "epss_percentile": 26.4,
+    "epss_percentile": 26.5,
     "score_breakdown": {
       "base_cvss": 35.0,
       "freshness": 10,
@@ -2963,7 +3534,7 @@
     "ransomware_campaign": false,
     "pre_auth": true,
     "weaponized": true,
-    "epss": 57.7,
+    "epss": 57.5,
     "epss_percentile": 99.1,
     "score_breakdown": {
       "base_cvss": 49.0,
@@ -2974,7 +3545,7 @@
           "points": 25
         },
         {
-          "signal": "High EPSS (57.7%)",
+          "signal": "High EPSS (57.5%)",
           "points": 25
         }
       ]
@@ -2987,95 +3558,97 @@
     "reasons": [
       "recently modified (last 48h)",
       "Weaponized Exploit / Public PoC verified (+25)",
-      "High EPSS exploit prob 57.7% (+25)"
+      "High EPSS exploit prob 57.5% (+25)"
     ]
   },
   {
-    "cve_id": "CVE-2026-76742",
-    "published": "2026-10-06T20:17:29.490",
-    "last_modified": "2026-11-30T18:11:46.253",
-    "cvss_v3": 9.8,
-    "severity": "CRITICAL",
+    "cve_id": "CVE-2026-102120",
+    "published": "2026-09-30T21:17:00.057",
+    "last_modified": "2026-12-03T22:17:21.383",
+    "cvss_v3": 8.8,
+    "severity": "HIGH",
     "affected": [],
-    "summary": "Authentication bypass vulnerabilities exist in the web management interface of AOS-S. Successful exploitation could allow an unauthenticated remote attacker to gain unauthorized access to the affected system.",
+    "summary": "A privilege escalation vulnerability in Kiteworks could have allowed an attacker who had already obtained code execution on one node of a clustered Kiteworks deployment to run operating system commands with elevated privileges on another node of the same cluster. Insufficient input validation in an internal cluster management function let attacker-supplied values reach a privileged execution context; exploitation requires existing access to a node in the cluster, and the affected function is not reachable from outside the cluster.",
     "references": [
-      "https://support.hpe.com/hpesc/public/docDisplay?docId=hpesbnw05156en_us&docLocale=en_US"
+      "https://github.com/kiteworks/security-advisories/security/advisories/GHSA-m968-434m-rgwp",
+      "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/IT/white/2026/va-26-274-01.json"
     ],
     "source": "NVD",
     "cisa_kev": false,
     "ransomware_campaign": false,
-    "pre_auth": true,
+    "pre_auth": false,
     "weaponized": false,
-    "epss": 0.6,
-    "epss_percentile": 47.8,
+    "epss": 0.4,
+    "epss_percentile": 39.6,
     "score_breakdown": {
-      "base_cvss": 49.0,
+      "base_cvss": 44.0,
       "freshness": 10,
       "components": [
         {
-          "signal": "Tag: auth_bypass",
-          "points": 25
+          "signal": "Tag: rce",
+          "points": 30
         },
         {
-          "signal": "Pre-Auth Remote Execution",
+          "signal": "Tag: priv_esc",
           "points": 25
         }
       ]
     },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
     "tags": [
-      "auth_bypass",
-      "pre_auth"
+      "priv_esc",
+      "rce"
     ],
     "intel_score": 109.0,
     "reasons": [
       "recently modified (last 48h)",
-      "auth_bypass+25",
-      "Pre-Auth Remote Execution (+25)"
+      "rce+30",
+      "priv_esc+25"
     ]
   },
   {
-    "cve_id": "CVE-2026-85844",
-    "published": "2026-11-10T19:21:25.653",
-    "last_modified": "2026-11-30T18:35:12.290",
-    "cvss_v3": 9.8,
-    "severity": "CRITICAL",
+    "cve_id": "CVE-2026-118630",
+    "published": "2026-11-18T00:18:36.207",
+    "last_modified": "2026-12-03T18:33:44.733",
+    "cvss_v3": 8.8,
+    "severity": "HIGH",
     "affected": [],
-    "summary": "Authentication bypass using an alternate path or channel in Windows Kerberos allows an unauthorized attacker to elevate privileges over a network.",
+    "summary": "Winmate HotTab Exposed Dangerous Function Local Privilege Escalation Vulnerability. This vulnerability allows local attackers to escalate privileges on affected installations of Winmate devices. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability.\n\nThe specific flaw exists within the HotTab driver. The issue results from an exposed dangerous function. An attacker can leverage this vulnerability to escalate privileges and execute arbitrary code in the context of the kernel. Was ZDI-CAN-29948.",
     "references": [
-      "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85844"
+      "https://www.winmate.com/en/Support/security-advisories",
+      "https://www.zerodayinitiative.com/advisories/ZDI-26-961/"
     ],
     "source": "NVD",
     "cisa_kev": false,
     "ransomware_campaign": false,
-    "pre_auth": true,
+    "pre_auth": false,
     "weaponized": false,
-    "epss": 1.1,
-    "epss_percentile": 66.2,
+    "epss": 0.2,
+    "epss_percentile": 4.6,
     "score_breakdown": {
-      "base_cvss": 49.0,
+      "base_cvss": 44.0,
       "freshness": 10,
       "components": [
         {
-          "signal": "Tag: auth_bypass",
-          "points": 25
+          "signal": "Tag: rce",
+          "points": 30
         },
         {
-          "signal": "Pre-Auth Remote Execution",
+          "signal": "Tag: priv_esc",
           "points": 25
         }
       ]
     },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
     "tags": [
-      "auth_bypass",
-      "pre_auth"
+      "priv_esc",
+      "rce"
     ],
     "intel_score": 109.0,
     "reasons": [
       "recently modified (last 48h)",
-      "auth_bypass+25",
-      "Pre-Auth Remote Execution (+25)"
+      "rce+30",
+      "priv_esc+25"
     ]
   },
   {
@@ -3097,7 +3670,7 @@
     "pre_auth": true,
     "weaponized": false,
     "epss": 0.8,
-    "epss_percentile": 58.0,
+    "epss_percentile": 58.8,
     "score_breakdown": {
       "base_cvss": 44.0,
       "freshness": 10,
@@ -3141,7 +3714,7 @@
     "pre_auth": true,
     "weaponized": false,
     "epss": 0.7,
-    "epss_percentile": 56.0,
+    "epss_percentile": 56.1,
     "score_breakdown": {
       "base_cvss": 44.0,
       "freshness": 10,
@@ -3185,7 +3758,7 @@
     "pre_auth": true,
     "weaponized": false,
     "epss": 0.8,
-    "epss_percentile": 57.5,
+    "epss_percentile": 57.6,
     "score_breakdown": {
       "base_cvss": 44.0,
       "freshness": 10,
@@ -3229,7 +3802,7 @@
     "pre_auth": true,
     "weaponized": false,
     "epss": 0.9,
-    "epss_percentile": 61.2,
+    "epss_percentile": 61.3,
     "score_breakdown": {
       "base_cvss": 44.0,
       "freshness": 10,
@@ -3254,55 +3827,6 @@
       "recently modified (last 48h)",
       "rce+30",
       "Pre-Auth Remote Execution (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-129514",
-    "published": "2026-11-24T14:18:02.623",
-    "last_modified": "2026-11-30T18:18:30.640",
-    "cvss_v3": 8.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Deserialization of Untrusted Data vulnerability in the application/vnd.hex+erlang request body parser in hexpm hexpm allows an unauthenticated remote attacker to execute operating system commands via a crafted Erlang external term format request body. This vulnerability was actively exploited against the hex.pm service on 2026-11-23.\n\nHexpmWeb.ErlangFormat.decode/1 in lib/hexpm_web/erlang_format.ex decodes the body with Plug.Crypto.non_executable_binary_to_term/2, which accepts maps that have a __struct__ key. HexpmWeb.PlugParser.parse/5 returns the decoded term as the request params. The parser runs in the endpoint before routing and authentication, so a POST to any route reaches it. Elixir dispatches protocols on the __struct__ key, so the client selects which Inspect and Enumerable implementations run when error reporting inspects the params. A chain through Ecto.Query.DynamicExpr and DBConnection.Stream reaches an apply/3 call on a {module, function, args} tuple taken from the request body.\n\nThis issue affects hex.pm: from 2016-02-23 before 2026-11-23; hexpm/hexpm: from ab1bbcef7cc8395d1056d3b1aa6a174353492d59 before 379b0a29bcc95164249f38ad7d772a37a8ff9533.",
-    "references": [
-      "https://cna.erlef.org/cves/CVE-2026-129514.html",
-      "https://github.com/hexpm/hexpm/commit/379b0a29bcc95164249f38ad7d772a37a8ff9533",
-      "https://github.com/hexpm/hexpm/commit/ab1bbcef7cc8395d1056d3b1aa6a174353492d59",
-      "https://github.com/hexpm/hexpm/security/advisories/GHSA-9pmm-hf4r-27pg",
-      "https://hex.pm/blog/security-incident-on-hexpm",
-      "https://osv.dev/vulnerability/EEF-CVE-2026-129514"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 3.1,
-    "epss_percentile": 88.2,
-    "score_breakdown": {
-      "base_cvss": 44.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: deserialization",
-          "points": 20
-        },
-        {
-          "signal": "Tag: in_the_wild",
-          "points": 35
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [
-      "deserialization",
-      "in_the_wild"
-    ],
-    "intel_score": 109.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "deserialization+20",
-      "in_the_wild+35"
     ]
   },
   {
@@ -3351,23 +3875,70 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-136441",
-    "published": "2026-11-24T19:18:20.130",
-    "last_modified": "2026-11-30T21:17:22.793",
+    "cve_id": "CVE-2026-82493",
+    "published": "2026-11-25T15:17:52.640",
+    "last_modified": "2026-12-01T17:17:44.240",
+    "cvss_v3": 8.8,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "openIMIS before 2026-10 contains a remote code execution vulnerability in the report module's overrideReport GraphQL mutation, which stores submitted report definitions without proper validation before rendering them with the simpleeval expression evaluator. An attacker holding only limited report add, edit, or query privileges can craft a printIf expression that leverages the datetime module to reach os.system functions, bypassing the name-prefix blocklist to execute arbitrary operating-system commands as root whenever the malicious report is later rendered by any viewer, including administrators or scheduled jobs.",
+    "references": [
+      "https://codeant.ai/security-research/cve-2026-82493-openimis-stored-report-rce",
+      "https://openimis.atlassian.net/wiki/spaces/OP/pages/5166989313/Release+2026-10",
+      "https://www.vulncheck.com/advisories/openimis-2026-10-report-module-expression-evaluator-rce-via-overridereport"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": true,
+    "epss": 1.3,
+    "epss_percentile": 72.2,
+    "score_breakdown": {
+      "base_cvss": 44.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: rce",
+          "points": 30
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [
+      "rce",
+      "weaponized"
+    ],
+    "intel_score": 109.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "rce+30",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-133971",
+    "published": "2026-11-25T23:17:21.570",
+    "last_modified": "2026-12-02T20:31:05.993",
     "cvss_v3": 9.8,
     "severity": "CRITICAL",
     "affected": [],
-    "summary": "Bytebase DBHub MCP Incorrect Authorization Authentication Bypass Vulnerability. This vulnerability allows remote attackers to bypass authentication on affected installations of Bytebase DBHub. Authentication is not required to exploit this vulnerability.\n\nThe specific flaw exists within the implementation of the MCP server. The issue results from an incorrect authorization decision when parsing untrusted SQL. An attacker can leverage this vulnerability to bypass authentication on the system. Was ZDI-CAN-27635.",
+    "summary": "An authentication bypass vulnerability exists in the web management interface of HPE Networking Management Software (Airwave). Successful exploitation could allow an unauthenticated remote attacker to gain unauthorized administrative access to the affected system, impacting the confidentiality and integrity of AirWave.",
     "references": [
-      "https://www.zerodayinitiative.com/advisories/ZDI-26-1067/"
+      "https://csaf.arubanetworking.hpe.com/2026/hpe_networking_-_hpesbnw05186.txt",
+      "https://support.hpe.com/hpesc/public/docDisplay?docId=hpesbnw05186en_us&docLocale=en_US"
     ],
     "source": "NVD",
     "cisa_kev": false,
     "ransomware_campaign": false,
     "pre_auth": true,
     "weaponized": false,
-    "epss": 1.1,
-    "epss_percentile": 66.7,
+    "epss": 1.0,
+    "epss_percentile": 63.6,
     "score_breakdown": {
       "base_cvss": 49.0,
       "freshness": 10,
@@ -3382,7 +3953,7 @@
         }
       ]
     },
-    "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
     "tags": [
       "auth_bypass",
       "pre_auth"
@@ -3395,45 +3966,31 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-129975",
-    "published": "2026-11-23T16:17:26.243",
-    "last_modified": "2026-11-30T22:17:26.900",
-    "cvss_v3": 8.1,
+    "cve_id": "CVE-2026-102128",
+    "published": "2026-09-30T21:17:01.270",
+    "last_modified": "2026-12-03T22:17:22.567",
+    "cvss_v3": 7.5,
     "severity": "HIGH",
     "affected": [],
-    "summary": "A flaw was found in gpgme. When processing crafted input, an early return following memory reallocation can leave internal buffer pointers referencing previously freed memory, resulting in a double-free condition during cleanup. A remote attacker could exploit this vulnerability to corrupt process memory, potentially leading to arbitrary code execution or a Denial of Service (DoS) crash.",
+    "summary": "An identity-verification weakness in Kiteworks Email Protection Gateway allowed the gateway to act on the Kiteworks platform on behalf of a user it had not authenticated, and to provision a platform account for an identity it did not already know. A remote, unauthenticated sender could potentially exploit this to obtain control of a platform account.",
     "references": [
-      "https://access.redhat.com/errata/RHBA-2020:4548",
-      "https://access.redhat.com/errata/RHSA-2026:102781",
-      "https://access.redhat.com/errata/RHSA-2026:104762",
-      "https://access.redhat.com/security/cve/CVE-2026-129975",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2574514",
-      "https://lists.gnu.org/archive/html/info-gnu/2026-11/msg00006.html",
-      "http://www.openwall.com/lists/oss-security/2026/11/20/13",
-      "http://www.openwall.com/lists/oss-security/2026/11/21/1",
-      "http://www.openwall.com/lists/oss-security/2026/11/22/11",
-      "http://www.openwall.com/lists/oss-security/2026/11/22/6",
-      "http://www.openwall.com/lists/oss-security/2026/11/23/14",
-      "https://lists.debian.org/debian-lts-announce/2026/11/msg00050.html"
+      "https://github.com/kiteworks/security-advisories/security/advisories/GHSA-qjvp-25r3-rgx6",
+      "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/IT/white/2026/va-26-274-01.json"
     ],
     "source": "NVD",
     "cisa_kev": false,
     "ransomware_campaign": false,
     "pre_auth": true,
     "weaponized": false,
-    "epss": 4.8,
-    "epss_percentile": 92.1,
+    "epss": 0.2,
+    "epss_percentile": 11.8,
     "score_breakdown": {
-      "base_cvss": 40.5,
+      "base_cvss": 37.5,
       "freshness": 10,
       "components": [
         {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Tag: dos",
-          "points": 3
+          "signal": "Tag: edge_perimeter",
+          "points": 35
         },
         {
           "signal": "Pre-Auth Remote Execution",
@@ -3441,17 +3998,15 @@
         }
       ]
     },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
     "tags": [
-      "dos",
-      "pre_auth",
-      "rce"
+      "edge_perimeter",
+      "pre_auth"
     ],
-    "intel_score": 108.5,
+    "intel_score": 107.5,
     "reasons": [
       "recently modified (last 48h)",
-      "rce+30",
-      "dos+3",
+      "edge_perimeter+35",
       "Pre-Auth Remote Execution (+25)"
     ]
   },
@@ -3520,7 +4075,7 @@
     "pre_auth": false,
     "weaponized": false,
     "epss": 1.1,
-    "epss_percentile": 66.0,
+    "epss_percentile": 66.1,
     "score_breakdown": {
       "base_cvss": 49.5,
       "freshness": 10,
@@ -3564,7 +4119,7 @@
     "pre_auth": false,
     "weaponized": false,
     "epss": 1.1,
-    "epss_percentile": 66.0,
+    "epss_percentile": 66.1,
     "score_breakdown": {
       "base_cvss": 49.5,
       "freshness": 10,
@@ -3608,7 +4163,7 @@
     "pre_auth": false,
     "weaponized": false,
     "epss": 1.1,
-    "epss_percentile": 66.0,
+    "epss_percentile": 66.1,
     "score_breakdown": {
       "base_cvss": 49.5,
       "freshness": 10,
@@ -3652,7 +4207,7 @@
     "pre_auth": false,
     "weaponized": false,
     "epss": 1.1,
-    "epss_percentile": 66.0,
+    "epss_percentile": 66.1,
     "score_breakdown": {
       "base_cvss": 49.5,
       "freshness": 10,
@@ -3680,34 +4235,26 @@
     ]
   },
   {
-    "cve_id": "CVE-2023-51444",
-    "published": "2024-03-20T15:15:07.700",
-    "last_modified": "2026-11-30T19:14:34.723",
-    "cvss_v3": 7.2,
+    "cve_id": "CVE-2026-93087",
+    "published": "2026-11-26T15:17:42.827",
+    "last_modified": "2026-12-03T18:17:27.897",
+    "cvss_v3": 8.2,
     "severity": "HIGH",
     "affected": [],
-    "summary": "GeoServer is an open source software server written in Java that allows users to share and edit geospatial data. An arbitrary file upload vulnerability exists in versions prior to 2.23.4 and 2.24.1 that enables an authenticated administrator with permissions to modify coverage stores through the REST Coverage Store API to upload arbitrary file contents to arbitrary file locations which can lead to remote code execution. Coverage stores that are configured using relative paths use a GeoServer Resource implementation that has validation to prevent path traversal but coverage stores that are configured using absolute paths use a different Resource implementation that does not prevent path traversal. This vulnerability can lead to executing arbitrary code. An administrator with limited privileges could also potentially exploit this to overwrite GeoServer security files and obtain full administrator privileges. Versions 2.23.4 and 2.24.1 contain a fix for this issue.",
+    "summary": "A maliciously modified field in the locally stored JSON description for an update made available by Autodesk, when processed by Autodesk Access, can cause attacker-controlled HTML content to be executed in another user's session. A local, authenticated malicious actor can leverage this vulnerability to execute arbitrary code in the context of another user if that user interacts with an injected link, resulting in privilege escalation.",
     "references": [
-      "https://github.com/geoserver/geoserver/commit/ca683170c669718cb6ad4c79e01b0451065e13b8",
-      "https://github.com/geoserver/geoserver/commit/fe235b3bb1d7f05751a4a2ef5390c36f5c9e78ae",
-      "https://github.com/geoserver/geoserver/pull/7222",
-      "https://github.com/geoserver/geoserver/security/advisories/GHSA-9v5q-2gwq-q9hq",
-      "https://osgeo-org.atlassian.net/browse/GEOS-11176",
-      "https://github.com/geoserver/geoserver/commit/ca683170c669718cb6ad4c79e01b0451065e13b8",
-      "https://github.com/geoserver/geoserver/commit/fe235b3bb1d7f05751a4a2ef5390c36f5c9e78ae",
-      "https://github.com/geoserver/geoserver/pull/7222",
-      "https://github.com/geoserver/geoserver/security/advisories/GHSA-9v5q-2gwq-q9hq",
-      "https://osgeo-org.atlassian.net/browse/GEOS-11176"
+      "https://www.autodesk.com/products/autodesk-access/overview",
+      "https://www.autodesk.com/trust/security-advisories/adsk-sa-2026-0026"
     ],
     "source": "NVD",
     "cisa_kev": false,
     "ransomware_campaign": false,
     "pre_auth": false,
     "weaponized": false,
-    "epss": 1.9,
-    "epss_percentile": 79.9,
+    "epss": 0.2,
+    "epss_percentile": 9.2,
     "score_breakdown": {
-      "base_cvss": 36.0,
+      "base_cvss": 41.0,
       "freshness": 10,
       "components": [
         {
@@ -3715,142 +4262,43 @@
           "points": 30
         },
         {
-          "signal": "Tag: path_traversal",
-          "points": 15
-        },
-        {
-          "signal": "Tag: file_write",
-          "points": 15
+          "signal": "Tag: priv_esc",
+          "points": 25
         }
       ]
     },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:H",
     "tags": [
-      "file_write",
-      "path_traversal",
+      "priv_esc",
       "rce"
     ],
     "intel_score": 106.0,
     "reasons": [
       "recently modified (last 48h)",
       "rce+30",
-      "path_traversal+15",
-      "file_write+15"
+      "priv_esc+25"
     ]
   },
   {
-    "cve_id": "CVE-2026-95449",
-    "published": "2026-11-23T17:18:00.057",
-    "last_modified": "2026-11-30T20:17:59.257",
-    "cvss_v3": 8.1,
-    "severity": "HIGH",
+    "cve_id": "CVE-2026-69899",
+    "published": "2026-11-23T22:22:11.980",
+    "last_modified": "2026-12-03T17:04:43.340",
+    "cvss_v3": 9.1,
+    "severity": "CRITICAL",
     "affected": [],
-    "summary": "In NexustalkStream::PullFrameTask of nexustalk_stream.cc, there is a possible use after free due to a race condition. This could lead to remote code execution with no additional execution privileges needed. User interaction is needed for exploitation.",
+    "summary": "Authentication bypass by spoofing in Azure DevTest Labs allows an unauthorized attacker to perform spoofing over a network.",
     "references": [
-      "https://support.google.com/product-documentation/answer/18972684"
+      "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69899"
     ],
     "source": "NVD",
     "cisa_kev": false,
     "ransomware_campaign": false,
     "pre_auth": true,
     "weaponized": false,
-    "epss": 0.5,
-    "epss_percentile": 43.1,
+    "epss": 1.1,
+    "epss_percentile": 67.9,
     "score_breakdown": {
-      "base_cvss": 40.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Pre-Auth Remote Execution",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [
-      "pre_auth",
-      "rce"
-    ],
-    "intel_score": 105.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30",
-      "Pre-Auth Remote Execution (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-21513",
-    "published": "2026-02-10T18:16:33.643",
-    "last_modified": "2026-11-30T16:17:42.470",
-    "cvss_v3": 8.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Protection mechanism failure in MSHTML Framework allows an unauthorized attacker to bypass a security feature over a network.",
-    "references": [
-      "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-21513",
-      "https://www.vicarius.io/vsociety/posts/cve-2026-21513-detection-script-security-feature-bypass-vulnerability-in-mshtml-framework",
-      "https://www.vicarius.io/vsociety/posts/cve-2026-21513-mitigation-script-security-feature-bypass-vulnerability-in-mshtml-framework",
-      "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-21513"
-    ],
-    "source": "NVD",
-    "cisa_kev": true,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 15.9,
-    "epss_percentile": 97.0,
-    "score_breakdown": {
-      "base_cvss": 44.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "CISA KEV Active Exploit",
-          "points": 40
-        },
-        {
-          "signal": "Moderate EPSS (15.9%)",
-          "points": 10
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [
-      "cisa_kev",
-      "in_the_wild"
-    ],
-    "intel_score": 104.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "CISA KEV active exploitation (+40)",
-      "Moderate EPSS prob 15.9% (+10)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-103268",
-    "published": "2026-10-01T11:17:22.073",
-    "last_modified": "2026-11-30T15:17:13.767",
-    "cvss_v3": 8.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Ghost versions before 6.62.0 contain an authentication bypass vulnerability that allows suspended staff users to reactivate their accounts through self-service password reset. Attackers with suspended staff credentials can perform password reset operations to regain active account access and restore their original privileges.",
-    "references": [
-      "https://github.com/TryGhost/Ghost/commit/de06ef5dc73f0c1559406e99b142e94c5924762c",
-      "https://github.com/TryGhost/Ghost/security/advisories/GHSA-q734-xjgc-vpj9",
-      "https://www.vulncheck.com/advisories/ghost-1.0.0-before-6.62.0-suspension-bypass-via-password-reset"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": true,
-    "epss": 0.4,
-    "epss_percentile": 31.0,
-    "score_breakdown": {
-      "base_cvss": 44.0,
+      "base_cvss": 45.5,
       "freshness": 10,
       "components": [
         {
@@ -3858,21 +4306,156 @@
           "points": 25
         },
         {
-          "signal": "Verified Weaponized Exploit",
+          "signal": "Pre-Auth Remote Execution",
           "points": 25
         }
       ]
     },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
     "tags": [
       "auth_bypass",
-      "weaponized"
+      "pre_auth"
+    ],
+    "intel_score": 105.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "auth_bypass+25",
+      "Pre-Auth Remote Execution (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-102127",
+    "published": "2026-09-30T21:17:01.117",
+    "last_modified": "2026-12-03T22:17:22.403",
+    "cvss_v3": 7.0,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "An XML parser used by Kiteworks Email Protection Gateway did not restrict external entity references. Where an optional, non-default message-processing feature is enabled, a remote and unauthenticated sender could potentially use a crafted message to read files accessible to the gateway service account, including cryptographic key material and credentials, and have them sent to a destination they control.",
+    "references": [
+      "https://github.com/kiteworks/security-advisories/security/advisories/GHSA-9jwc-h943-6f84",
+      "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/IT/white/2026/va-26-274-01.json"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 0.2,
+    "epss_percentile": 9.2,
+    "score_breakdown": {
+      "base_cvss": 35.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: edge_perimeter",
+          "points": 35
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:L",
+    "tags": [
+      "edge_perimeter",
+      "pre_auth"
+    ],
+    "intel_score": 105.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "edge_perimeter+35",
+      "Pre-Auth Remote Execution (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-102112",
+    "published": "2026-09-30T21:16:58.267",
+    "last_modified": "2026-12-03T22:17:20.133",
+    "cvss_v3": 7.8,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "A privilege escalation vulnerability in Kiteworks could allow an attacker who has already obtained code execution as an unprivileged backend service account on the appliance to escalate to root and run arbitrary commands with the highest privileges. Exploitation requires existing local access to that service account.",
+    "references": [
+      "https://github.com/kiteworks/security-advisories/security/advisories/GHSA-658c-86vw-g9hf",
+      "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/IT/white/2026/va-26-274-01.json"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 0.4,
+    "epss_percentile": 33.5,
+    "score_breakdown": {
+      "base_cvss": 39.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: rce",
+          "points": 30
+        },
+        {
+          "signal": "Tag: priv_esc",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [
+      "priv_esc",
+      "rce"
     ],
     "intel_score": 104.0,
     "reasons": [
       "recently modified (last 48h)",
-      "auth_bypass+25",
-      "Weaponized Exploit / Public PoC verified (+25)"
+      "rce+30",
+      "priv_esc+25"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-102113",
+    "published": "2026-09-30T21:16:58.427",
+    "last_modified": "2026-12-03T22:17:20.280",
+    "cvss_v3": 7.8,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "A privilege escalation vulnerability in Kiteworks could allow an attacker who has already obtained code execution as an unprivileged backend service account on the appliance to escalate to root. A privileged routine did not safely handle a filesystem path that the lower-privileged account could influence, allowing the attacker to cause a root-owned operation to run arbitrary commands with the highest privileges. Exploitation requires existing local access to that service account.",
+    "references": [
+      "https://github.com/kiteworks/security-advisories/security/advisories/GHSA-gwj7-wxrr-28v5",
+      "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/IT/white/2026/va-26-274-01.json"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 0.4,
+    "epss_percentile": 35.2,
+    "score_breakdown": {
+      "base_cvss": 39.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: rce",
+          "points": 30
+        },
+        {
+          "signal": "Tag: priv_esc",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [
+      "priv_esc",
+      "rce"
+    ],
+    "intel_score": 104.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "rce+30",
+      "priv_esc+25"
     ]
   },
   {
@@ -3920,6 +4503,95 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-131818",
+    "published": "2026-11-25T21:17:16.973",
+    "last_modified": "2026-12-02T19:15:09.743",
+    "cvss_v3": 7.8,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "ChargePoint Home Flex busybox Unnecessary Privileges Local Privilege Escalation Vulnerability. This vulnerability allows local attackers to escalate privileges on affected installations of ChargePoint Home Flex EV chargers. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability.\n\nThe specific flaw exists within the busybox binary. The issue results from the setuid flag being set. An attacker can leverage this vulnerability to escalate privileges and execute arbitrary code in the context of root. Was ZDI-CAN-29090.",
+    "references": [
+      "https://www.zerodayinitiative.com/advisories/ZDI-26-1114/"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 0.2,
+    "epss_percentile": 11.0,
+    "score_breakdown": {
+      "base_cvss": 39.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: rce",
+          "points": 30
+        },
+        {
+          "signal": "Tag: priv_esc",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [
+      "priv_esc",
+      "rce"
+    ],
+    "intel_score": 104.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "rce+30",
+      "priv_esc+25"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-131827",
+    "published": "2026-11-25T21:17:17.227",
+    "last_modified": "2026-12-03T16:26:49.137",
+    "cvss_v3": 7.8,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "RustDesk Client for Windows reg_recovery Missing Authorization Local Privilege Escalation Vulnerability. This vulnerability allows local attackers to escalate privileges on affected installations of RustDesk Client for Windows. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability.\n\nThe specific flaw exists within the main IPC endpoint exposed by the RustDesk service. The issue results from the lack of authorization prior to allowing access to functionality. An attacker can leverage this vulnerability to escalate privileges and execute arbitrary code in the context of SYSTEM. Was ZDI-CAN-34805.",
+    "references": [
+      "https://github.com/rustdesk/rustdesk/pull/17040",
+      "https://www.zerodayinitiative.com/advisories/ZDI-26-1080/"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 0.3,
+    "epss_percentile": 27.0,
+    "score_breakdown": {
+      "base_cvss": 39.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: rce",
+          "points": 30
+        },
+        {
+          "signal": "Tag: priv_esc",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [
+      "priv_esc",
+      "rce"
+    ],
+    "intel_score": 104.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "rce+30",
+      "priv_esc+25"
+    ]
+  },
+  {
     "cve_id": "CVE-2026-5433",
     "published": "2026-05-21T09:16:30.270",
     "last_modified": "2026-12-02T19:18:06.573",
@@ -3936,7 +4608,7 @@
     "pre_auth": false,
     "weaponized": false,
     "epss": 1.0,
-    "epss_percentile": 63.0,
+    "epss_percentile": 63.1,
     "score_breakdown": {
       "base_cvss": 45.5,
       "freshness": 10,
@@ -3980,7 +4652,7 @@
     "pre_auth": false,
     "weaponized": false,
     "epss": 1.3,
-    "epss_percentile": 71.5,
+    "epss_percentile": 71.6,
     "score_breakdown": {
       "base_cvss": 48.0,
       "freshness": 10,
@@ -4024,7 +4696,7 @@
     "pre_auth": true,
     "weaponized": false,
     "epss": 0.9,
-    "epss_percentile": 60.5,
+    "epss_percentile": 60.6,
     "score_breakdown": {
       "base_cvss": 50.0,
       "freshness": 10,
@@ -4068,7 +4740,7 @@
     "pre_auth": true,
     "weaponized": false,
     "epss": 0.9,
-    "epss_percentile": 60.5,
+    "epss_percentile": 60.6,
     "score_breakdown": {
       "base_cvss": 50.0,
       "freshness": 10,
@@ -4117,7 +4789,7 @@
     "pre_auth": true,
     "weaponized": false,
     "epss": 2.2,
-    "epss_percentile": 83.1,
+    "epss_percentile": 83.2,
     "score_breakdown": {
       "base_cvss": 50.0,
       "freshness": 10,
@@ -4141,6 +4813,95 @@
     "reasons": [
       "recently modified (last 48h)",
       "command_injection+18",
+      "Pre-Auth Remote Execution (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-122067",
+    "published": "2026-11-26T01:17:05.497",
+    "last_modified": "2026-12-02T20:36:52.637",
+    "cvss_v3": 8.6,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Authentication Bypass Using an Alternate Path or Channel vulnerability in Drupal REST & JSON API Authentication for Drupal allows Authentication Bypass. This issue affects REST & JSON API Authentication for Drupal versions: from 0.0.0 to 3.2.1.",
+    "references": [
+      "https://www.drupal.org/sa-contrib-2026-298"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 0.8,
+    "epss_percentile": 58.8,
+    "score_breakdown": {
+      "base_cvss": 43.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: auth_bypass",
+          "points": 25
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:L",
+    "tags": [
+      "auth_bypass",
+      "pre_auth"
+    ],
+    "intel_score": 103.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "auth_bypass+25",
+      "Pre-Auth Remote Execution (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-102143",
+    "published": "2026-09-30T21:17:03.143",
+    "last_modified": "2026-12-03T22:17:24.933",
+    "cvss_v3": 7.5,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "An unauthenticated attacker could cause a file with attacker-controlled content to be written to the appliance filesystem through an administrative upload handler that did not properly authenticate the request. This did not by itself result in code execution, which would require a separate vulnerability to place the file in an executable location.",
+    "references": [
+      "https://github.com/kiteworks/security-advisories/security/advisories/GHSA-3p9g-jh62-8f89",
+      "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/IT/white/2026/va-26-274-01.json"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 0.3,
+    "epss_percentile": 27.2,
+    "score_breakdown": {
+      "base_cvss": 37.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: rce",
+          "points": 30
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+    "tags": [
+      "pre_auth",
+      "rce"
+    ],
+    "intel_score": 102.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "rce+30",
       "Pre-Auth Remote Execution (+25)"
     ]
   },
@@ -4211,7 +4972,7 @@
     "pre_auth": true,
     "weaponized": false,
     "epss": 0.4,
-    "epss_percentile": 37.5,
+    "epss_percentile": 37.6,
     "score_breakdown": {
       "base_cvss": 37.5,
       "freshness": 10,
@@ -4241,7 +5002,7 @@
   {
     "cve_id": "CVE-2026-77224",
     "published": "2026-11-17T15:17:42.260",
-    "last_modified": "2026-12-01T17:17:43.383",
+    "last_modified": "2026-12-03T21:20:33.313",
     "cvss_v3": 7.5,
     "severity": "HIGH",
     "affected": [],
@@ -4288,736 +5049,6 @@
       "path_traversal+15",
       "file_write+15",
       "Weaponized Exploit / Public PoC verified (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2022-4991",
-    "published": "2026-06-01T17:16:23.143",
-    "last_modified": "2026-12-01T01:17:08.170",
-    "cvss_v3": 7.4,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Tychon includes an OpenSSL component that specifies an OPENSSLDIR variable as a subdirectory that may be controllable by an unprivileged user on Windows. Tychon contains a privileged service that uses this OpenSSL component. A user who can place a specially-crafted openssl.cnf file at an appropriate path may be able to achieve arbitrary code execution with SYSTEM privileges.",
-    "references": [
-      "https://www.kb.cert.org/vuls/id/730007"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.3,
-    "epss_percentile": 18.0,
-    "score_breakdown": {
-      "base_cvss": 37.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Pre-Auth Remote Execution",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
-    "tags": [
-      "pre_auth",
-      "rce"
-    ],
-    "intel_score": 102.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30",
-      "Pre-Auth Remote Execution (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-114203",
-    "published": "2026-11-24T02:17:46.410",
-    "last_modified": "2026-12-01T18:17:45.780",
-    "cvss_v3": 9.8,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "An Improper Neutralization of Special Elements used in an OS Command（'OS Command Injection') in the ASUS GPU Tweak III allows a remote user to execute arbitrary OS commands via a crafted request to an HTTP endpoint of the service.\nRefer to the '\nSecurity Update for ASUS GPU Tweak III  ' section on the ASUS Security Advisory for more information.",
-    "references": [
-      "https://www.asus.com/security-advisory"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 1.5,
-    "epss_percentile": 75.0,
-    "score_breakdown": {
-      "base_cvss": 49.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: command_injection",
-          "points": 18
-        },
-        {
-          "signal": "Pre-Auth Remote Execution",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [
-      "command_injection",
-      "pre_auth"
-    ],
-    "intel_score": 102.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "command_injection+18",
-      "Pre-Auth Remote Execution (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-136440",
-    "published": "2026-11-24T19:18:20.000",
-    "last_modified": "2026-11-30T21:17:22.670",
-    "cvss_v3": 7.3,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Python Packaging Authority pip Configuration File Incorrect Permission Assignment Local Privilege Escalation Vulnerability. This vulnerability allows local attackers to escalate privileges on affected installations of Python Packaging Authority pip. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. User interaction on the part of a target user is also required.\n\nThe specific flaw exists within the way configuration files are stored. The issue results from incorrect permissions on files. An attacker can leverage this vulnerability to escalate privileges and execute arbitrary code in the context of a target user. Was ZDI-CAN-25377.",
-    "references": [
-      "https://www.zerodayinitiative.com/advisories/ZDI-26-1066/"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.2,
-    "epss_percentile": 7.9,
-    "score_breakdown": {
-      "base_cvss": 36.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Tag: priv_esc",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [
-      "priv_esc",
-      "rce"
-    ],
-    "intel_score": 101.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30",
-      "priv_esc+25"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-136534",
-    "published": "2026-11-24T21:18:20.593",
-    "last_modified": "2026-11-30T21:17:22.903",
-    "cvss_v3": 7.3,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Devin Desktop Uncontrolled Search Path Element Local Privilege Escalation Vulnerability. This vulnerability allows local attackers to escalate privileges on affected installations of Devin Desktop. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability.\n\nThe specific flaw exists within the configuration of the Electron framework. The product loads a script file from an unsecured location. An attacker can leverage this vulnerability to escalate privileges and execute arbitrary code in the context of a target user. Was ZDI-CAN-33385.",
-    "references": [
-      "https://www.zerodayinitiative.com/advisories/ZDI-26-1045/"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.2,
-    "epss_percentile": 10.8,
-    "score_breakdown": {
-      "base_cvss": 36.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Tag: priv_esc",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [
-      "priv_esc",
-      "rce"
-    ],
-    "intel_score": 101.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30",
-      "priv_esc+25"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-136448",
-    "published": "2026-11-25T03:17:30.397",
-    "last_modified": "2026-11-30T19:17:52.957",
-    "cvss_v3": 7.3,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "A vulnerability was identified in nliautaud pico-content-editor up to 02d5ad6c820c5050c542ab9505819b5e0a0ba1af. Affected by this vulnerability is the function Uploads::saveFile/Auth::init of the file src/Uploads.php of the component Authorization Subsystem. Such manipulation of the argument PicoContentEditorUpload leads to unrestricted upload. The attack may be launched remotely. The exploit is publicly available and might be used. This product operates on a rolling release basis, ensuring continuous delivery. Consequently, there are no version details for either affected or updated releases. The vendor was contacted early about this disclosure but did not respond in any way. This vulnerability only affects products that are no longer supported by the maintainer.",
-    "references": [
-      "https://github.com/vinniboy021-blip/Advisory/blob/main/pico-content-editor-unauth-rce.md",
-      "https://vuldb.com/cve/CVE-2026-136448",
-      "https://vuldb.com/submit/1057470",
-      "https://vuldb.com/submit/1057473",
-      "https://vuldb.com/vuln/443235",
-      "https://vuldb.com/vuln/443235/cti"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.4,
-    "epss_percentile": 37.2,
-    "score_breakdown": {
-      "base_cvss": 36.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Pre-Auth Remote Execution",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
-    "tags": [
-      "pre_auth",
-      "rce"
-    ],
-    "intel_score": 101.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30",
-      "Pre-Auth Remote Execution (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2022-24818",
-    "published": "2022-04-13T21:15:07.753",
-    "last_modified": "2026-11-30T19:11:06.747",
-    "cvss_v3": 8.2,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "GeoTools is an open source Java library that provides tools for geospatial data. The GeoTools library has a number of data sources that can perform unchecked JNDI lookups, which in turn can be used to perform class deserialization and result in arbitrary code execution. Similar to the Log4J case, the vulnerability can be triggered if the JNDI names are user-provided, but requires admin-level login to be triggered. The lookups are now restricted in GeoTools 26.4, GeoTools 25.6, and GeoTools 24.6. Users unable to upgrade should ensure that any downstream application should not allow usage of remotely provided JNDI strings.",
-    "references": [
-      "https://github.com/geotools/geotools/commit/4f70fa3234391dd0cda883a20ab0ec75688cba49",
-      "https://github.com/geotools/geotools/security/advisories/GHSA-jvh2-668r-g75x",
-      "https://github.com/geotools/geotools/commit/4f70fa3234391dd0cda883a20ab0ec75688cba49",
-      "https://github.com/geotools/geotools/security/advisories/GHSA-jvh2-668r-g75x"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 2.4,
-    "epss_percentile": 84.6,
-    "score_breakdown": {
-      "base_cvss": 41.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Tag: deserialization",
-          "points": 20
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H",
-    "tags": [
-      "deserialization",
-      "rce"
-    ],
-    "intel_score": 101.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30",
-      "deserialization+20"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-125717",
-    "published": "2026-11-24T18:18:54.533",
-    "last_modified": "2026-11-30T20:17:45.997",
-    "cvss_v3": 9.6,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "Adobe Campaign Classic (ACC) is affected by an Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability that could result in privilege escalation. A low-privileged attacker could exploit this vulnerability to gain elevated access to sensitive data or functionality. Exploitation of this issue does not require user interaction. Scope is changed.",
-    "references": [
-      "https://www.adobe.com/trust/security/products/campaign/apsb26-194.html"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.6,
-    "epss_percentile": 49.5,
-    "score_breakdown": {
-      "base_cvss": 48.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: priv_esc",
-          "points": 25
-        },
-        {
-          "signal": "Tag: sqli",
-          "points": 18
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N",
-    "tags": [
-      "priv_esc",
-      "sqli"
-    ],
-    "intel_score": 101.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "priv_esc+25",
-      "sqli+18"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-125213",
-    "published": "2026-11-09T19:16:58.250",
-    "last_modified": "2026-11-30T15:19:32.783",
-    "cvss_v3": 7.0,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "FFmpeg through 9.0.2 contains a heap buffer overflow vulnerability in the PSD decoder in libavcodec/psd.c that allows attackers to corrupt heap memory on 32-bit builds by supplying a crafted PSD image. Attackers can choose dimensions and channel counts whose product exceeds 4 GB, truncating the av_malloc allocation size so decode_rle() writes attacker-controlled data past the buffer, causing crashes or possible code execution.",
-    "references": [
-      "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/25702",
-      "https://github.com/FFmpeg/FFmpeg",
-      "https://github.com/FFmpeg/FFmpeg/blob/n9.0.2/libavcodec/psd.c#L450",
-      "https://github.com/FFmpeg/FFmpeg/commit/aa4b80b54ee8645b5a77fe835ab2bbae1c9c465c",
-      "https://www.vulncheck.com/advisories/ffmpeg-through-9.0.2-heap-buffer-overflow-via-psd-decoder-rle-path"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": true,
-    "epss": 0.2,
-    "epss_percentile": 13.0,
-    "score_breakdown": {
-      "base_cvss": 35.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Verified Weaponized Exploit",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [
-      "rce",
-      "weaponized"
-    ],
-    "intel_score": 100.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30",
-      "Weaponized Exploit / Public PoC verified (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2023-25915",
-    "published": "2023-08-21T21:15:09.170",
-    "last_modified": "2026-12-01T20:17:43.117",
-    "cvss_v3": 9.9,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "Due to improper input validation, an authenticated remote attacker could execute arbitrary commands on the target system.",
-    "references": [
-      "https://csirt.divd.nl/CVE-2023-25915",
-      "https://csirt.divd.nl/DIVD-2023-00025",
-      "https://csirt.divd.nl/CVE-2023-25915",
-      "https://csirt.divd.nl/DIVD-2023-00025",
-      "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-25915"
-    ],
-    "source": "NVD",
-    "cisa_kev": true,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 2.9,
-    "epss_percentile": 87.5,
-    "score_breakdown": {
-      "base_cvss": 49.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "CISA KEV Active Exploit",
-          "points": 40
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-    "tags": [
-      "cisa_kev",
-      "in_the_wild"
-    ],
-    "intel_score": 99.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "CISA KEV active exploitation (+40)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-121900",
-    "published": "2026-11-10T22:18:27.020",
-    "last_modified": "2026-12-01T18:09:43.933",
-    "cvss_v3": 8.3,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Adobe Connect is affected by an Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability that could result in arbitrary code execution in the context of the current user. A low-privileged attacker could exploit this vulnerability to execute arbitrary SQL commands. Exploitation of this issue does not require user interaction.",
-    "references": [
-      "https://www.adobe.com/trust/security/products/connect/apsb26-191.html"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 1.0,
-    "epss_percentile": 62.6,
-    "score_breakdown": {
-      "base_cvss": 41.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Tag: sqli",
-          "points": 18
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:L",
-    "tags": [
-      "rce",
-      "sqli"
-    ],
-    "intel_score": 99.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30",
-      "sqli+18"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-136438",
-    "published": "2026-11-24T19:18:19.763",
-    "last_modified": "2026-11-30T21:17:22.433",
-    "cvss_v3": 7.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "DeepSpeed build_engine_from_ds_checkpoint Deserialization of Untrusted Data Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of DeepSpeed. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file.\n\nThe specific flaw exists within the parsing of model configuration data. The issue results from the lack of proper validation of user-supplied data, which can result in deserialization of untrusted data. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-29241.",
-    "references": [
-      "https://www.zerodayinitiative.com/advisories/ZDI-26-1064/"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.3,
-    "epss_percentile": 22.0,
-    "score_breakdown": {
-      "base_cvss": 39.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Tag: deserialization",
-          "points": 20
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [
-      "deserialization",
-      "rce"
-    ],
-    "intel_score": 99.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30",
-      "deserialization+20"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-66297",
-    "published": "2026-08-05T20:17:11.743",
-    "last_modified": "2026-12-02T13:17:17.473",
-    "cvss_v3": 8.0,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Improper Neutralization of Special Elements used in an OS Command (OS Command Injection) vulnerability in livebook-dev livebook allows command injection into generated deployment setup commands.\n\nLivebookWeb.Hub.Teams.DeploymentGroupAgentComponent.docker_instructions/2 and LivebookWeb.Hub.Teams.DeploymentGroupAgentComponent.fly_instructions/4 in lib/livebook_web/live/hub/teams/deployment_group_agent_component.ex interpolate deployment group environment variable values into the generated Docker and Fly.io setup commands without shell escaping. The values originate from the deployment group configuration and reach the sinks through Livebook.Hubs.Dockerfile.online_docker_info/3.\n\nBoth sinks place the value inside a double-quoted shell word, so a value containing a command substitution such as $(...) or backticks is evaluated by the shell without any need to break out of the quoting, and a literal double quote terminates the quoted word and allows arbitrary further tokens. The generated command is displayed in the Livebook web interface with a copy button, so a user who copies it and runs it without reviewing it first executes the injected commands on their own machine, under their own account.\n\nAn attacker requires privileges sufficient to set deployment group environment variables, while the resulting code execution occurs on the machine of whoever runs the generated command. The Kubernetes instructions are not affected, because they render the same values into a YAML manifest with escaping rather than into a shell command.\n\nThis issue affects livebook: from 0.13.0 before 0.18.7 and from 0.19.0 before 0.19.9.",
-    "references": [
-      "https://cna.erlef.org/cves/CVE-2026-66297.html",
-      "https://github.com/livebook-dev/livebook/commit/0c2487326bbb37cb1eb43bb2f76eb93ad9f8fd6b",
-      "https://github.com/livebook-dev/livebook/commit/7cf4af5c10ec645f55a10f30e5661c54f6a6b319",
-      "https://github.com/livebook-dev/livebook/commit/b2a8416d149043132fe5a14ed611e0fefc9dc9cd",
-      "https://github.com/livebook-dev/livebook/commit/f8fe9c62cb8bfc1dd0ccda4ea4a57c5e91563c85",
-      "https://github.com/livebook-dev/livebook/security/advisories/GHSA-qpjc-w5mm-73mj",
-      "https://osv.dev/vulnerability/EEF-CVE-2026-66297",
-      "https://github.com/livebook-dev/livebook/security/advisories/GHSA-qpjc-w5mm-73mj"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 2.1,
-    "epss_percentile": 82.6,
-    "score_breakdown": {
-      "base_cvss": 40.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Tag: command_injection",
-          "points": 18
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [
-      "command_injection",
-      "rce"
-    ],
-    "intel_score": 98.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30",
-      "command_injection+18"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-133303",
-    "published": "2026-11-19T17:18:51.670",
-    "last_modified": "2026-12-01T20:18:23.600",
-    "cvss_v3": 9.0,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "A vulnerability in the Audio, Web, and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to leverage pre-staged malicious content to conduct an XML injection attack due to insufficient parameter validation. A successful exploit could allow an attacker to execute arbitrary commands within the context of the system. This is MTLVULN-1862.",
-    "references": [
-      "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012",
-      "https://accenture.github.io/cyber-intelligence/micollab-exploitation/",
-      "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133303"
-    ],
-    "source": "NVD",
-    "cisa_kev": true,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 1.6,
-    "epss_percentile": 75.9,
-    "score_breakdown": {
-      "base_cvss": 45.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "CISA KEV Active Exploit",
-          "points": 40
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H",
-    "tags": [
-      "cisa_kev",
-      "in_the_wild"
-    ],
-    "intel_score": 95.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "CISA KEV active exploitation (+40)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2023-25914",
-    "published": "2023-08-21T21:15:08.970",
-    "last_modified": "2026-12-01T20:17:41.930",
-    "cvss_v3": 8.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Due to improper restriction, authenticated attackers could retrieve and read system files of the underlying server through the XML interface. The information that can be read can lead to a full system compromise.",
-    "references": [
-      "https://csirt.divd.nl/CVE-2023-25914",
-      "https://csirt.divd.nl/DIVD-2023-00025",
-      "https://csirt.divd.nl/CVE-2023-25914",
-      "https://csirt.divd.nl/DIVD-2023-00025",
-      "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-25914"
-    ],
-    "source": "NVD",
-    "cisa_kev": true,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 2.2,
-    "epss_percentile": 82.9,
-    "score_breakdown": {
-      "base_cvss": 44.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "CISA KEV Active Exploit",
-          "points": 40
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [
-      "cisa_kev",
-      "in_the_wild"
-    ],
-    "intel_score": 94.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "CISA KEV active exploitation (+40)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-134019",
-    "published": "2026-11-24T17:18:16.213",
-    "last_modified": "2026-11-30T19:17:44.373",
-    "cvss_v3": 9.8,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "PyTables is a Python package to manage extremely large amounts of data. In 3.11.1 and earlier, tables/attributeset.py treats a NumPy bytes scalar ending in a period as a pickled Python object and calls pickle.loads() when the attribute is accessed through AttributeSet.__getattr__ or AttributeSet.__getitem__. Opening an attacker-controlled HDF5 file and reading an affected metadata attribute can execute attacker-controlled code in the consumer’s process. No fixed version is available as of this review.",
-    "references": [
-      "https://github.com/PyTables/PyTables/blob/967fb5120dffd7768bf7f3fec14b04f169335ec5/RELEASE_NOTES.rst#L156-L178",
-      "https://github.com/PyTables/PyTables/commit/8ae7154191676c2ab12ba36450972d0be77efde3",
-      "https://github.com/PyTables/PyTables/security/advisories/GHSA-3r7g-mq96-7hhc",
-      "https://github.com/PyTables/PyTables/security/advisories/GHSA-3r7g-mq96-7hhc"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 1.2,
-    "epss_percentile": 70.1,
-    "score_breakdown": {
-      "base_cvss": 49.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: ai_infrastructure",
-          "points": 35
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [
-      "ai_infrastructure"
-    ],
-    "intel_score": 94.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "ai_infrastructure+35"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-108472",
-    "published": "2026-11-11T19:17:29.070",
-    "last_modified": "2026-12-02T10:17:11.457",
-    "cvss_v3": 7.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "A flaw was found in the xfs_admin utility in xfsprogs. The tool does not properly validate user-supplied parameters, allowing operating system command injection. A local attacker can exploit this issue by providing crafted input arguments, which may result in arbitrary command execution and local privilege escalation depending on how xfs_admin is executed.",
-    "references": [
-      "https://access.redhat.com/errata/RHSA-2026:104731",
-      "https://access.redhat.com/errata/RHSA-2026:106277",
-      "https://access.redhat.com/errata/RHSA-2026:106279",
-      "https://access.redhat.com/errata/RHSA-2026:106280",
-      "https://access.redhat.com/errata/RHSA-2026:106281",
-      "https://access.redhat.com/errata/RHSA-2026:106282",
-      "https://access.redhat.com/errata/RHSA-2026:106284",
-      "https://access.redhat.com/errata/RHSA-2026:106285",
-      "https://access.redhat.com/errata/RHSA-2026:99659",
-      "https://access.redhat.com/errata/RHSA-2026:99660",
-      "https://access.redhat.com/errata/RHSA-2026:99661",
-      "https://access.redhat.com/errata/RHSA-2026:99662",
-      "https://access.redhat.com/errata/RHSA-2026:99817",
-      "https://access.redhat.com/security/cve/CVE-2026-108472",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2548925",
-      "http://www.openwall.com/lists/oss-security/2026/11/11/27"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 1.1,
-    "epss_percentile": 65.9,
-    "score_breakdown": {
-      "base_cvss": 39.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: priv_esc",
-          "points": 25
-        },
-        {
-          "signal": "Tag: command_injection",
-          "points": 18
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [
-      "command_injection",
-      "priv_esc"
-    ],
-    "intel_score": 92.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "priv_esc+25",
-      "command_injection+18"
     ]
   }
 ]
