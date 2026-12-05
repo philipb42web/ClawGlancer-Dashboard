@@ -91,68 +91,69 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-61500",
-    "published": "2026-07-13T18:16:29.903",
-    "last_modified": "2026-12-01T20:19:12.590",
-    "cvss_v3": 9.8,
-    "severity": "CRITICAL",
+    "cve_id": "CVE-2026-137998",
+    "published": "2026-11-27T17:17:59.160",
+    "last_modified": "2026-12-04T17:18:42.280",
+    "cvss_v3": 7.8,
+    "severity": "HIGH",
     "affected": [],
-    "summary": "Rejetto HFS 3.0.0 through 3.2.0 derives its session-cookie signing key from the non-cryptographic Math.random() generator and discloses outputs of the same generator to unauthenticated clients during login. A remote attacker can collect a small number of login responses, reconstruct the generator's state, recover the signing key, and forge a valid administrator session cookie, leading to full administrative access and remote code execution via the server_code configuration feature.",
+    "summary": "Detoxify 0.5.3 through 0.5.4 contains an insecure deserialization vulnerability in load_checkpoint that allows attackers to execute code by supplying a crafted checkpoint file. Attackers can embed a pickle __reduce__ gadget in a .ckpt file loaded via torch.load with weights_only=False to run code with the user's privileges.",
     "references": [
-      "https://github.com/rejetto/hfs/releases/tag/v3.2.1",
-      "https://www.vulncheck.com/advisories/rejetto-hfs-session-forgery-via-predictable-signing-key",
-      "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-61500",
-      "https://www.greynoise.io/blog/check-point-security-management-servers-intrusion-campaign"
+      "https://github.com/unitaryai/detoxify/blob/v0.5.4/detoxify/detoxify.py#L38-L43",
+      "https://github.com/unitaryai/detoxify/commit/4eb4af915fc47c945a9fcd776c7e8412e5b05a76",
+      "https://github.com/unitaryai/detoxify/issues/145",
+      "https://github.com/unitaryai/detoxify/pull/146",
+      "https://www.vulncheck.com/advisories/detoxify-0.5.3-through-0.5.4-insecure-deserialization-rce-via-load-checkpoint"
     ],
     "source": "NVD",
-    "cisa_kev": true,
+    "cisa_kev": false,
     "ransomware_campaign": false,
-    "pre_auth": true,
+    "pre_auth": false,
     "weaponized": true,
-    "epss": 55.3,
-    "epss_percentile": 99.1,
+    "epss": 0.3,
+    "epss_percentile": 18.8,
     "score_breakdown": {
-      "base_cvss": 49.0,
+      "base_cvss": 39.0,
       "freshness": 10,
       "components": [
+        {
+          "signal": "Tag: ai_infrastructure",
+          "points": 35
+        },
+        {
+          "signal": "Tag: edge_perimeter",
+          "points": 35
+        },
         {
           "signal": "Tag: rce",
           "points": 30
         },
         {
-          "signal": "Pre-Auth Remote Execution",
-          "points": 25
+          "signal": "Tag: deserialization",
+          "points": 20
         },
         {
           "signal": "Verified Weaponized Exploit",
           "points": 25
-        },
-        {
-          "signal": "CISA KEV Active Exploit",
-          "points": 40
-        },
-        {
-          "signal": "High EPSS (55.3%)",
-          "points": 25
         }
       ]
     },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
     "tags": [
-      "cisa_kev",
-      "in_the_wild",
-      "pre_auth",
+      "ai_infrastructure",
+      "deserialization",
+      "edge_perimeter",
       "rce",
       "weaponized"
     ],
-    "intel_score": 204.0,
+    "intel_score": 194.0,
     "reasons": [
       "recently modified (last 48h)",
+      "ai_infrastructure+35",
+      "edge_perimeter+35",
       "rce+30",
-      "Pre-Auth Remote Execution (+25)",
-      "Weaponized Exploit / Public PoC verified (+25)",
-      "CISA KEV active exploitation (+40)",
-      "High EPSS exploit prob 55.3% (+25)"
+      "deserialization+20",
+      "Weaponized Exploit / Public PoC verified (+25)"
     ]
   },
   {
@@ -405,62 +406,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-136433",
-    "published": "2026-11-24T19:18:19.153",
-    "last_modified": "2026-12-01T20:18:46.317",
-    "cvss_v3": 7.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "PyTorch Foundation PyTorch torch_save_to_dcp Deserialization of Untrusted Data Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of PyTorch Foundation PyTorch. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file.\n\nThe specific flaw exists within the checkpoint format conversion utilities. The issue results from the lack of proper validation of user-supplied data, which can result in deserialization of untrusted data. An attacker can leverage this vulnerability to execute code in the context of the current user. Was ZDI-CAN-32834.",
-    "references": [
-      "https://www.zerodayinitiative.com/advisories/ZDI-26-1059/"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.4,
-    "epss_percentile": 34.6,
-    "score_breakdown": {
-      "base_cvss": 39.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: ai_infrastructure",
-          "points": 35
-        },
-        {
-          "signal": "Tag: edge_perimeter",
-          "points": 35
-        },
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Tag: deserialization",
-          "points": 20
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [
-      "ai_infrastructure",
-      "deserialization",
-      "edge_perimeter",
-      "rce"
-    ],
-    "intel_score": 169.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "ai_infrastructure+35",
-      "edge_perimeter+35",
-      "rce+30",
-      "deserialization+20"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-134172",
     "published": "2026-11-20T23:16:59.420",
     "last_modified": "2026-12-04T20:11:37.507",
@@ -603,6 +548,133 @@
     "weaponized": true,
     "epss": 0.5,
     "epss_percentile": 42.2,
+    "score_breakdown": {
+      "base_cvss": 39.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: ai_infrastructure",
+          "points": 35
+        },
+        {
+          "signal": "Tag: rce",
+          "points": 30
+        },
+        {
+          "signal": "Tag: deserialization",
+          "points": 20
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+    "tags": [
+      "ai_infrastructure",
+      "deserialization",
+      "rce",
+      "weaponized"
+    ],
+    "intel_score": 159.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "ai_infrastructure+35",
+      "rce+30",
+      "deserialization+20",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-137994",
+    "published": "2026-11-27T17:17:58.530",
+    "last_modified": "2026-12-04T17:18:42.280",
+    "cvss_v3": 7.8,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Leo through 6.8.10 contains an insecure deserialization vulnerability that allows attackers to execute code by embedding pickled data in unknown XML attributes of .leo outlines. Attackers can place a pickle __reduce__ gadget in a <t> or <v> element attribute that resolveUa passes to pickle.loads, executing code with user privileges when the outline is opened.",
+    "references": [
+      "https://github.com/leo-editor/leo-editor/blob/v6.8.10/leo/core/leoFileCommands.py#L220-L260",
+      "https://github.com/leo-editor/leo-editor/commit/2cdc3b1f6933c293c0f50343cadfc39b4417a613",
+      "https://github.com/leo-editor/leo-editor/issues/5078",
+      "https://github.com/leo-editor/leo-editor/pull/5079",
+      "https://www.vulncheck.com/advisories/leo-through-6.8.10-insecure-deserialization-rce-via-leo-outline-attributes",
+      "https://github.com/leo-editor/leo-editor/issues/5078"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": true,
+    "epss": 0.5,
+    "epss_percentile": 43.0,
+    "score_breakdown": {
+      "base_cvss": 39.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: ai_infrastructure",
+          "points": 35
+        },
+        {
+          "signal": "Tag: rce",
+          "points": 30
+        },
+        {
+          "signal": "Tag: deserialization",
+          "points": 20
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+    "tags": [
+      "ai_infrastructure",
+      "deserialization",
+      "rce",
+      "weaponized"
+    ],
+    "intel_score": 159.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "ai_infrastructure+35",
+      "rce+30",
+      "deserialization+20",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-138118",
+    "published": "2026-11-28T02:17:33.327",
+    "last_modified": "2026-12-04T17:18:42.280",
+    "cvss_v3": 7.8,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "HyperSpy from 1.4.0 before 2.6.0 contains an insecure deserialization vulnerability that allows attackers to execute arbitrary Python code by supplying crafted stored-model data in .hspy or .zspy files. Attackers can embed a malicious pickle payload in a component's _class_dump or a 'fn'-flagged _whitelist entry, which cloudpickle.loads() (dill in 1.x) runs when the victim restores the model.",
+    "references": [
+      "https://github.com/hyperspy/hyperspy/blob/v2.5.0/hyperspy/misc/export_dictionary.py#L187-L207",
+      "https://github.com/hyperspy/hyperspy/blob/v2.5.0/hyperspy/model.py#L106-L146",
+      "https://github.com/hyperspy/hyperspy/blob/v2.5.0/hyperspy/model.py#L645-L661",
+      "https://github.com/hyperspy/hyperspy/commit/28fdf2d0320c76c5d57a57e323ac510b2005e13d",
+      "https://github.com/hyperspy/hyperspy/commit/6382ae0ff5b0000a7aad5dc2f4b997b1d8dccb09",
+      "https://github.com/hyperspy/hyperspy/issues/3699",
+      "https://github.com/hyperspy/hyperspy/releases/tag/v2.6.0",
+      "https://github.com/hyperspy/hyperspy/security/advisories/GHSA-j975-x368-3hrr",
+      "https://www.vulncheck.com/advisories/hyperspy-1.4.0-before-2.6.0-insecure-deserialization-rce-via-stored-model-restoration",
+      "https://github.com/hyperspy/hyperspy/issues/3699",
+      "https://github.com/hyperspy/hyperspy/security/advisories/GHSA-j975-x368-3hrr"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": true,
+    "epss": 0.4,
+    "epss_percentile": 38.7,
     "score_breakdown": {
       "base_cvss": 39.0,
       "freshness": 10,
@@ -904,6 +976,68 @@
       "rce+30",
       "path_traversal+15",
       "dos+3",
+      "Pre-Auth Remote Execution (+25)",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-138090",
+    "published": "2026-11-28T23:16:57.713",
+    "last_modified": "2026-12-02T18:18:55.557",
+    "cvss_v3": 10.0,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "A vulnerability was determined in Tenda AC10U 15.03.06.48. Affected by this issue is the function ate_ifconfig_set of the file /bin/httpd of the component ATE Service. Executing a manipulation can lead to os command injection. The attack can be executed remotely. The exploit has been publicly disclosed and may be utilized.",
+    "references": [
+      "https://github.com/qwq-nm/CVE/tree/99748fed609c9e6bbf4804d809fd570caa440861/cve3",
+      "https://github.com/qwq-nm/CVE/tree/99748fed609c9e6bbf4804d809fd570caa440861/cve3/poc",
+      "https://vuldb.com/cve/CVE-2026-138090",
+      "https://vuldb.com/submit/1071530",
+      "https://vuldb.com/vuln/445007",
+      "https://vuldb.com/vuln/445007/cti",
+      "https://www.tenda.com.cn/"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": true,
+    "epss": 2.3,
+    "epss_percentile": 83.7,
+    "score_breakdown": {
+      "base_cvss": 50.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: command_injection",
+          "points": 18
+        },
+        {
+          "signal": "Tag: poc",
+          "points": 20
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+    "tags": [
+      "command_injection",
+      "poc",
+      "pre_auth",
+      "weaponized"
+    ],
+    "intel_score": 148.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "command_injection+18",
+      "poc+20",
       "Pre-Auth Remote Execution (+25)",
       "Weaponized Exploit / Public PoC verified (+25)"
     ]
@@ -1418,156 +1552,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-136428",
-    "published": "2026-11-24T19:18:18.543",
-    "last_modified": "2026-12-01T20:18:45.710",
-    "cvss_v3": 7.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "PyTorch Foundation PyTorch load_compiled_function Deserialization of Untrusted Data Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of PyTorch Foundation PyTorch. User interaction is required to exploit this vulnerability in that the target must open a malicious file.\n\nThe specific flaw exists within the load_compiled_function function. The issue results from the lack of proper validation of user-supplied data, which can result in deserialization of untrusted data. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-32603.",
-    "references": [
-      "https://www.zerodayinitiative.com/advisories/ZDI-26-1055/"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.6,
-    "epss_percentile": 49.3,
-    "score_breakdown": {
-      "base_cvss": 39.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: ai_infrastructure",
-          "points": 35
-        },
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Tag: deserialization",
-          "points": 20
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [
-      "ai_infrastructure",
-      "deserialization",
-      "rce"
-    ],
-    "intel_score": 134.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "ai_infrastructure+35",
-      "rce+30",
-      "deserialization+20"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-136431",
-    "published": "2026-11-24T19:18:18.910",
-    "last_modified": "2026-12-01T20:18:46.070",
-    "cvss_v3": 7.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "PyTorch Foundation PyTorch load_state_dict_from_url Deserialization of Untrusted Data Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of PyTorch Foundation PyTorch. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file.\n\nThe specific flaw exists within the load_state_dict_from_url function. The issue results from the lack of proper validation of user-supplied data, which can result in deserialization of untrusted data. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-32601.",
-    "references": [
-      "https://www.zerodayinitiative.com/advisories/ZDI-26-1058/"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.6,
-    "epss_percentile": 49.3,
-    "score_breakdown": {
-      "base_cvss": 39.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: ai_infrastructure",
-          "points": 35
-        },
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Tag: deserialization",
-          "points": 20
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [
-      "ai_infrastructure",
-      "deserialization",
-      "rce"
-    ],
-    "intel_score": 134.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "ai_infrastructure+35",
-      "rce+30",
-      "deserialization+20"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-136432",
-    "published": "2026-11-24T19:18:19.030",
-    "last_modified": "2026-12-01T20:18:46.190",
-    "cvss_v3": 7.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "PyTorch Foundation PyTorch FileSystemReader Deserialization of Untrusted Data Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of PyTorch. Interaction with this library is required to exploit this vulnerability but attack vectors may vary depending on the implementation.\n\nThe specific flaw exists within the FileSystemReader class. The issue results from the lack of proper validation of user-supplied data, which can result in deserialization of untrusted data. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-32600.",
-    "references": [
-      "https://www.zerodayinitiative.com/advisories/ZDI-26-1054/"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.4,
-    "epss_percentile": 34.6,
-    "score_breakdown": {
-      "base_cvss": 39.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: ai_infrastructure",
-          "points": 35
-        },
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Tag: deserialization",
-          "points": 20
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [
-      "ai_infrastructure",
-      "deserialization",
-      "rce"
-    ],
-    "intel_score": 134.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "ai_infrastructure+35",
-      "rce+30",
-      "deserialization+20"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-136435",
     "published": "2026-11-24T19:18:19.400",
     "last_modified": "2026-12-02T16:17:48.193",
@@ -1975,6 +1959,56 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-80510",
+    "published": "2026-11-27T16:18:12.660",
+    "last_modified": "2026-12-02T20:36:52.637",
+    "cvss_v3": 7.7,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Authorization Bypass Through User-Controlled Key vulnerability. An unauthenticated local attacker could potentially exploit this vulnerability, leading to Elevation of privileges.",
+    "references": [
+      "https://www.dell.com/support/kbdoc/en-cv/000534756/dsa-2026-507-security-update-for-dell-secure-connect-gateway-virtual-edition-multiple-vulnerabilities-version-2"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 0.2,
+    "epss_percentile": 10.8,
+    "score_breakdown": {
+      "base_cvss": 38.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: edge_perimeter",
+          "points": 35
+        },
+        {
+          "signal": "Tag: auth_bypass",
+          "points": 25
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+    "tags": [
+      "auth_bypass",
+      "edge_perimeter",
+      "pre_auth"
+    ],
+    "intel_score": 133.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "edge_perimeter+35",
+      "auth_bypass+25",
+      "Pre-Auth Remote Execution (+25)"
+    ]
+  },
+  {
     "cve_id": "CVE-2020-17144",
     "published": "2020-12-10T00:15:16.120",
     "last_modified": "2026-12-04T05:18:38.370",
@@ -2024,56 +2058,6 @@
       "rce+30",
       "CISA KEV active exploitation (+40)",
       "Moderate EPSS prob 36.5% (+10)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-136427",
-    "published": "2026-11-24T19:18:18.417",
-    "last_modified": "2026-12-01T20:18:45.597",
-    "cvss_v3": 7.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "PyTorch Foundation PyTorch AOTIModelPackageLoader Command Injection Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of PyTorch. Interaction with this library is required to exploit this vulnerability but attack vectors may vary depending on the implementation.\n\nThe specific flaw exists within the AOTIModelPackageLoader. The issue results from the lack of proper validation of a user-supplied string before using it to execute a system call. An attacker can leverage this vulnerability to execute code in the context of the current user. Was ZDI-CAN-32262.",
-    "references": [
-      "https://www.zerodayinitiative.com/advisories/ZDI-26-1053/"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.7,
-    "epss_percentile": 52.6,
-    "score_breakdown": {
-      "base_cvss": 39.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: ai_infrastructure",
-          "points": 35
-        },
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Tag: command_injection",
-          "points": 18
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [
-      "ai_infrastructure",
-      "command_injection",
-      "rce"
-    ],
-    "intel_score": 132.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "ai_infrastructure+35",
-      "rce+30",
-      "command_injection+18"
     ]
   },
   {
@@ -2279,6 +2263,56 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-80485",
+    "published": "2026-11-27T14:17:06.203",
+    "last_modified": "2026-12-02T21:03:36.430",
+    "cvss_v3": 8.4,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection') vulnerability. An unauthenticated local attacker could potentially exploit this vulnerability, leading to Script injection.",
+    "references": [
+      "https://www.dell.com/support/kbdoc/en-cv/000534756/dsa-2026-507-security-update-for-dell-secure-connect-gateway-virtual-edition-multiple-vulnerabilities-version-2"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 1.2,
+    "epss_percentile": 68.5,
+    "score_breakdown": {
+      "base_cvss": 42.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: edge_perimeter",
+          "points": 35
+        },
+        {
+          "signal": "Tag: command_injection",
+          "points": 18
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [
+      "command_injection",
+      "edge_perimeter",
+      "pre_auth"
+    ],
+    "intel_score": 130.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "edge_perimeter+35",
+      "command_injection+18",
+      "Pre-Auth Remote Execution (+25)"
+    ]
+  },
+  {
     "cve_id": "CVE-2026-134704",
     "published": "2026-11-22T02:17:09.620",
     "last_modified": "2026-12-04T20:10:22.710",
@@ -2383,56 +2417,6 @@
       "rce+30",
       "deserialization+20",
       "Weaponized Exploit / Public PoC verified (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-136430",
-    "published": "2026-11-24T19:18:18.790",
-    "last_modified": "2026-12-01T20:18:45.950",
-    "cvss_v3": 7.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "PyTorch Foundation PyTorch AOTIModelPackageLoader  Directory Traversal Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of PyTorch Foundation PyTorch. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file.\n\nThe specific flaw exists within the AOTInductor model package loader. The issue results from the lack of proper validation of a user-supplied path prior to using it in file operations. An attacker can leverage this vulnerability to execute code in the context of the current user. Was ZDI-CAN-33055.",
-    "references": [
-      "https://www.zerodayinitiative.com/advisories/ZDI-26-1057/"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.7,
-    "epss_percentile": 56.0,
-    "score_breakdown": {
-      "base_cvss": 39.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: ai_infrastructure",
-          "points": 35
-        },
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Tag: path_traversal",
-          "points": 15
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [
-      "ai_infrastructure",
-      "path_traversal",
-      "rce"
-    ],
-    "intel_score": 129.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "ai_infrastructure+35",
-      "rce+30",
-      "path_traversal+15"
     ]
   },
   {
@@ -2541,6 +2525,61 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-137997",
+    "published": "2026-11-27T17:17:59.007",
+    "last_modified": "2026-12-04T17:18:42.280",
+    "cvss_v3": 7.8,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "HCIPy through 0.7.1 contains an insecure deserialization vulnerability that allows attackers to execute code by supplying crafted .pkl files to read_field, read_grid or read_mode_basis. Because hcipy/util/io.py selects pickle by file extension and calls pickle.load, a __reduce__ gadget in a pupil, apodizer, PSF or mode-basis file runs code with the user's privileges.",
+    "references": [
+      "https://github.com/ehpor/hcipy/blob/v0.7.1/hcipy/util/io.py#L262-L264",
+      "https://github.com/ehpor/hcipy/commit/ce3e08a85af8d3f43dae02e01c30b3231495e763",
+      "https://github.com/ehpor/hcipy/issues/423",
+      "https://github.com/ehpor/hcipy/pull/424",
+      "https://www.vulncheck.com/advisories/hcipy-through-0.7.1-insecure-deserialization-via-pickle-files-in-io-py",
+      "https://github.com/ehpor/hcipy/issues/423"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": true,
+    "epss": 0.5,
+    "epss_percentile": 43.0,
+    "score_breakdown": {
+      "base_cvss": 39.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: ai_infrastructure",
+          "points": 35
+        },
+        {
+          "signal": "Tag: deserialization",
+          "points": 20
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+    "tags": [
+      "ai_infrastructure",
+      "deserialization",
+      "weaponized"
+    ],
+    "intel_score": 129.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "ai_infrastructure+35",
+      "deserialization+20",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
     "cve_id": "CVE-2026-136132",
     "published": "2026-11-24T15:17:33.240",
     "last_modified": "2026-12-04T19:32:40.583",
@@ -2596,26 +2635,31 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-16663",
-    "published": "2026-11-24T22:18:51.263",
-    "last_modified": "2026-12-01T21:17:13.150",
-    "cvss_v3": 8.4,
+    "cve_id": "CVE-2026-137978",
+    "published": "2026-11-27T16:18:10.817",
+    "last_modified": "2026-12-04T17:08:44.137",
+    "cvss_v3": 7.5,
     "severity": "HIGH",
     "affected": [],
-    "summary": "MCUboot's encrypted serial-recovery path contains an attacker-controlled out-of-bounds stack write in decrypt_region_inplace() in boot/boot_serial/src/boot_serial_encryption.c. The routine decrypts an uploaded encrypted image one flash sector at a time into a sector-sized stack VLA buf[sz], but when the current sector is still inside the image header it sets the destination index to the absolute header size (idx = hdr->ih_hdr_size; at boot/boot_serial/src/boot_serial_encryption.c:156) and then decrypts into &buf[idx]. The correct sibling routine boot/bootutil/src/loader.c:876 uses the sector-relative idx = hdr->ih_hdr_size - abs_off; the serial path is missing the - abs_off term, so for any sector after the first the index runs past the end of the stack buffer.\n\nThe ih_hdr_size field is a uint16_t taken verbatim from the uploaded image header. On the second sector onward, when ih_hdr_size exceeds the sector size, &buf[idx] points beyond buf and boot_enc_decrypt() writes attacker-controlled plaintext into adjacent stack frames. The path is reached pre-authentication: bs_upload() calls boot_handle_enc_fw() (boot/boot_serial/src/boot_serial.c:1208) after upload, and the pre-decryption signature gate in decrypt_image_inplace() is compiled out (#if 0 at boot/boot_serial/src/boot_serial_encryption.c:226-233), so the header is never validated before decryption.\n\nA second error in the same window computation affects the first sector. When a sector holds both the end of the header and the start of the TLV area, the decrypt length is clamped to tlv_off - (off + bytes_copied), measured from the start of the sector rather than from idx (boot/boot_serial/src/boot_serial_encryption.c:166). An encrypted image whose header and payload end within the first sector is therefore decrypted for ih_hdr_size bytes more than it should be: into the TLV area and, when the image ends near the end of the sector, past buf. This form needs no oversized header, so even an ordinary small encrypted image can trigger it, and it reaches devices with sectors of up to about 128 KiB rather than only those whose sector is smaller than the 16-bit ih_hdr_size.\n\nReaching the sink requires a build with MCUBOOT_ENC_IMAGES and serial recovery enabled, and access to the device's serial/USB recovery interface (unauthenticated by design). With the public-key encryption schemes the AES content key is wrapped to the device's public encryption key, so an attacker can author a fully crafted encrypted image — including a malicious ih_hdr_size — without the image-signing private key. The result is a controllable stack memory-corruption inside the bootloader before any signature check, providing a path to code execution in the secure-boot root of trust that bypasses image authentication, as well as a denial-of-service. A 2048-byte out-of-bounds write was reproduced under AddressSanitizer (sz=4096, off=4096, ih_hdr_size=6144).\n\nOn releases before v2.0.0 (v1.9.0 and v1.10.0) the destination is a file-scope static uint8_t buf[SOC_FLASH_ERASE_BLK_SZ] in .bss rather than the stack VLA described above — the code then lived in boot/zephyr/single_loader.c, before commit c9fa6088 relocated it to boot/boot_serial/src/boot_serial_encryption.c and changed the buffer's storage class. The out-of-bounds write is equally real and equally pre-authentication on those releases, but it corrupts adjacent static data rather than the stack, so a stack-smashing proof of concept written against a current release will not reproduce as-is there.",
+    "summary": "Nmap before 7.992 contains a use-after-free vulnerability in DNS::ResolverImpl::process_request in libnetutil/massdns.cc that frees still-referenced requests when rescheduling after DNS server disconnects. Attackers answering for at least two configured DNS servers can force a disconnect and send a precisely timed response to crash the scan, possibly enabling code execution.",
     "references": [
-      "https://github.com/mcu-tools/mcuboot/commit/6e1465c38e3dba4849caed650ad83d0ba5c277b6",
-      "https://github.com/mcu-tools/mcuboot/security/advisories/GHSA-7c8v-m3pm-wh74"
+      "https://github.com/nmap/nmap",
+      "https://github.com/nmap/nmap/blob/1bb2586a85ae41dc6824a8405e44d17309e9288c/libnetutil/massdns.cc#L1115",
+      "https://github.com/nmap/nmap/blob/v7.992/CHANGELOG",
+      "https://github.com/nmap/nmap/commit/cd74c02e2f53d57ba19a9a63398ea7d3bc7cb942",
+      "https://github.com/nmap/nmap/commit/ed8abf52f4cd2b52185b955cdd4765fa8b6f75df",
+      "https://nmap.org/changelog.html",
+      "https://www.vulncheck.com/advisories/nmap-before-7.992-use-after-free-via-parallel-dns-resolver-process-request"
     ],
     "source": "NVD",
     "cisa_kev": false,
     "ransomware_campaign": false,
     "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.4,
-    "epss_percentile": 36.4,
+    "weaponized": true,
+    "epss": 0.6,
+    "epss_percentile": 49.0,
     "score_breakdown": {
-      "base_cvss": 42.0,
+      "base_cvss": 37.5,
       "freshness": 10,
       "components": [
         {
@@ -2623,27 +2667,80 @@
           "points": 30
         },
         {
-          "signal": "Tag: poc",
-          "points": 20
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
         },
         {
-          "signal": "Pre-Auth Remote Execution",
+          "signal": "Verified Weaponized Exploit",
           "points": 25
         }
       ]
     },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
     "tags": [
-      "poc",
       "pre_auth",
-      "rce"
+      "rce",
+      "weaponized"
     ],
-    "intel_score": 127.0,
+    "intel_score": 127.5,
     "reasons": [
       "recently modified (last 48h)",
       "rce+30",
-      "poc+20",
-      "Pre-Auth Remote Execution (+25)"
+      "Pre-Auth Remote Execution (+25)",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-138159",
+    "published": "2026-11-28T03:17:07.753",
+    "last_modified": "2026-12-04T17:18:42.280",
+    "cvss_v3": 7.5,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "edbrowse through 3.8.19 contains an integer overflow in stringAndBytes() that allows malicious servers to write past a heap buffer by sending response bodies larger than 2 GB. When a user browses to an attacker-controlled HTTP, FTP, or gopher server, the oversized body skips reallocation and corrupts the heap, causing crashes or potentially code execution.",
+    "references": [
+      "https://github.com/edbrowse/edbrowse",
+      "https://github.com/edbrowse/edbrowse/blob/v3.8.19/src/stringfile.c#L260-L280",
+      "https://github.com/edbrowse/edbrowse/commit/cce285327f3ab4956a113f99b76e3d535072fbcf",
+      "https://www.vulncheck.com/advisories/edbrowse-through-3.8.19-heap-buffer-overflow-via-stringandbytes-integer-overflow"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": true,
+    "epss": 0.5,
+    "epss_percentile": 43.1,
+    "score_breakdown": {
+      "base_cvss": 37.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: rce",
+          "points": 30
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+    "tags": [
+      "pre_auth",
+      "rce",
+      "weaponized"
+    ],
+    "intel_score": 127.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "rce+30",
+      "Pre-Auth Remote Execution (+25)",
+      "Weaponized Exploit / Public PoC verified (+25)"
     ]
   },
   {
@@ -2667,6 +2764,58 @@
     "weaponized": true,
     "epss": 2.3,
     "epss_percentile": 83.9,
+    "score_breakdown": {
+      "base_cvss": 49.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: command_injection",
+          "points": 18
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [
+      "command_injection",
+      "pre_auth",
+      "weaponized"
+    ],
+    "intel_score": 127.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "command_injection+18",
+      "Pre-Auth Remote Execution (+25)",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-137964",
+    "published": "2026-11-27T16:18:09.053",
+    "last_modified": "2026-12-03T18:33:33.227",
+    "cvss_v3": 9.8,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "ToolJet before 3.21.96-LTS contains a command injection vulnerability in its GitHub Actions release workflow, which interpolates the pull request title directly into a shell run block. Attackers can submit a pull request against a release branch with shell metacharacters in its title that, once merged, executes commands with a cross-repository GITHUB_TOKEN, enabling unauthorized merges into enterprise repositories.",
+    "references": [
+      "https://github.com/ToolJet/ToolJet/security/advisories/GHSA-74h3-686h-cmvf",
+      "https://www.vulncheck.com/advisories/tooljet-before-3.21.96-lts-command-injection-via-release-workflow-pull-request-title",
+      "https://github.com/ToolJet/ToolJet/security/advisories/GHSA-74h3-686h-cmvf"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": true,
+    "epss": 2.9,
+    "epss_percentile": 87.4,
     "score_breakdown": {
       "base_cvss": 49.0,
       "freshness": 10,
@@ -3006,6 +3155,61 @@
       "recently modified (last 48h)",
       "auth_bypass+25",
       "Pre-Auth Remote Execution (+25)",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-138027",
+    "published": "2026-11-27T20:18:18.177",
+    "last_modified": "2026-12-04T17:18:42.280",
+    "cvss_v3": 7.5,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Bagel (bagel-mcp) before 2.5.5 exposes unsandboxed DuckDB SQL execution through the read-only annotated query_messages MCP tool, allowing file access and network requests. Attackers who prompt-inject the driving LLM via recorded logs or topics can invoke read_csv_auto, COPY TO, or httpfs to read and write files and perform server-side request forgery.",
+    "references": [
+      "https://github.com/Extelligence-ai/bagel/blob/v2.5.4/bagel_mcp/query.py#L11-L29",
+      "https://github.com/Extelligence-ai/bagel/blob/v2.5.4/bagel_mcp/server.py#L246",
+      "https://github.com/Extelligence-ai/bagel/commit/cbec958edd9ce105b9005c9e31631b1dc420ee4f",
+      "https://github.com/Extelligence-ai/bagel/releases/tag/v2.5.5",
+      "https://github.com/Extelligence-ai/bagel/security/advisories/GHSA-gx2g-3pch-43q5",
+      "https://www.vulncheck.com/advisories/bagel-before-2.5.5-unsandboxed-duckdb-sql-execution-via-query-messages"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": true,
+    "epss": 0.6,
+    "epss_percentile": 49.6,
+    "score_breakdown": {
+      "base_cvss": 37.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: ai_infrastructure",
+          "points": 35
+        },
+        {
+          "signal": "Tag: ssrf",
+          "points": 18
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+    "tags": [
+      "ai_infrastructure",
+      "ssrf",
+      "weaponized"
+    ],
+    "intel_score": 125.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "ai_infrastructure+35",
+      "ssrf+18",
       "Weaponized Exploit / Public PoC verified (+25)"
     ]
   },
@@ -4135,67 +4339,79 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-5121",
-    "published": "2026-03-30T08:16:18.780",
-    "last_modified": "2026-12-01T20:19:11.420",
-    "cvss_v3": 9.8,
-    "severity": "CRITICAL",
+    "cve_id": "CVE-2026-80507",
+    "published": "2026-11-27T15:17:41.580",
+    "last_modified": "2026-12-02T21:03:36.430",
+    "cvss_v3": 8.4,
+    "severity": "HIGH",
     "affected": [],
-    "summary": "A flaw was found in libarchive. On 32-bit systems, an integer overflow vulnerability exists in the zisofs block pointer allocation logic. A remote attacker can exploit this by providing a specially crafted ISO9660 image, which can lead to a heap buffer overflow. This could potentially allow for arbitrary code execution on the affected system.",
+    "summary": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains a Heap-based Buffer Overflow vulnerability. An unauthenticated local attacker could potentially exploit this vulnerability, leading to Cache poisoning and Denial of service.",
     "references": [
-      "https://access.redhat.com/errata/RHSA-2026:10065",
-      "https://access.redhat.com/errata/RHSA-2026:10097",
-      "https://access.redhat.com/errata/RHSA-2026:11768",
-      "https://access.redhat.com/errata/RHSA-2026:12071",
-      "https://access.redhat.com/errata/RHSA-2026:12274",
-      "https://access.redhat.com/errata/RHSA-2026:13812",
-      "https://access.redhat.com/errata/RHSA-2026:14773",
-      "https://access.redhat.com/errata/RHSA-2026:14937",
-      "https://access.redhat.com/errata/RHSA-2026:15087",
-      "https://access.redhat.com/errata/RHSA-2026:16008",
-      "https://access.redhat.com/errata/RHSA-2026:16009",
-      "https://access.redhat.com/errata/RHSA-2026:16030",
-      "https://access.redhat.com/errata/RHSA-2026:16174",
-      "https://access.redhat.com/errata/RHSA-2026:17596",
-      "https://access.redhat.com/errata/RHSA-2026:19724",
-      "https://access.redhat.com/errata/RHSA-2026:19725",
-      "https://access.redhat.com/errata/RHSA-2026:20040",
-      "https://access.redhat.com/errata/RHSA-2026:21690",
-      "https://access.redhat.com/errata/RHSA-2026:25096",
-      "https://access.redhat.com/errata/RHSA-2026:72502",
-      "https://access.redhat.com/errata/RHSA-2026:82304",
-      "https://access.redhat.com/errata/RHSA-2026:82322",
-      "https://access.redhat.com/errata/RHSA-2026:82347",
-      "https://access.redhat.com/errata/RHSA-2026:82354",
-      "https://access.redhat.com/errata/RHSA-2026:82372",
-      "https://access.redhat.com/errata/RHSA-2026:82857",
-      "https://access.redhat.com/errata/RHSA-2026:82888",
-      "https://access.redhat.com/errata/RHSA-2026:8510",
-      "https://access.redhat.com/errata/RHSA-2026:8517",
-      "https://access.redhat.com/errata/RHSA-2026:8521",
-      "https://access.redhat.com/errata/RHSA-2026:8534",
-      "https://access.redhat.com/errata/RHSA-2026:8864",
-      "https://access.redhat.com/errata/RHSA-2026:8866",
-      "https://access.redhat.com/errata/RHSA-2026:8867",
-      "https://access.redhat.com/errata/RHSA-2026:8873",
-      "https://access.redhat.com/errata/RHSA-2026:8908",
-      "https://access.redhat.com/errata/RHSA-2026:8944",
-      "https://access.redhat.com/errata/RHSA-2026:9026",
-      "https://access.redhat.com/errata/RHSA-2026:9592",
-      "https://access.redhat.com/errata/RHSA-2026:9832",
-      "https://access.redhat.com/security/cve/CVE-2026-5121",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2452945",
-      "https://github.com/advisories/GHSA-2vwv-vqpv-v8vc",
-      "https://github.com/libarchive/libarchive/pull/2934",
-      "https://cert-portal.siemens.com/productcert/html/ssa-585531.html"
+      "https://www.dell.com/support/kbdoc/en-cv/000534756/dsa-2026-507-security-update-for-dell-secure-connect-gateway-virtual-edition-multiple-vulnerabilities-version-2"
     ],
     "source": "NVD",
     "cisa_kev": false,
     "ransomware_campaign": false,
     "pre_auth": true,
     "weaponized": false,
-    "epss": 1.2,
-    "epss_percentile": 69.6,
+    "epss": 0.2,
+    "epss_percentile": 17.0,
+    "score_breakdown": {
+      "base_cvss": 42.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: edge_perimeter",
+          "points": 35
+        },
+        {
+          "signal": "Tag: dos",
+          "points": 3
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [
+      "dos",
+      "edge_perimeter",
+      "pre_auth"
+    ],
+    "intel_score": 115.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "edge_perimeter+35",
+      "dos+3",
+      "Pre-Auth Remote Execution (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2025-62193",
+    "published": "2026-01-15T17:16:04.347",
+    "last_modified": "2026-12-04T22:18:10.490",
+    "cvss_v3": 9.8,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "Sites running NOAA PMEL Live Access Server (LAS) are vulnerable to remote code execution via specially crafted requests that include PyFerret expressions. By leveraging a SPAWN command, a remote, unauthenticated attacker can execute arbitrary OS commands. Fixed in a version of 'gov.noaa.pmel.tmap.las.filter.RequestInputFilter.java'  from 2025-09-24.",
+    "references": [
+      "https://github.com/NOAA-PMEL/LAS/blob/main/README.md",
+      "https://github.com/NOAA-PMEL/LAS/commit/de5f9237bfd4ac5085bcc49a6e30bbc9507ddb29",
+      "https://github.com/NOAA-PMEL/LAS/commit/e69afb1898ae7e69f3e047513fc1e5570373912b",
+      "https://github.com/NOAA-PMEL/LAS/compare/b4b7306..de5f923",
+      "https://github.com/NOAA-PMEL/LAS/tree/main",
+      "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/IT/white/2026/va-26-015-01.json",
+      "https://www.cve.org/CVERecord?id=CVE-2025-62193"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 1.3,
+    "epss_percentile": 71.5,
     "score_breakdown": {
       "base_cvss": 49.0,
       "freshness": 10,
@@ -4266,50 +4482,6 @@
     "reasons": [
       "recently modified (last 48h)",
       "edge_perimeter+35",
-      "rce+30"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-136426",
-    "published": "2026-11-24T19:18:18.297",
-    "last_modified": "2026-12-01T20:18:45.473",
-    "cvss_v3": 7.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "PyTorch Foundation PyTorch PT2 File Parsing Code Injection Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of PyTorch. Interaction with this library is required to exploit this vulnerability but attack vectors may vary depending on the implementation.\n\nThe specific flaw exists within the parsing of PT2 files. The issue results from the lack of proper validation of a user-supplied string before using it to execute Python code. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-32602.",
-    "references": [
-      "https://www.zerodayinitiative.com/advisories/ZDI-26-1052/"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.5,
-    "epss_percentile": 41.3,
-    "score_breakdown": {
-      "base_cvss": 39.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: ai_infrastructure",
-          "points": 35
-        },
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [
-      "ai_infrastructure",
-      "rce"
-    ],
-    "intel_score": 114.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "ai_infrastructure+35",
       "rce+30"
     ]
   },
@@ -4834,50 +5006,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-136429",
-    "published": "2026-11-24T19:18:18.660",
-    "last_modified": "2026-12-01T20:18:45.830",
-    "cvss_v3": 7.0,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "PyTorch Foundation PyTorch PT2 File Parsing Exposed Dangerous Method Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of PyTorch Foundation PyTorch. User interaction is required to exploit this vulnerability in that the target must open a malicious file.\n\nThe specific flaw exists within the parsing of PT2 archive files. The issue results from an exposed dangerous function. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-32653.",
-    "references": [
-      "https://www.zerodayinitiative.com/advisories/ZDI-26-1056/"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.3,
-    "epss_percentile": 26.4,
-    "score_breakdown": {
-      "base_cvss": 35.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: ai_infrastructure",
-          "points": 35
-        },
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [
-      "ai_infrastructure",
-      "rce"
-    ],
-    "intel_score": 110.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "ai_infrastructure+35",
-      "rce+30"
-    ]
-  },
-  {
     "cve_id": "CVE-2020-25592",
     "published": "2020-11-06T08:15:13.503",
     "last_modified": "2026-12-03T05:19:02.260",
@@ -5182,94 +5310,6 @@
     "weaponized": false,
     "epss": 0.7,
     "epss_percentile": 56.2,
-    "score_breakdown": {
-      "base_cvss": 44.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Pre-Auth Remote Execution",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [
-      "pre_auth",
-      "rce"
-    ],
-    "intel_score": 109.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30",
-      "Pre-Auth Remote Execution (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-121017",
-    "published": "2026-11-24T08:17:05.513",
-    "last_modified": "2026-12-02T20:58:48.200",
-    "cvss_v3": 8.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "The affected products insufficiently restrict runtime-supplied visualization data, allowing to invoke local COM/ActiveX functionality on the engineering workstation, if a user is both logged in to a CODESYS Control runtime and operates a visualization. An unauthenticated remote attacker controlling a malicious runtime and tricking a user to trust it, or performing a man-in-the-middle attack on the communication between the CODESYS Control runtime and the engineering workstation, may cause arbitrary code execution on the engineering workstation.",
-    "references": [
-      "https://www.certvde.com/en/advisories/VDE-2026-154/"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.8,
-    "epss_percentile": 57.7,
-    "score_breakdown": {
-      "base_cvss": 44.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Pre-Auth Remote Execution",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [
-      "pre_auth",
-      "rce"
-    ],
-    "intel_score": 109.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30",
-      "Pre-Auth Remote Execution (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-121018",
-    "published": "2026-11-24T08:17:05.643",
-    "last_modified": "2026-12-02T20:58:48.200",
-    "cvss_v3": 8.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "The affected products insufficiently restrict runtime-supplied visualization commands, allowing local functionality on the engineering workstation to be invoked, if a user is both logged in to a CODESYS Control runtime and operates a visualization. An unauthenticated remote attacker controlling a malicious runtime and tricking a user to trust it, or performing a man-in-the-middle attack on the communication between the CODESYS Control runtime and the engineering workstation, may cause arbitrary code execution on the engineering workstation.",
-    "references": [
-      "https://www.certvde.com/en/advisories/VDE-2026-154/"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.9,
-    "epss_percentile": 61.3,
     "score_breakdown": {
       "base_cvss": 44.0,
       "freshness": 10,
