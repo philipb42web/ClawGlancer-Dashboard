@@ -1,70 +1,5 @@
 [
   {
-    "cve_id": "CVE-2026-151754",
-    "published": "2026-12-16T21:22:07.210",
-    "last_modified": "2026-12-18T05:19:28.063",
-    "cvss_v3": 9.8,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "Improper neutralization of special elements used in an OS command in a mail log-related web endpoint in Barracuda Email Security Gateway builds before 9.4.0.033 allows unauthenticated remote attackers to execute operating-system commands with the privileges of the web service via causing crafted mail metadata to appear in a log processed by this endpoint. Exploitation requires the crafted log entry to be accepted and processed.",
-    "references": [
-      "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0059.md",
-      "https://trust.barracuda.com/security/cve-2026-151754",
-      "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-151754"
-    ],
-    "source": "NVD",
-    "cisa_kev": true,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": true,
-    "epss": 2.8,
-    "epss_percentile": 87.2,
-    "score_breakdown": {
-      "base_cvss": 49.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: edge_perimeter",
-          "points": 35
-        },
-        {
-          "signal": "Tag: command_injection",
-          "points": 18
-        },
-        {
-          "signal": "Pre-Auth Remote Execution",
-          "points": 25
-        },
-        {
-          "signal": "Verified Weaponized Exploit",
-          "points": 25
-        },
-        {
-          "signal": "CISA KEV Active Exploit",
-          "points": 40
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [
-      "cisa_kev",
-      "command_injection",
-      "edge_perimeter",
-      "in_the_wild",
-      "pre_auth",
-      "weaponized"
-    ],
-    "intel_score": 202.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "edge_perimeter+35",
-      "command_injection+18",
-      "Pre-Auth Remote Execution (+25)",
-      "Weaponized Exploit / Public PoC verified (+25)",
-      "CISA KEV active exploitation (+40)"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-73689",
     "published": "2026-12-16T15:18:10.960",
     "last_modified": "2026-12-18T18:19:20.733",
@@ -176,6 +111,56 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-152654",
+    "published": "2026-12-17T20:18:28.637",
+    "last_modified": "2026-12-20T21:14:10.047",
+    "cvss_v3": 9.8,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "The management console REST API of SonicWall SMA 1000 Series appliances running firmware version 12.4.x has an authentication bypass vulnerability. A remote, unauthenticated attacker who can reach the management interface can read the appliance configuration, including can change security-relevant settings. On appliances where SSH is reachable, the attacker may be able to take control of the underlying operating system.",
+    "references": [
+      "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 1.9,
+    "epss_percentile": 81.1,
+    "score_breakdown": {
+      "base_cvss": 49.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: edge_perimeter",
+          "points": 35
+        },
+        {
+          "signal": "Tag: auth_bypass",
+          "points": 25
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [
+      "auth_bypass",
+      "edge_perimeter",
+      "pre_auth"
+    ],
+    "intel_score": 144.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "edge_perimeter+35",
+      "auth_bypass+25",
+      "Pre-Auth Remote Execution (+25)"
+    ]
+  },
+  {
     "cve_id": "CVE-2026-152966",
     "published": "2026-12-15T22:20:15.380",
     "last_modified": "2026-12-18T18:19:11.000",
@@ -281,6 +266,63 @@
       "rce+30",
       "auth_bypass+25",
       "Pre-Auth Remote Execution (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-143945",
+    "published": "2026-12-17T19:18:16.647",
+    "last_modified": "2026-12-18T17:10:54.110",
+    "cvss_v3": 9.8,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets malformed input corrupt process memory. When JSON.parse() rejects certain deeply nested, malformed documents, the iterative parser in JsonParser::ParseJsonValue() returns early from several syntax error paths without unwinding its continuation stack, so the per-level HandleScopes are closed out of order and a handle block that is still in use is released and later reused. The call throws a SyntaxError as expected, and catching it does not help, but the process keeps running with corrupted memory. A remote, unauthenticated attacker who can send JSON to an application, for example through a request body parsed with JSON.parse() or a framework JSON body parser, can crash the process and, as demonstrated to the project, execute arbitrary code. This vulnerability affects Node.js 26.x.",
+    "references": [
+      "https://cna.openjsf.org/security-advisories.html",
+      "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+      "http://www.openwall.com/lists/oss-security/2026/12/17/12",
+      "http://www.openwall.com/lists/oss-security/2026/12/17/13",
+      "https://github.com/badrelhouari/cve-2026-143945",
+      "https://github.com/v8/v8/commit/c00d450dc6098c50b94569ec8ae8a5c0ca77cb7f",
+      "https://issues.chromium.org/issues/567483993",
+      "https://news.ycombinator.com/item?id=50940790"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": true,
+    "epss": 4.8,
+    "epss_percentile": 92.4,
+    "score_breakdown": {
+      "base_cvss": 49.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: rce",
+          "points": 30
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [
+      "pre_auth",
+      "rce",
+      "weaponized"
+    ],
+    "intel_score": 139.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "rce+30",
+      "Pre-Auth Remote Execution (+25)",
+      "Weaponized Exploit / Public PoC verified (+25)"
     ]
   },
   {
@@ -1153,114 +1195,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-147383",
-    "published": "2026-12-17T15:23:52.020",
-    "last_modified": "2026-12-18T11:17:50.527",
-    "cvss_v3": 9.8,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "A flaw was found in Wasmtime's Cranelift code generator. A remote attacker can exploit this vulnerability by providing a WebAssembly (Wasm) module containing unusually large function frames, which causes offset calculations for stack spillslots (temporary memory storage locations) to wrap around. This integer wrapping leads to memory corruption, potentially allowing the attacker to execute arbitrary code or cause a denial of service.",
-    "references": [
-      "https://access.redhat.com/security/cve/CVE-2026-147383",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2591347",
-      "https://crates.io/crates/wasmtime",
-      "https://github.com/bytecodealliance/wasmtime/pull/15567",
-      "https://rustsec.org/advisories/RUSTSEC-2026-0634.html"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 1.8,
-    "epss_percentile": 79.3,
-    "score_breakdown": {
-      "base_cvss": 49.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Tag: dos",
-          "points": 3
-        },
-        {
-          "signal": "Pre-Auth Remote Execution",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [
-      "dos",
-      "pre_auth",
-      "rce"
-    ],
-    "intel_score": 117.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30",
-      "dos+3",
-      "Pre-Auth Remote Execution (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-147386",
-    "published": "2026-12-17T15:23:52.280",
-    "last_modified": "2026-12-18T11:17:50.717",
-    "cvss_v3": 9.8,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "A flaw was found in Wasmtime's Cranelift code generator component. An attacker could exploit an overflow vulnerability in jump offset calculations when processing code near extreme memory boundaries. This flaw allows an attacker to cause memory corruption, potentially leading to arbitrary code execution or a denial of service (DoS).",
-    "references": [
-      "https://access.redhat.com/security/cve/CVE-2026-147386",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2591350",
-      "https://crates.io/crates/wasmtime",
-      "https://github.com/bytecodealliance/wasmtime/pull/15566",
-      "https://rustsec.org/advisories/RUSTSEC-2026-0637.html"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 1.4,
-    "epss_percentile": 73.2,
-    "score_breakdown": {
-      "base_cvss": 49.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Tag: dos",
-          "points": 3
-        },
-        {
-          "signal": "Pre-Auth Remote Execution",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [
-      "dos",
-      "pre_auth",
-      "rce"
-    ],
-    "intel_score": 117.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30",
-      "dos+3",
-      "Pre-Auth Remote Execution (+25)"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-85282",
     "published": "2026-12-08T17:17:42.923",
     "last_modified": "2026-12-18T21:29:04.783",
@@ -1357,7 +1291,7 @@
   {
     "cve_id": "CVE-2026-154329",
     "published": "2026-12-16T21:22:25.847",
-    "last_modified": "2026-12-20T21:15:17.453",
+    "last_modified": "2026-12-21T09:48:54.617",
     "cvss_v3": 9.9,
     "severity": "CRITICAL",
     "affected": [],
@@ -1403,6 +1337,51 @@
       "recently modified (last 48h)",
       "rce+30",
       "priv_esc+25"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-74910",
+    "published": "2026-12-17T18:18:43.970",
+    "last_modified": "2026-12-18T17:20:46.730",
+    "cvss_v3": 9.9,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "An unauthenticated remote code execution is possible in RackTables due to a combination of two weaknesses in the installer.  One contributing weakness is that the function init_config() stores user-provided MySQL/MariaDB connection parameters into the installation-specific configuration file (wwwroot/inc/secret.php), but does not escape the parameter values, which enables injection of PHP code into the file.  Another contributing weakness is that the function does not check whether the file already has any contents, which under specific conditions enables an attacker to overwrite the file.",
+    "references": [
+      "https://github.com/RackTables/racktables/commit/a3aa825f0689b1ac61b363024d46b217b132b83d",
+      "http://www.openwall.com/lists/oss-security/2026/12/17/11"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 1.7,
+    "epss_percentile": 78.4,
+    "score_breakdown": {
+      "base_cvss": 49.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: rce",
+          "points": 30
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+    "tags": [
+      "pre_auth",
+      "rce"
+    ],
+    "intel_score": 114.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "rce+30",
+      "Pre-Auth Remote Execution (+25)"
     ]
   },
   {
@@ -1871,50 +1850,6 @@
     "reasons": [
       "recently modified (last 48h)",
       "rce+30",
-      "Pre-Auth Remote Execution (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-49764",
-    "published": "2026-06-15T21:17:21.470",
-    "last_modified": "2026-12-18T08:17:50.163",
-    "cvss_v3": 9.8,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "Authentication Bypass Using an Alternate Path or Channel vulnerability in Metagauss RegistrationMagic custom-registration-form-builder-with-submission-manager allows Authentication Bypass.This issue affects RegistrationMagic: from n/a through 6.0.8.6.",
-    "references": [
-      "https://patchstack.com/database/wordpress/plugin/custom-registration-form-builder-with-submission-manager/vulnerability/wordpress-registrationmagic-plugin-6-0-8-6-broken-authentication-vulnerability?_s_id=cve"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.4,
-    "epss_percentile": 38.5,
-    "score_breakdown": {
-      "base_cvss": 49.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: auth_bypass",
-          "points": 25
-        },
-        {
-          "signal": "Pre-Auth Remote Execution",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [
-      "auth_bypass",
-      "pre_auth"
-    ],
-    "intel_score": 109.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "auth_bypass+25",
       "Pre-Auth Remote Execution (+25)"
     ]
   },
@@ -2585,52 +2520,6 @@
       "recently modified (last 48h)",
       "rce+30",
       "priv_esc+25"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-109372",
-    "published": "2026-10-12T17:17:34.800",
-    "last_modified": "2026-12-18T13:17:48.373",
-    "cvss_v3": 8.7,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "ZITADEL 4.x before 4.19.2 and 3.x through 3.4.15 contains an authentication bypass in the SAML identity-provider intent callback, which verifies the assertion signature using the provider named in the request URL but resolves the user from the login intent without checking they match. Attackers with organization-administrator permission can register a SAML provider with their own signing key to obtain authenticated sessions as any user linked to another SAML provider on the instance, including in other organizations.",
-    "references": [
-      "https://codeant.ai/security-research/ghsa-x4c7-fpcx-w9q6",
-      "https://github.com/zitadel/zitadel/security/advisories/GHSA-x4c7-fpcx-w9q6",
-      "https://www.vulncheck.com/advisories/zitadel-3.0.0-before-4.19.2-account-takeover-via-saml-identity-provider-confusion"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": true,
-    "epss": 0.5,
-    "epss_percentile": 45.9,
-    "score_breakdown": {
-      "base_cvss": 43.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: auth_bypass",
-          "points": 25
-        },
-        {
-          "signal": "Verified Weaponized Exploit",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:N",
-    "tags": [
-      "auth_bypass",
-      "weaponized"
-    ],
-    "intel_score": 103.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "auth_bypass+25",
-      "Weaponized Exploit / Public PoC verified (+25)"
     ]
   },
   {
@@ -3477,54 +3366,6 @@
       "recently modified (last 48h)",
       "ai_infrastructure+35",
       "path_traversal+15"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-152151",
-    "published": "2026-12-15T12:20:23.673",
-    "last_modified": "2026-12-18T05:19:28.230",
-    "cvss_v3": 7.5,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Source review identified potential custom-host authorization bypass in RHDH Operator. A tenant-controlled Backstage resource can supply a Route hostname that the operator creates using its broader custom-host permission. If accepted by ingress admission, this may allow a tenant to claim a hostname they could not create directly.",
-    "references": [
-      "https://access.redhat.com/errata/RHSA-2026:118130",
-      "https://access.redhat.com/security/cve/CVE-2026-133354",
-      "https://access.redhat.com/security/cve/CVE-2026-152151",
-      "https://access.redhat.com/security/vulnerabilities/RHSB-2026-022",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2596856"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.5,
-    "epss_percentile": 46.9,
-    "score_breakdown": {
-      "base_cvss": 37.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: auth_bypass",
-          "points": 25
-        },
-        {
-          "signal": "Pre-Auth Remote Execution",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
-    "tags": [
-      "auth_bypass",
-      "pre_auth"
-    ],
-    "intel_score": 97.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "auth_bypass+25",
-      "Pre-Auth Remote Execution (+25)"
     ]
   },
   {
@@ -4795,6 +4636,139 @@
       "recently modified (last 48h)",
       "xss+8",
       "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-105086",
+    "published": "2026-10-04T16:16:30.183",
+    "last_modified": "2026-12-18T16:17:54.153",
+    "cvss_v3": 8.7,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "WWBN AVideo 12.4 before 29.3.0 contains a stored cross-site scripting vulnerability that allows authenticated uploaders to inject HTML by submitting doubly-encoded entities in video titles. Because safeString() strips tags before decoding entities and runs twice via setTitle() and save(), attackers can store markup that executes in trending, gallery, embed, and playlist pages.",
+    "references": [
+      "https://github.com/WWBN/AVideo/commit/c4b6ca95a0ae3efa09919a98879870086cff150e",
+      "https://github.com/WWBN/AVideo/security/advisories/GHSA-q62w-927x-vhhf",
+      "https://www.vulncheck.com/advisories/wwbn-avideo-12.4-through-29.2.0-stored-xss-via-double-encoded-video-title",
+      "https://github.com/WWBN/AVideo/security/advisories/GHSA-q62w-927x-vhhf"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": true,
+    "epss": 0.3,
+    "epss_percentile": 22.8,
+    "score_breakdown": {
+      "base_cvss": 43.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: xss",
+          "points": 8
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:N",
+    "tags": [
+      "weaponized",
+      "xss"
+    ],
+    "intel_score": 86.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "xss+8",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-105089",
+    "published": "2026-10-04T16:16:30.330",
+    "last_modified": "2026-12-18T16:17:54.360",
+    "cvss_v3": 8.7,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "WWBN AVideo before 29.3.0 contains a stored cross-site scripting vulnerability that allows users with upload permission to inject script by setting a malicious video trailer1 URL. The value is rendered unescaped in YouPHPFlix2 templates and channel playlists, letting attackers break out of onclick strings or iframe src attributes to execute JavaScript in victims' browsers.",
+    "references": [
+      "https://github.com/WWBN/AVideo/commit/c4adfde13d1f18e3a415722471efdcd8ab480035",
+      "https://github.com/WWBN/AVideo/security/advisories/GHSA-6wfr-c7fw-4xvw",
+      "https://www.vulncheck.com/advisories/wwbn-avideo-through-29.2.0-stored-xss-via-trailer1-in-youphpflix2-templates",
+      "https://github.com/WWBN/AVideo/security/advisories/GHSA-6wfr-c7fw-4xvw"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": true,
+    "epss": 0.3,
+    "epss_percentile": 22.8,
+    "score_breakdown": {
+      "base_cvss": 43.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: xss",
+          "points": 8
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:N",
+    "tags": [
+      "weaponized",
+      "xss"
+    ],
+    "intel_score": 86.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "xss+8",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-130320",
+    "published": "2026-11-16T23:17:15.177",
+    "last_modified": "2026-12-18T22:32:08.437",
+    "cvss_v3": 9.3,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "In Open Object Rexx (ooRexx) before 5.2.0, RXAPI mishandles nameArg and userid bounds checking, possibly leading to arbitrary code execution via crafted messages.",
+    "references": [
+      "https://sourceforge.net/p/oorexx/bugs/1982/",
+      "https://sourceforge.net/p/oorexx/code-0/12916/"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 0.2,
+    "epss_percentile": 5.7,
+    "score_breakdown": {
+      "base_cvss": 46.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: rce",
+          "points": 30
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+    "tags": [
+      "rce"
+    ],
+    "intel_score": 86.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "rce+30"
     ]
   }
 ]

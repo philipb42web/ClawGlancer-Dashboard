@@ -1,70 +1,5 @@
 [
   {
-    "cve_id": "CVE-2026-151754",
-    "published": "2026-12-16T21:22:07.210",
-    "last_modified": "2026-12-18T05:19:28.063",
-    "cvss_v3": 9.8,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "Improper neutralization of special elements used in an OS command in a mail log-related web endpoint in Barracuda Email Security Gateway builds before 9.4.0.033 allows unauthenticated remote attackers to execute operating-system commands with the privileges of the web service via causing crafted mail metadata to appear in a log processed by this endpoint. Exploitation requires the crafted log entry to be accepted and processed.",
-    "references": [
-      "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0059.md",
-      "https://trust.barracuda.com/security/cve-2026-151754",
-      "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-151754"
-    ],
-    "source": "NVD",
-    "cisa_kev": true,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": true,
-    "epss": 2.8,
-    "epss_percentile": 87.2,
-    "score_breakdown": {
-      "base_cvss": 49.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: edge_perimeter",
-          "points": 35
-        },
-        {
-          "signal": "Tag: command_injection",
-          "points": 18
-        },
-        {
-          "signal": "Pre-Auth Remote Execution",
-          "points": 25
-        },
-        {
-          "signal": "Verified Weaponized Exploit",
-          "points": 25
-        },
-        {
-          "signal": "CISA KEV Active Exploit",
-          "points": 40
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [
-      "cisa_kev",
-      "command_injection",
-      "edge_perimeter",
-      "in_the_wild",
-      "pre_auth",
-      "weaponized"
-    ],
-    "intel_score": 202.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "edge_perimeter+35",
-      "command_injection+18",
-      "Pre-Auth Remote Execution (+25)",
-      "Weaponized Exploit / Public PoC verified (+25)",
-      "CISA KEV active exploitation (+40)"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-73689",
     "published": "2026-12-16T15:18:10.960",
     "last_modified": "2026-12-18T18:19:20.733",
@@ -176,6 +111,56 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-152654",
+    "published": "2026-12-17T20:18:28.637",
+    "last_modified": "2026-12-20T21:14:10.047",
+    "cvss_v3": 9.8,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "The management console REST API of SonicWall SMA 1000 Series appliances running firmware version 12.4.x has an authentication bypass vulnerability. A remote, unauthenticated attacker who can reach the management interface can read the appliance configuration, including can change security-relevant settings. On appliances where SSH is reachable, the attacker may be able to take control of the underlying operating system.",
+    "references": [
+      "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 1.9,
+    "epss_percentile": 81.1,
+    "score_breakdown": {
+      "base_cvss": 49.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: edge_perimeter",
+          "points": 35
+        },
+        {
+          "signal": "Tag: auth_bypass",
+          "points": 25
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [
+      "auth_bypass",
+      "edge_perimeter",
+      "pre_auth"
+    ],
+    "intel_score": 144.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "edge_perimeter+35",
+      "auth_bypass+25",
+      "Pre-Auth Remote Execution (+25)"
+    ]
+  },
+  {
     "cve_id": "CVE-2026-152966",
     "published": "2026-12-15T22:20:15.380",
     "last_modified": "2026-12-18T18:19:11.000",
@@ -281,6 +266,63 @@
       "rce+30",
       "auth_bypass+25",
       "Pre-Auth Remote Execution (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-143945",
+    "published": "2026-12-17T19:18:16.647",
+    "last_modified": "2026-12-18T17:10:54.110",
+    "cvss_v3": 9.8,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets malformed input corrupt process memory. When JSON.parse() rejects certain deeply nested, malformed documents, the iterative parser in JsonParser::ParseJsonValue() returns early from several syntax error paths without unwinding its continuation stack, so the per-level HandleScopes are closed out of order and a handle block that is still in use is released and later reused. The call throws a SyntaxError as expected, and catching it does not help, but the process keeps running with corrupted memory. A remote, unauthenticated attacker who can send JSON to an application, for example through a request body parsed with JSON.parse() or a framework JSON body parser, can crash the process and, as demonstrated to the project, execute arbitrary code. This vulnerability affects Node.js 26.x.",
+    "references": [
+      "https://cna.openjsf.org/security-advisories.html",
+      "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+      "http://www.openwall.com/lists/oss-security/2026/12/17/12",
+      "http://www.openwall.com/lists/oss-security/2026/12/17/13",
+      "https://github.com/badrelhouari/cve-2026-143945",
+      "https://github.com/v8/v8/commit/c00d450dc6098c50b94569ec8ae8a5c0ca77cb7f",
+      "https://issues.chromium.org/issues/567483993",
+      "https://news.ycombinator.com/item?id=50940790"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": true,
+    "epss": 4.8,
+    "epss_percentile": 92.4,
+    "score_breakdown": {
+      "base_cvss": 49.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: rce",
+          "points": 30
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [
+      "pre_auth",
+      "rce",
+      "weaponized"
+    ],
+    "intel_score": 139.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "rce+30",
+      "Pre-Auth Remote Execution (+25)",
+      "Weaponized Exploit / Public PoC verified (+25)"
     ]
   },
   {
@@ -1153,114 +1195,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-147383",
-    "published": "2026-12-17T15:23:52.020",
-    "last_modified": "2026-12-18T11:17:50.527",
-    "cvss_v3": 9.8,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "A flaw was found in Wasmtime's Cranelift code generator. A remote attacker can exploit this vulnerability by providing a WebAssembly (Wasm) module containing unusually large function frames, which causes offset calculations for stack spillslots (temporary memory storage locations) to wrap around. This integer wrapping leads to memory corruption, potentially allowing the attacker to execute arbitrary code or cause a denial of service.",
-    "references": [
-      "https://access.redhat.com/security/cve/CVE-2026-147383",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2591347",
-      "https://crates.io/crates/wasmtime",
-      "https://github.com/bytecodealliance/wasmtime/pull/15567",
-      "https://rustsec.org/advisories/RUSTSEC-2026-0634.html"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 1.8,
-    "epss_percentile": 79.3,
-    "score_breakdown": {
-      "base_cvss": 49.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Tag: dos",
-          "points": 3
-        },
-        {
-          "signal": "Pre-Auth Remote Execution",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [
-      "dos",
-      "pre_auth",
-      "rce"
-    ],
-    "intel_score": 117.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30",
-      "dos+3",
-      "Pre-Auth Remote Execution (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-147386",
-    "published": "2026-12-17T15:23:52.280",
-    "last_modified": "2026-12-18T11:17:50.717",
-    "cvss_v3": 9.8,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "A flaw was found in Wasmtime's Cranelift code generator component. An attacker could exploit an overflow vulnerability in jump offset calculations when processing code near extreme memory boundaries. This flaw allows an attacker to cause memory corruption, potentially leading to arbitrary code execution or a denial of service (DoS).",
-    "references": [
-      "https://access.redhat.com/security/cve/CVE-2026-147386",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2591350",
-      "https://crates.io/crates/wasmtime",
-      "https://github.com/bytecodealliance/wasmtime/pull/15566",
-      "https://rustsec.org/advisories/RUSTSEC-2026-0637.html"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 1.4,
-    "epss_percentile": 73.2,
-    "score_breakdown": {
-      "base_cvss": 49.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Tag: dos",
-          "points": 3
-        },
-        {
-          "signal": "Pre-Auth Remote Execution",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [
-      "dos",
-      "pre_auth",
-      "rce"
-    ],
-    "intel_score": 117.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30",
-      "dos+3",
-      "Pre-Auth Remote Execution (+25)"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-85282",
     "published": "2026-12-08T17:17:42.923",
     "last_modified": "2026-12-18T21:29:04.783",
@@ -1357,7 +1291,7 @@
   {
     "cve_id": "CVE-2026-154329",
     "published": "2026-12-16T21:22:25.847",
-    "last_modified": "2026-12-20T21:15:17.453",
+    "last_modified": "2026-12-21T09:48:54.617",
     "cvss_v3": 9.9,
     "severity": "CRITICAL",
     "affected": [],
@@ -1403,6 +1337,51 @@
       "recently modified (last 48h)",
       "rce+30",
       "priv_esc+25"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-74910",
+    "published": "2026-12-17T18:18:43.970",
+    "last_modified": "2026-12-18T17:20:46.730",
+    "cvss_v3": 9.9,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "An unauthenticated remote code execution is possible in RackTables due to a combination of two weaknesses in the installer.  One contributing weakness is that the function init_config() stores user-provided MySQL/MariaDB connection parameters into the installation-specific configuration file (wwwroot/inc/secret.php), but does not escape the parameter values, which enables injection of PHP code into the file.  Another contributing weakness is that the function does not check whether the file already has any contents, which under specific conditions enables an attacker to overwrite the file.",
+    "references": [
+      "https://github.com/RackTables/racktables/commit/a3aa825f0689b1ac61b363024d46b217b132b83d",
+      "http://www.openwall.com/lists/oss-security/2026/12/17/11"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 1.7,
+    "epss_percentile": 78.4,
+    "score_breakdown": {
+      "base_cvss": 49.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: rce",
+          "points": 30
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+    "tags": [
+      "pre_auth",
+      "rce"
+    ],
+    "intel_score": 114.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "rce+30",
+      "Pre-Auth Remote Execution (+25)"
     ]
   },
   {
@@ -1871,50 +1850,6 @@
     "reasons": [
       "recently modified (last 48h)",
       "rce+30",
-      "Pre-Auth Remote Execution (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-49764",
-    "published": "2026-06-15T21:17:21.470",
-    "last_modified": "2026-12-18T08:17:50.163",
-    "cvss_v3": 9.8,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "Authentication Bypass Using an Alternate Path or Channel vulnerability in Metagauss RegistrationMagic custom-registration-form-builder-with-submission-manager allows Authentication Bypass.This issue affects RegistrationMagic: from n/a through 6.0.8.6.",
-    "references": [
-      "https://patchstack.com/database/wordpress/plugin/custom-registration-form-builder-with-submission-manager/vulnerability/wordpress-registrationmagic-plugin-6-0-8-6-broken-authentication-vulnerability?_s_id=cve"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.4,
-    "epss_percentile": 38.5,
-    "score_breakdown": {
-      "base_cvss": 49.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: auth_bypass",
-          "points": 25
-        },
-        {
-          "signal": "Pre-Auth Remote Execution",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [
-      "auth_bypass",
-      "pre_auth"
-    ],
-    "intel_score": 109.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "auth_bypass+25",
       "Pre-Auth Remote Execution (+25)"
     ]
   },
@@ -2585,52 +2520,6 @@
       "recently modified (last 48h)",
       "rce+30",
       "priv_esc+25"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-109372",
-    "published": "2026-10-12T17:17:34.800",
-    "last_modified": "2026-12-18T13:17:48.373",
-    "cvss_v3": 8.7,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "ZITADEL 4.x before 4.19.2 and 3.x through 3.4.15 contains an authentication bypass in the SAML identity-provider intent callback, which verifies the assertion signature using the provider named in the request URL but resolves the user from the login intent without checking they match. Attackers with organization-administrator permission can register a SAML provider with their own signing key to obtain authenticated sessions as any user linked to another SAML provider on the instance, including in other organizations.",
-    "references": [
-      "https://codeant.ai/security-research/ghsa-x4c7-fpcx-w9q6",
-      "https://github.com/zitadel/zitadel/security/advisories/GHSA-x4c7-fpcx-w9q6",
-      "https://www.vulncheck.com/advisories/zitadel-3.0.0-before-4.19.2-account-takeover-via-saml-identity-provider-confusion"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": true,
-    "epss": 0.5,
-    "epss_percentile": 45.9,
-    "score_breakdown": {
-      "base_cvss": 43.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: auth_bypass",
-          "points": 25
-        },
-        {
-          "signal": "Verified Weaponized Exploit",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:N",
-    "tags": [
-      "auth_bypass",
-      "weaponized"
-    ],
-    "intel_score": 103.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "auth_bypass+25",
-      "Weaponized Exploit / Public PoC verified (+25)"
     ]
   },
   {
@@ -3477,54 +3366,6 @@
       "recently modified (last 48h)",
       "ai_infrastructure+35",
       "path_traversal+15"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-152151",
-    "published": "2026-12-15T12:20:23.673",
-    "last_modified": "2026-12-18T05:19:28.230",
-    "cvss_v3": 7.5,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Source review identified potential custom-host authorization bypass in RHDH Operator. A tenant-controlled Backstage resource can supply a Route hostname that the operator creates using its broader custom-host permission. If accepted by ingress admission, this may allow a tenant to claim a hostname they could not create directly.",
-    "references": [
-      "https://access.redhat.com/errata/RHSA-2026:118130",
-      "https://access.redhat.com/security/cve/CVE-2026-133354",
-      "https://access.redhat.com/security/cve/CVE-2026-152151",
-      "https://access.redhat.com/security/vulnerabilities/RHSB-2026-022",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2596856"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.5,
-    "epss_percentile": 46.9,
-    "score_breakdown": {
-      "base_cvss": 37.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: auth_bypass",
-          "points": 25
-        },
-        {
-          "signal": "Pre-Auth Remote Execution",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
-    "tags": [
-      "auth_bypass",
-      "pre_auth"
-    ],
-    "intel_score": 97.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "auth_bypass+25",
-      "Pre-Auth Remote Execution (+25)"
     ]
   },
   {
@@ -5746,55 +5587,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-145930",
-    "published": "2026-12-16T16:19:03.337",
-    "last_modified": "2026-12-18T05:19:25.637",
-    "cvss_v3": 7.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ntls: set the copy cursor before cloning plaintext\n\ntls_sw_sendmsg_locked() copies into the open record by cloning space\nwith tls_clone_plaintext_msg() and filling it with\nsk_msg_memcopy_from_iter(), which starts at sg.curr and sg.copybreak\nas left by whatever last added to the record. The copy trusts other\npaths to leave that cursor in the right state, and they have not.\n\nSince commit d829e9c4112b (\"tls: convert to generic sk_msg interface\"),\nthe path that adds the caller's own pages (sendpage, later splice) did\nnot move sg.curr, so the next copy wrote into those pages. Commit\nc5a595000e26 (\"net: tls, update curr on splice as well\") fixed that by\nmaking the splice path leave sg.curr at sg.end with copybreak 0. That\nis only correct if the clone adds a new element. sk_msg_clone() instead\ngrows the last element when the cloned range is contiguous with it, so\nsg.end does not move, and the copy starts at an unused slot, wraps\naround the ring and writes from sg.start, into the spliced pages again.\n\nThe spliced pages can be page cache pages of a file the caller opened\nread-only, so an unprivileged user can change the cached contents of a\nfile it cannot write.\n\nThe copy path always appends after the data already in the record, so\nset the cursor there before cloning: on the last element with copybreak\nat its length, or at sg.start when the record is empty, as\nsk_msg_reset_curr() does. That holds whether the clone grows the last\nelement or adds a new one, and it covers every path that adds to the\nrecord, whatever state it left the cursor in.\n\nThis is where the cursor should have been set all along. With it set\nhere, the copy never depended on the splice path moving sg.curr, so\nneither the original bug nor the one introduced by its fix would\nhave existed.\n\nI found this bug during an LLM-based audit. Kyle Zeng and Eddy\nTsalolikhin independently reported it before and are credited below.",
-    "references": [
-      "https://git.kernel.org/stable/c/6d1faf94e3126a07d23a9de37452ec41a5944988",
-      "https://git.kernel.org/stable/c/755292ce52d3f58ca2b120a6ced0b5148aeeb3d2",
-      "https://git.kernel.org/stable/c/77c9d3270972304ee0b961fd1f83a99b53999b2c",
-      "https://git.kernel.org/stable/c/80a141905909ae1f46938180e7fb8c7291363c9a",
-      "https://git.kernel.org/stable/c/8e14e50420794e31475a25531b0fd63a87fabf3e",
-      "https://git.kernel.org/stable/c/97ae4cfa3f287c2e5ed151a3e3de77f79bab975d",
-      "http://www.openwall.com/lists/oss-security/2026/12/16/17",
-      "http://www.openwall.com/lists/oss-security/2026/12/16/3",
-      "http://www.openwall.com/lists/oss-security/2026/12/16/7",
-      "http://www.openwall.com/lists/oss-security/2026/12/17/2",
-      "http://www.openwall.com/lists/oss-security/2026/12/17/3",
-      "https://agus.red/DirtyWrap#fix"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.6,
-    "epss_percentile": 50.7,
-    "score_breakdown": {
-      "base_cvss": 39.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: ai_infrastructure",
-          "points": 35
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [
-      "ai_infrastructure"
-    ],
-    "intel_score": 84.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "ai_infrastructure+35"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-146197",
     "published": "2026-12-16T16:19:42.490",
     "last_modified": "2026-12-20T21:06:32.620",
@@ -5921,6 +5713,82 @@
       "recently modified (last 48h)",
       "path_traversal+15",
       "file_write+15"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-132171",
+    "published": "2026-12-17T18:18:05.403",
+    "last_modified": "2026-12-20T20:48:28.090",
+    "cvss_v3": 8.8,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "IBM Langflow OSS 1.0.0 through 1.13.1 could allow a remote authenticated attacker to execute arbitrary code due to improper neutralization of special elements used in code ('code injection'), resulting from an AST sandbox bypass.",
+    "references": [
+      "https://www.ibm.com/support/pages/node/7299648"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 1.1,
+    "epss_percentile": 67.7,
+    "score_breakdown": {
+      "base_cvss": 44.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: rce",
+          "points": 30
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [
+      "rce"
+    ],
+    "intel_score": 84.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "rce+30"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-136664",
+    "published": "2026-12-17T18:18:10.013",
+    "last_modified": "2026-12-20T20:53:53.090",
+    "cvss_v3": 8.8,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "IBM Langflow OSS 1.0.0 through 1.13.3 could allow a remote authenticated attacker to execute arbitrary code due to improper control of code generation.",
+    "references": [
+      "https://www.ibm.com/support/pages/node/7300040"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 1.2,
+    "epss_percentile": 69.8,
+    "score_breakdown": {
+      "base_cvss": 44.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: rce",
+          "points": 30
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [
+      "rce"
+    ],
+    "intel_score": 84.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "rce+30"
     ]
   },
   {
@@ -6516,47 +6384,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-119789",
-    "published": "2026-12-15T10:19:51.943",
-    "last_modified": "2026-12-18T05:19:19.953",
-    "cvss_v3": 9.1,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "A flaw was found in kubev2v/forklift, the upstream of Red Hat Migration Toolkit for Virtualization (MTV). A Provider's spec.secret field is an ObjectReference that carries its own namespace, and neither the provider validating webhook nor the provider controller verifies that the referenced Secret belongs to the Provider's own namespace. \nBecause the forklift controller runs with a cluster-wide role that can read Secrets in every namespace and performs a connection test using the referenced Secret's credentials against the user-controlled provider URL, a user able to create Provider resources in one namespace can cause Secrets from other namespaces to be read and their contents (such as ServiceAccount tokens) sent to an attacker-controlled endpoint. \nThis results in a tenant isolation bypass and information disclosure, which may lead to privilege escalation and cluster compromise.",
-    "references": [
-      "https://access.redhat.com/errata/RHSA-2026:117540",
-      "https://access.redhat.com/errata/RHSA-2026:118359",
-      "https://access.redhat.com/security/cve/CVE-2026-119789",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2564175"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 1.1,
-    "epss_percentile": 67.4,
-    "score_breakdown": {
-      "base_cvss": 45.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: priv_esc",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H",
-    "tags": [
-      "priv_esc"
-    ],
-    "intel_score": 80.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "priv_esc+25"
-    ]
-  },
-  {
     "cve_id": "CVE-2025-13845",
     "published": "2026-01-15T19:16:02.937",
     "last_modified": "2026-12-19T04:11:24.080",
@@ -6574,88 +6401,6 @@
     "weaponized": false,
     "epss": 0.4,
     "epss_percentile": 33.4,
-    "score_breakdown": {
-      "base_cvss": 39.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [
-      "rce"
-    ],
-    "intel_score": 79.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-11332",
-    "published": "2026-06-05T09:16:26.070",
-    "last_modified": "2026-12-18T05:19:20.133",
-    "cvss_v3": 7.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "A flaw was found in ansible-core. The ansible-galaxy role install command processes dependency specifications from a role's meta/requirements.yml file. Due to improper neutralization of argument delimiters, a malicious role author can inject arbitrary git configuration flags through the src field. This allows arbitrary code execution on the machine of a user who installs the role via ansible-galaxy role install.",
-    "references": [
-      "https://access.redhat.com/errata/RHSA-2026:118359",
-      "https://access.redhat.com/errata/RHSA-2026:42078",
-      "https://access.redhat.com/errata/RHSA-2026:42079",
-      "https://access.redhat.com/errata/RHSA-2026:42080",
-      "https://access.redhat.com/errata/RHSA-2026:46836",
-      "https://access.redhat.com/errata/RHSA-2026:50340",
-      "https://access.redhat.com/errata/RHSA-2026:50344",
-      "https://access.redhat.com/errata/RHSA-2026:50357",
-      "https://access.redhat.com/errata/RHSA-2026:50479",
-      "https://access.redhat.com/errata/RHSA-2026:57148",
-      "https://access.redhat.com/errata/RHSA-2026:57149",
-      "https://access.redhat.com/errata/RHSA-2026:63385",
-      "https://access.redhat.com/errata/RHSA-2026:63386",
-      "https://access.redhat.com/errata/RHSA-2026:63387",
-      "https://access.redhat.com/errata/RHSA-2026:66248",
-      "https://access.redhat.com/errata/RHSA-2026:67465",
-      "https://access.redhat.com/errata/RHSA-2026:67466",
-      "https://access.redhat.com/errata/RHSA-2026:67467",
-      "https://access.redhat.com/errata/RHSA-2026:83703",
-      "https://access.redhat.com/errata/RHSA-2026:87124",
-      "https://access.redhat.com/errata/RHSA-2026:92281",
-      "https://access.redhat.com/errata/RHSA-2026:92284",
-      "https://access.redhat.com/security/cve/CVE-2026-11332",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2485379",
-      "https://github.com/ansible/ansible",
-      "https://access.redhat.com/errata/RHSA-2026:42078",
-      "https://access.redhat.com/errata/RHSA-2026:42079",
-      "https://access.redhat.com/errata/RHSA-2026:42080",
-      "https://access.redhat.com/errata/RHSA-2026:46836",
-      "https://access.redhat.com/errata/RHSA-2026:50340",
-      "https://access.redhat.com/errata/RHSA-2026:50344",
-      "https://access.redhat.com/errata/RHSA-2026:50357",
-      "https://access.redhat.com/errata/RHSA-2026:50479",
-      "https://access.redhat.com/errata/RHSA-2026:57148",
-      "https://access.redhat.com/errata/RHSA-2026:57149",
-      "https://access.redhat.com/errata/RHSA-2026:63385",
-      "https://access.redhat.com/errata/RHSA-2026:63386",
-      "https://access.redhat.com/errata/RHSA-2026:63387",
-      "https://access.redhat.com/errata/RHSA-2026:66248",
-      "https://access.redhat.com/errata/RHSA-2026:67465",
-      "https://access.redhat.com/errata/RHSA-2026:67466",
-      "https://access.redhat.com/errata/RHSA-2026:67467",
-      "https://access.redhat.com/security/cve/CVE-2026-11332",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2485379",
-      "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-11332.json"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.2,
-    "epss_percentile": 13.2,
     "score_breakdown": {
       "base_cvss": 39.0,
       "freshness": 10,
@@ -6804,83 +6549,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-95519",
-    "published": "2026-09-24T14:18:20.153",
-    "last_modified": "2026-12-18T05:19:37.060",
-    "cvss_v3": 7.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "A flaw was found in rpm. An attacker can supply a crafted manifest file that, when processed by a user or automation using `rpm -q -p` or similar manifest-processing flows, leads to arbitrary code execution. This occurs because manifest entries are unexpectedly macro-expanded before being opened, allowing embedded shell commands to run with the privileges of the `rpm` process. Successful exploitation can lead to a full compromise of confidentiality, integrity, and availability for the affected account.",
-    "references": [
-      "https://access.redhat.com/errata/RHSA-2026:111400",
-      "https://access.redhat.com/errata/RHSA-2026:112727",
-      "https://access.redhat.com/errata/RHSA-2026:112781",
-      "https://access.redhat.com/errata/RHSA-2026:113905",
-      "https://access.redhat.com/errata/RHSA-2026:113906",
-      "https://access.redhat.com/errata/RHSA-2026:113932",
-      "https://access.redhat.com/errata/RHSA-2026:113933",
-      "https://access.redhat.com/errata/RHSA-2026:113934",
-      "https://access.redhat.com/errata/RHSA-2026:113935",
-      "https://access.redhat.com/errata/RHSA-2026:113937",
-      "https://access.redhat.com/errata/RHSA-2026:113966",
-      "https://access.redhat.com/errata/RHSA-2026:113969",
-      "https://access.redhat.com/errata/RHSA-2026:113970",
-      "https://access.redhat.com/errata/RHSA-2026:115664",
-      "https://access.redhat.com/errata/RHSA-2026:115665",
-      "https://access.redhat.com/errata/RHSA-2026:116491",
-      "https://access.redhat.com/errata/RHSA-2026:116492",
-      "https://access.redhat.com/errata/RHSA-2026:116493",
-      "https://access.redhat.com/errata/RHSA-2026:116494",
-      "https://access.redhat.com/errata/RHSA-2026:116495",
-      "https://access.redhat.com/errata/RHSA-2026:116497",
-      "https://access.redhat.com/errata/RHSA-2026:116498",
-      "https://access.redhat.com/errata/RHSA-2026:116499",
-      "https://access.redhat.com/errata/RHSA-2026:116500",
-      "https://access.redhat.com/errata/RHSA-2026:116502",
-      "https://access.redhat.com/errata/RHSA-2026:116503",
-      "https://access.redhat.com/errata/RHSA-2026:116504",
-      "https://access.redhat.com/errata/RHSA-2026:116505",
-      "https://access.redhat.com/errata/RHSA-2026:116514",
-      "https://access.redhat.com/errata/RHSA-2026:118091",
-      "https://access.redhat.com/errata/RHSA-2026:118095",
-      "https://access.redhat.com/errata/RHSA-2026:118097",
-      "https://access.redhat.com/errata/RHSA-2026:118098",
-      "https://access.redhat.com/errata/RHSA-2026:118099",
-      "https://access.redhat.com/errata/RHSA-2026:118100",
-      "https://access.redhat.com/errata/RHSA-2026:118187",
-      "https://access.redhat.com/errata/RHSA-2026:118197",
-      "https://access.redhat.com/errata/RHSA-2026:118209",
-      "https://access.redhat.com/security/cve/CVE-2026-95519",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2470977"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.2,
-    "epss_percentile": 13.2,
-    "score_breakdown": {
-      "base_cvss": 39.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [
-      "rce"
-    ],
-    "intel_score": 79.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-62964",
     "published": "2026-11-18T22:17:22.390",
     "last_modified": "2026-12-18T21:39:00.563",
@@ -6959,53 +6627,6 @@
     "reasons": [
       "recently modified (last 48h)",
       "rce+30"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-143951",
-    "published": "2026-12-09T16:16:45.053",
-    "last_modified": "2026-12-18T05:19:25.367",
-    "cvss_v3": 8.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "A flaw was found in libdbus. When a system service uses libdbus as its D-Bus client library and makes a method call, a local attacker can predict the serial number of that call and send a forged reply as a unicast signal message with a REPLY_SERIAL header. libdbus may treat that forged message as a legitimate reply. Depending on the service, this can allow bypass of authorization checks such as polkit and lead to privilege escalation or loss of confidentiality and integrity.",
-    "references": [
-      "https://access.redhat.com/errata/RHSA-2026:111889",
-      "https://access.redhat.com/errata/RHSA-2026:112763",
-      "https://access.redhat.com/errata/RHSA-2026:113916",
-      "https://access.redhat.com/errata/RHSA-2026:113917",
-      "https://access.redhat.com/errata/RHSA-2026:113918",
-      "https://access.redhat.com/errata/RHSA-2026:118187",
-      "https://access.redhat.com/errata/RHSA-2026:118197",
-      "https://access.redhat.com/security/cve/CVE-2026-143951",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2592478",
-      "https://gitlab.freedesktop.org/dbus/dbus/-/work_items/595"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.2,
-    "epss_percentile": 16.9,
-    "score_breakdown": {
-      "base_cvss": 44.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: priv_esc",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-    "tags": [
-      "priv_esc"
-    ],
-    "intel_score": 79.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "priv_esc+25"
     ]
   },
   {
@@ -7406,6 +7027,48 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-142181",
+    "published": "2026-12-02T17:17:38.643",
+    "last_modified": "2026-12-21T09:34:36.420",
+    "cvss_v3": 8.6,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Dgraph 25.4.0 before 25.5.2 contains an information disclosure vulnerability that allows unauthenticated remote attackers to read the Zero admin token by querying unsanitized /debug/pprof/cmdline and /debug/vars handlers. Attackers can extract the --security token from the exposed command line and call protected endpoints such as /removeNode, /moveTablet, /assign, and /state to disrupt or reconfigure the cluster.",
+    "references": [
+      "https://github.com/dgraph-io/dgraph/blob/v25.5.1/dgraph/cmd/alpha/run.go#L609-L611",
+      "https://github.com/dgraph-io/dgraph/blob/v25.5.1/dgraph/cmd/zero/run.go#L320-L330",
+      "https://github.com/dgraph-io/dgraph/blob/v25.5.1/x/server.go#L98-L140",
+      "https://github.com/dgraph-io/dgraph/releases/tag/v25.5.2",
+      "https://www.vulncheck.com/advisories/dgraph-25.4.0-through-25.5.1-zero-admin-token-disclosure-via-debug-endpoints"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": true,
+    "epss": 0.8,
+    "epss_percentile": 58.2,
+    "score_breakdown": {
+      "base_cvss": 43.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:H",
+    "tags": [
+      "weaponized"
+    ],
+    "intel_score": 78.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
     "cve_id": "CVE-2026-97388",
     "published": "2026-12-07T18:18:06.230",
     "last_modified": "2026-12-18T21:29:04.783",
@@ -7535,44 +7198,117 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-151698",
-    "published": "2026-12-16T09:17:58.120",
-    "last_modified": "2026-12-18T04:18:19.037",
-    "cvss_v3": 8.5,
+    "cve_id": "CVE-2026-119538",
+    "published": "2026-12-17T19:17:55.810",
+    "last_modified": "2026-12-20T20:31:02.703",
+    "cvss_v3": 7.5,
     "severity": "HIGH",
     "affected": [],
-    "summary": "Source review identified potential SCC privilege escalation through Tekton Operator's NamespaceSync behavior on legacy configuration. If TektonConfig lacks its OpenShift SCC settings, a tenant-controlled namespace annotation may bypass the maximum-SCC check and cause the pipeline ServiceAccount to receive a requested SCC. This can relax workload restrictions beyond the tenant's own authority.",
+    "summary": "IBM Content Cortex 26.0.0.0 and 26.0.1.0 could allow a remote authenticated attacker to execute arbitrary code due to improper control of generation of code.",
     "references": [
-      "https://access.redhat.com/errata/RHSA-2026:117886",
-      "https://access.redhat.com/errata/RHSA-2026:117908",
-      "https://access.redhat.com/security/cve/CVE-2026-151698",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2596876"
+      "https://www.ibm.com/support/pages/node/7298458"
     ],
     "source": "NVD",
     "cisa_kev": false,
     "ransomware_campaign": false,
     "pre_auth": false,
     "weaponized": false,
-    "epss": 0.5,
-    "epss_percentile": 46.0,
+    "epss": 1.0,
+    "epss_percentile": 63.2,
     "score_breakdown": {
-      "base_cvss": 42.5,
+      "base_cvss": 37.5,
       "freshness": 10,
       "components": [
         {
-          "signal": "Tag: priv_esc",
-          "points": 25
+          "signal": "Tag: rce",
+          "points": 30
         }
       ]
     },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
     "tags": [
-      "priv_esc"
+      "rce"
     ],
     "intel_score": 77.5,
     "reasons": [
       "recently modified (last 48h)",
-      "priv_esc+25"
+      "rce+30"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-123143",
+    "published": "2026-12-17T19:18:02.780",
+    "last_modified": "2026-12-20T20:36:58.147",
+    "cvss_v3": 7.5,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "IBM Content Cortex 26.0.0.0 and 26.0.1.0 could allow a remote authenticated attacker to execute arbitrary code due to use of externally-controlled input to select classes or code.",
+    "references": [
+      "https://www.ibm.com/support/pages/node/7298458"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 0.9,
+    "epss_percentile": 62.6,
+    "score_breakdown": {
+      "base_cvss": 37.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: rce",
+          "points": 30
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [
+      "rce"
+    ],
+    "intel_score": 77.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "rce+30"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-119314",
+    "published": "2026-12-17T20:17:58.130",
+    "last_modified": "2026-12-18T17:17:51.890",
+    "cvss_v3": 9.9,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "A command injection vulnerability exists in the AD Events Listener of Tenable Identity Exposure on-premises versions 3.93.5 and earlier and 3.77.17 and earlier. An authenticated, remote attacker could execute arbitrary commands on the host.",
+    "references": [
+      "https://www.tenable.com/security/tns-2026-34"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 1.2,
+    "epss_percentile": 69.9,
+    "score_breakdown": {
+      "base_cvss": 49.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: command_injection",
+          "points": 18
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+    "tags": [
+      "command_injection"
+    ],
+    "intel_score": 77.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "command_injection+18"
     ]
   },
   {
@@ -7722,46 +7458,6 @@
       ]
     },
     "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N",
-    "tags": [
-      "weaponized"
-    ],
-    "intel_score": 76.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "Weaponized Exploit / Public PoC verified (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-109371",
-    "published": "2026-10-12T17:17:34.547",
-    "last_modified": "2026-12-18T13:17:48.190",
-    "cvss_v3": 8.2,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "ZITADEL 3.0.0 before 4.18.0 contains a missing authentication vulnerability in the hosted Login V1 UI, where the change-username handler acts on the account bound to a login flow before any factor is verified. Unauthenticated attackers can submit a victim's login name and then post a new username to rename any active human user, including administrators, locking them out.",
-    "references": [
-      "https://codeant.ai/security-research/ghsa-4hgj-wm6c-q7p2",
-      "https://github.com/zitadel/zitadel/security/advisories/GHSA-4hgj-wm6c-q7p2",
-      "https://www.vulncheck.com/advisories/zitadel-3.0.0-before-4.18.0-unauthenticated-username-change-via-login-v1"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": true,
-    "epss": 0.4,
-    "epss_percentile": 40.1,
-    "score_breakdown": {
-      "base_cvss": 41.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Verified Weaponized Exploit",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:L",
     "tags": [
       "weaponized"
     ],
@@ -8080,46 +7776,6 @@
       ]
     },
     "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
-    "tags": [
-      "weaponized"
-    ],
-    "intel_score": 75.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "Weaponized Exploit / Public PoC verified (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-119129",
-    "published": "2026-10-29T16:18:05.800",
-    "last_modified": "2026-12-18T13:17:48.553",
-    "cvss_v3": 8.1,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "ZITADEL 3.0.0 through 3.4.15 and 4.0.0 before 4.19.5 contains a missing authorization vulnerability in Login V2 that allows attackers to approve OAuth 2.0 device authorizations using a victim's existing session without consent. Attackers can send a signed-in user a link carrying the attacker's user code to obtain the victim's tokens, and can bypass project access settings via the OIDC device authorization API.",
-    "references": [
-      "https://codeant.ai/security-research/ghsa-qj3q-235g-qr6w",
-      "https://github.com/zitadel/zitadel/security/advisories/GHSA-qj3q-235g-qr6w",
-      "https://www.vulncheck.com/advisories/zitadel-3.0.0-through-3.4.15-and-4.0.0-before-4.19.5-account-takeover-via-device-authorization-approval"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": true,
-    "epss": 0.3,
-    "epss_percentile": 26.3,
-    "score_breakdown": {
-      "base_cvss": 40.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Verified Weaponized Exploit",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N",
     "tags": [
       "weaponized"
     ],
@@ -8470,117 +8126,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-78367",
-    "published": "2026-08-24T14:17:04.767",
-    "last_modified": "2026-12-18T05:19:34.853",
-    "cvss_v3": 7.0,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "A vulnerability was found in RPM's rpmbuild tarball processing. When processing a crafted source archive, the getTarSpec() function in tools/rpmbuild.cc passes an attacker-controlled tar archive member name to rpmExpand() as part of a %{basename:...} macro expression. A specially crafted .spec member name can therefore inject RPM macros, including Lua expressions, resulting in arbitrary code execution with the privileges of the user running rpmbuild. This can be exploited when a victim or automated build system processes an attacker-controlled source tarball using rpmbuild tarball mode (such as -ts, -ta, or -tb).",
-    "references": [
-      "https://access.redhat.com/errata/RHSA-2026:100637",
-      "https://access.redhat.com/errata/RHSA-2026:100638",
-      "https://access.redhat.com/errata/RHSA-2026:100643",
-      "https://access.redhat.com/errata/RHSA-2026:102947",
-      "https://access.redhat.com/errata/RHSA-2026:104703",
-      "https://access.redhat.com/errata/RHSA-2026:104704",
-      "https://access.redhat.com/errata/RHSA-2026:104705",
-      "https://access.redhat.com/errata/RHSA-2026:104803",
-      "https://access.redhat.com/errata/RHSA-2026:106338",
-      "https://access.redhat.com/errata/RHSA-2026:106339",
-      "https://access.redhat.com/errata/RHSA-2026:106340",
-      "https://access.redhat.com/errata/RHSA-2026:106406",
-      "https://access.redhat.com/errata/RHSA-2026:107480",
-      "https://access.redhat.com/errata/RHSA-2026:109623",
-      "https://access.redhat.com/errata/RHSA-2026:109626",
-      "https://access.redhat.com/errata/RHSA-2026:109628",
-      "https://access.redhat.com/errata/RHSA-2026:109631",
-      "https://access.redhat.com/errata/RHSA-2026:109637",
-      "https://access.redhat.com/errata/RHSA-2026:109641",
-      "https://access.redhat.com/errata/RHSA-2026:109643",
-      "https://access.redhat.com/errata/RHSA-2026:109646",
-      "https://access.redhat.com/errata/RHSA-2026:109647",
-      "https://access.redhat.com/errata/RHSA-2026:110505",
-      "https://access.redhat.com/errata/RHSA-2026:110506",
-      "https://access.redhat.com/errata/RHSA-2026:110507",
-      "https://access.redhat.com/errata/RHSA-2026:110509",
-      "https://access.redhat.com/errata/RHSA-2026:110511",
-      "https://access.redhat.com/errata/RHSA-2026:111660",
-      "https://access.redhat.com/errata/RHSA-2026:111679",
-      "https://access.redhat.com/errata/RHSA-2026:111737",
-      "https://access.redhat.com/errata/RHSA-2026:111862",
-      "https://access.redhat.com/errata/RHSA-2026:112674",
-      "https://access.redhat.com/errata/RHSA-2026:112675",
-      "https://access.redhat.com/errata/RHSA-2026:112678",
-      "https://access.redhat.com/errata/RHSA-2026:112680",
-      "https://access.redhat.com/errata/RHSA-2026:112681",
-      "https://access.redhat.com/errata/RHSA-2026:112682",
-      "https://access.redhat.com/errata/RHSA-2026:112683",
-      "https://access.redhat.com/errata/RHSA-2026:112685",
-      "https://access.redhat.com/errata/RHSA-2026:112686",
-      "https://access.redhat.com/errata/RHSA-2026:112687",
-      "https://access.redhat.com/errata/RHSA-2026:112688",
-      "https://access.redhat.com/errata/RHSA-2026:112690",
-      "https://access.redhat.com/errata/RHSA-2026:112691",
-      "https://access.redhat.com/errata/RHSA-2026:112692",
-      "https://access.redhat.com/errata/RHSA-2026:112693",
-      "https://access.redhat.com/errata/RHSA-2026:112694",
-      "https://access.redhat.com/errata/RHSA-2026:112695",
-      "https://access.redhat.com/errata/RHSA-2026:112696",
-      "https://access.redhat.com/errata/RHSA-2026:112697",
-      "https://access.redhat.com/errata/RHSA-2026:112698",
-      "https://access.redhat.com/errata/RHSA-2026:112699",
-      "https://access.redhat.com/errata/RHSA-2026:112700",
-      "https://access.redhat.com/errata/RHSA-2026:112701",
-      "https://access.redhat.com/errata/RHSA-2026:112702",
-      "https://access.redhat.com/errata/RHSA-2026:112708",
-      "https://access.redhat.com/errata/RHSA-2026:112770",
-      "https://access.redhat.com/errata/RHSA-2026:112771",
-      "https://access.redhat.com/errata/RHSA-2026:112772",
-      "https://access.redhat.com/errata/RHSA-2026:118039",
-      "https://access.redhat.com/errata/RHSA-2026:118041",
-      "https://access.redhat.com/errata/RHSA-2026:118042",
-      "https://access.redhat.com/errata/RHSA-2026:118043",
-      "https://access.redhat.com/errata/RHSA-2026:118044",
-      "https://access.redhat.com/errata/RHSA-2026:118048",
-      "https://access.redhat.com/errata/RHSA-2026:118051",
-      "https://access.redhat.com/errata/RHSA-2026:118209",
-      "https://access.redhat.com/errata/RHSA-2026:82378",
-      "https://access.redhat.com/errata/RHSA-2026:99593",
-      "https://access.redhat.com/errata/RHSA-2026:99595",
-      "https://access.redhat.com/security/cve/CVE-2026-78367",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2521857",
-      "https://github.com/rpm-software-management/rpm/issues/4314",
-      "https://github.com/rpm-software-management/rpm/issues/4314"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.3,
-    "epss_percentile": 21.1,
-    "score_breakdown": {
-      "base_cvss": 35.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [
-      "rce"
-    ],
-    "intel_score": 75.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-19496",
     "published": "2026-12-09T20:25:06.187",
     "last_modified": "2026-12-18T17:20:46.730",
@@ -8828,82 +8373,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-149560",
-    "published": "2026-12-17T17:20:28.500",
-    "last_modified": "2026-12-18T05:19:26.600",
-    "cvss_v3": 7.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "VMware Workstation for Windows contains a local privilege escalation vulnerability in the VMware Authorization Service. A malicious actor with non-administrative local access to a Windows host may be able to escalate privileges to SYSTEM.\nVMware Workstation 26H1: fixed in 26H2",
-    "references": [
-      "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.4,
-    "epss_percentile": 30.6,
-    "score_breakdown": {
-      "base_cvss": 39.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: priv_esc",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [
-      "priv_esc"
-    ],
-    "intel_score": 74.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "priv_esc+25"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-149561",
-    "published": "2026-12-17T17:20:28.663",
-    "last_modified": "2026-12-18T05:19:26.747",
-    "cvss_v3": 7.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "VMware Workstation for Windows contains a local privilege escalation vulnerability in the VMware Authorization Service caused by the use of untrusted environment variables. A malicious actor with non-administrative local access to a Windows host may be able to escalate privileges to SYSTEM.\nVMware Workstation 26H1: fixed in 26H2",
-    "references": [
-      "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.4,
-    "epss_percentile": 35.6,
-    "score_breakdown": {
-      "base_cvss": 39.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: priv_esc",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [
-      "priv_esc"
-    ],
-    "intel_score": 74.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "priv_esc+25"
-    ]
-  },
-  {
     "cve_id": "CVE-2025-13872",
     "published": "2025-12-02T10:16:01.877",
     "last_modified": "2026-12-19T04:11:26.220",
@@ -8942,43 +8411,41 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-105208",
-    "published": "2026-10-04T15:16:31.843",
-    "last_modified": "2026-12-18T13:17:47.980",
-    "cvss_v3": 7.7,
-    "severity": "HIGH",
+    "cve_id": "CVE-2026-131897",
+    "published": "2026-12-17T19:18:08.737",
+    "last_modified": "2026-12-18T17:17:56.813",
+    "cvss_v3": 9.1,
+    "severity": "CRITICAL",
     "affected": [],
-    "summary": "ZITADEL 4.x before 4.17.3 and 3.x through 3.4.15 protects IdP intent tokens with unauthenticated, malleable encryption, allowing authenticated users to tamper with their own token so it is accepted for another user's external login intent. An attacker who predicts a victim's in-flight intent identifier and wins a timing race can call /v2/idp_intents or /v2/sessions to steal the victim's IdP tokens or hijack their session.",
+    "summary": "A command injection vulnerability exists in Tenable Security Center versions prior to 6.10.0 in the import of archive files. File names inside an uploaded archive are executed without proper escaping, allowing an authenticated, remote user with administrative privileges to execute arbitrary operating system commands as the Security Center service account.",
     "references": [
-      "https://codeant.ai/security-research/ghsa-jh3m-cr2x-qp88",
-      "https://github.com/zitadel/zitadel/security/advisories/GHSA-jh3m-cr2x-qp88",
-      "https://www.vulncheck.com/advisories/zitadel-before-4.17.3-session-hijacking-via-forgeable-idp-intent-tokens"
+      "https://www.tenable.com/security/tns-2026-39"
     ],
     "source": "NVD",
     "cisa_kev": false,
     "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": true,
-    "epss": 0.1,
-    "epss_percentile": 1.6,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 1.5,
+    "epss_percentile": 75.4,
     "score_breakdown": {
-      "base_cvss": 38.5,
+      "base_cvss": 45.5,
       "freshness": 10,
       "components": [
         {
-          "signal": "Verified Weaponized Exploit",
-          "points": 25
+          "signal": "Tag: command_injection",
+          "points": 18
         }
       ]
     },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:C/C:H/I:H/A:N",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H",
     "tags": [
-      "weaponized"
+      "command_injection"
     ],
     "intel_score": 73.5,
     "reasons": [
       "recently modified (last 48h)",
-      "Weaponized Exploit / Public PoC verified (+25)"
+      "command_injection+18"
     ]
   },
   {
@@ -9018,6 +8485,47 @@
     "reasons": [
       "recently modified (last 48h)",
       "priv_esc+25"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-152993",
+    "published": "2026-12-17T21:18:03.773",
+    "last_modified": "2026-12-18T20:47:15.543",
+    "cvss_v3": 7.6,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Authorization bypass through a user-controlled key in the tool server credential storage feature of Loom for AWS before version 1.10.5 might allow an authenticated user with tool server write permissions to obtain, overwrite or delete the administrator API key of a tool server in another resource group. This could occur when the user creates or renames a tool server.\n\n\n\nTo remediate this issue, users should upgrade to version 1.10.5 or later and rotate tool server administrator API keys.",
+    "references": [
+      "https://aws.amazon.com/security/security-bulletins/2026-230-aws/",
+      "https://github.com/awslabs/loom/releases/tag/v1.10.5",
+      "https://github.com/awslabs/loom/releases/tag/v1.8.6",
+      "https://github.com/awslabs/loom/security/advisories/GHSA-rfg2-c28j-j46j"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 0.7,
+    "epss_percentile": 54.1,
+    "score_breakdown": {
+      "base_cvss": 38.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: auth_bypass",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:L/A:N",
+    "tags": [
+      "auth_bypass"
+    ],
+    "intel_score": 73.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "auth_bypass+25"
     ]
   },
   {
@@ -9391,6 +8899,44 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-147761",
+    "published": "2026-12-17T22:18:07.467",
+    "last_modified": "2026-12-18T18:42:06.173",
+    "cvss_v3": 8.8,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "The Tozed ZLT X300 5G CPE router contains an OS command injection vulnerability in the TR-069/CWMP client daemon. A specified parameter is passed unsanitized, which constructs a shell command. An attacker operating a rogue LTE base station using SDR hardware can impersonate the carrier's Auto Configuration Server (ACS) and inject arbitrary shell commands.",
+    "references": [
+      "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-08"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 2.2,
+    "epss_percentile": 83.3,
+    "score_breakdown": {
+      "base_cvss": 44.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: command_injection",
+          "points": 18
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [
+      "command_injection"
+    ],
+    "intel_score": 72.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "command_injection+18"
+    ]
+  },
+  {
     "cve_id": "CVE-2026-127240",
     "published": "2026-12-15T20:19:14.420",
     "last_modified": "2026-12-18T17:10:54.110",
@@ -9668,6 +9214,86 @@
     "reasons": [
       "recently modified (last 48h)",
       "priv_esc+25"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-132164",
+    "published": "2026-12-17T18:18:04.560",
+    "last_modified": "2026-12-20T20:48:27.463",
+    "cvss_v3": 8.6,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "IBM Langflow OSS 1.0.0 through 1.13.1 could allow a remote attacker to obtain sensitive information due to a server-side request forgery (SSRF) vulnerability.",
+    "references": [
+      "https://www.ibm.com/support/pages/node/7299648"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 0.8,
+    "epss_percentile": 59.1,
+    "score_breakdown": {
+      "base_cvss": 43.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: ssrf",
+          "points": 18
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N",
+    "tags": [
+      "ssrf"
+    ],
+    "intel_score": 71.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "ssrf+18"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-152992",
+    "published": "2026-12-17T21:18:03.570",
+    "last_modified": "2026-12-18T20:47:15.543",
+    "cvss_v3": 7.2,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Authorization bypass through a user-controlled key in the resource group isolation feature of Loom for AWS before version 1.8.5 might allow an authenticated user to access resources that belong to other resource groups. Routes for group-scoped resources did not check whether the caller belonged to the resource's group. As a result, the user could read, modify and delete another resource group's agents, memories, tool servers, remote agents and security resources. The user could also read that group's cost data and overwrite its credential providers.\n\n\n\nTo remediate this issue, users should upgrade to version 1.8.5 or later. Users who ran an earlier version with more than one resource group should also review other groups' agents, tool servers, remote agents, authorizers, security roles and credential providers for changes they did not make, especially endpoint and discovery URLs. They should also rotate tool server administrator API keys and the OAuth client secrets of tool servers, remote agents and authorizers.",
+    "references": [
+      "https://aws.amazon.com/security/security-bulletins/2026-230-aws/",
+      "https://github.com/awslabs/loom/releases/tag/v1.7.1",
+      "https://github.com/awslabs/loom/releases/tag/v1.7.2",
+      "https://github.com/awslabs/loom/releases/tag/v1.8.5",
+      "https://github.com/awslabs/loom/security/advisories/GHSA-7gv4-fpg3-36p2"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 1.1,
+    "epss_percentile": 66.6,
+    "score_breakdown": {
+      "base_cvss": 36.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: auth_bypass",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [
+      "auth_bypass"
+    ],
+    "intel_score": 71.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "auth_bypass+25"
     ]
   },
   {
@@ -10103,6 +9729,44 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-128873",
+    "published": "2026-12-17T18:18:02.390",
+    "last_modified": "2026-12-20T20:43:36.397",
+    "cvss_v3": 8.3,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "IBM Langflow OSS 1.0.0 through 1.13.1 could allow a remote authenticated attacker to obtain sensitive information due to a server-side request forgery (SSRF) vulnerability.",
+    "references": [
+      "https://www.ibm.com/support/pages/node/7299648"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 0.8,
+    "epss_percentile": 57.1,
+    "score_breakdown": {
+      "base_cvss": 41.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: ssrf",
+          "points": 18
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:L",
+    "tags": [
+      "ssrf"
+    ],
+    "intel_score": 69.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "ssrf+18"
+    ]
+  },
+  {
     "cve_id": "CVE-2026-146163",
     "published": "2026-12-16T16:19:34.713",
     "last_modified": "2026-12-20T21:06:28.957",
@@ -10233,237 +9897,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-84837",
-    "published": "2026-09-02T16:17:33.560",
-    "last_modified": "2026-12-18T05:19:36.140",
-    "cvss_v3": 7.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "A flaw was found in rpm. An attacker can exploit a command injection vulnerability by influencing the path or filename of a tarball processed by `rpmbuild -t*` to include shell metacharacters. This is particularly relevant in automated build or continuous integration (CI) workflows that ingest externally supplied artifact names. Successful exploitation allows for arbitrary command execution with the privileges of the build user, which could lead to information disclosure or disruption of the build environment.",
-    "references": [
-      "https://access.redhat.com/errata/RHSA-2026:100637",
-      "https://access.redhat.com/errata/RHSA-2026:100638",
-      "https://access.redhat.com/errata/RHSA-2026:100643",
-      "https://access.redhat.com/errata/RHSA-2026:102947",
-      "https://access.redhat.com/errata/RHSA-2026:104703",
-      "https://access.redhat.com/errata/RHSA-2026:104704",
-      "https://access.redhat.com/errata/RHSA-2026:104705",
-      "https://access.redhat.com/errata/RHSA-2026:104803",
-      "https://access.redhat.com/errata/RHSA-2026:106338",
-      "https://access.redhat.com/errata/RHSA-2026:106339",
-      "https://access.redhat.com/errata/RHSA-2026:106340",
-      "https://access.redhat.com/errata/RHSA-2026:106406",
-      "https://access.redhat.com/errata/RHSA-2026:107480",
-      "https://access.redhat.com/errata/RHSA-2026:109623",
-      "https://access.redhat.com/errata/RHSA-2026:109626",
-      "https://access.redhat.com/errata/RHSA-2026:109628",
-      "https://access.redhat.com/errata/RHSA-2026:109631",
-      "https://access.redhat.com/errata/RHSA-2026:109637",
-      "https://access.redhat.com/errata/RHSA-2026:109641",
-      "https://access.redhat.com/errata/RHSA-2026:109643",
-      "https://access.redhat.com/errata/RHSA-2026:109646",
-      "https://access.redhat.com/errata/RHSA-2026:109647",
-      "https://access.redhat.com/errata/RHSA-2026:110505",
-      "https://access.redhat.com/errata/RHSA-2026:110506",
-      "https://access.redhat.com/errata/RHSA-2026:110507",
-      "https://access.redhat.com/errata/RHSA-2026:110509",
-      "https://access.redhat.com/errata/RHSA-2026:110511",
-      "https://access.redhat.com/errata/RHSA-2026:111660",
-      "https://access.redhat.com/errata/RHSA-2026:111679",
-      "https://access.redhat.com/errata/RHSA-2026:111737",
-      "https://access.redhat.com/errata/RHSA-2026:111862",
-      "https://access.redhat.com/errata/RHSA-2026:112674",
-      "https://access.redhat.com/errata/RHSA-2026:112675",
-      "https://access.redhat.com/errata/RHSA-2026:112678",
-      "https://access.redhat.com/errata/RHSA-2026:112680",
-      "https://access.redhat.com/errata/RHSA-2026:112681",
-      "https://access.redhat.com/errata/RHSA-2026:112682",
-      "https://access.redhat.com/errata/RHSA-2026:112683",
-      "https://access.redhat.com/errata/RHSA-2026:112685",
-      "https://access.redhat.com/errata/RHSA-2026:112686",
-      "https://access.redhat.com/errata/RHSA-2026:112687",
-      "https://access.redhat.com/errata/RHSA-2026:112688",
-      "https://access.redhat.com/errata/RHSA-2026:112690",
-      "https://access.redhat.com/errata/RHSA-2026:112691",
-      "https://access.redhat.com/errata/RHSA-2026:112692",
-      "https://access.redhat.com/errata/RHSA-2026:112693",
-      "https://access.redhat.com/errata/RHSA-2026:112694",
-      "https://access.redhat.com/errata/RHSA-2026:112695",
-      "https://access.redhat.com/errata/RHSA-2026:112696",
-      "https://access.redhat.com/errata/RHSA-2026:112697",
-      "https://access.redhat.com/errata/RHSA-2026:112698",
-      "https://access.redhat.com/errata/RHSA-2026:112699",
-      "https://access.redhat.com/errata/RHSA-2026:112700",
-      "https://access.redhat.com/errata/RHSA-2026:112701",
-      "https://access.redhat.com/errata/RHSA-2026:112702",
-      "https://access.redhat.com/errata/RHSA-2026:112708",
-      "https://access.redhat.com/errata/RHSA-2026:112770",
-      "https://access.redhat.com/errata/RHSA-2026:112771",
-      "https://access.redhat.com/errata/RHSA-2026:112772",
-      "https://access.redhat.com/errata/RHSA-2026:118039",
-      "https://access.redhat.com/errata/RHSA-2026:118041",
-      "https://access.redhat.com/errata/RHSA-2026:118042",
-      "https://access.redhat.com/errata/RHSA-2026:118043",
-      "https://access.redhat.com/errata/RHSA-2026:118044",
-      "https://access.redhat.com/errata/RHSA-2026:118048",
-      "https://access.redhat.com/errata/RHSA-2026:118051",
-      "https://access.redhat.com/errata/RHSA-2026:118209",
-      "https://access.redhat.com/errata/RHSA-2026:82378",
-      "https://access.redhat.com/errata/RHSA-2026:99593",
-      "https://access.redhat.com/errata/RHSA-2026:99595",
-      "https://access.redhat.com/security/cve/CVE-2026-84837",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2478408"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.9,
-    "epss_percentile": 63.0,
-    "score_breakdown": {
-      "base_cvss": 39.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: command_injection",
-          "points": 18
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [
-      "command_injection"
-    ],
-    "intel_score": 67.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "command_injection+18"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-84838",
-    "published": "2026-09-02T16:17:33.710",
-    "last_modified": "2026-12-18T05:19:36.810",
-    "cvss_v3": 7.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "A flaw was found in rpmuncompress. This command injection vulnerability allows a local attacker to execute arbitrary commands. This occurs when rpmuncompress processes a specially crafted archive filename containing shell metacharacters, which are not properly escaped before being passed to shell command strings. Successful exploitation requires user interaction, where a user or automated workflow invokes rpmuncompress on the malicious file, leading to high impact on the confidentiality, integrity, and availability of data accessible to the invoking user.",
-    "references": [
-      "https://access.redhat.com/errata/RHSA-2026:100638",
-      "https://access.redhat.com/errata/RHSA-2026:107480",
-      "https://access.redhat.com/errata/RHSA-2026:111862",
-      "https://access.redhat.com/errata/RHSA-2026:118209",
-      "https://access.redhat.com/errata/RHSA-2026:82378",
-      "https://access.redhat.com/errata/RHSA-2026:99595",
-      "https://access.redhat.com/security/cve/CVE-2026-84838",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2462222"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.8,
-    "epss_percentile": 58.7,
-    "score_breakdown": {
-      "base_cvss": 39.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: command_injection",
-          "points": 18
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [
-      "command_injection"
-    ],
-    "intel_score": 67.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "command_injection+18"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-95521",
-    "published": "2026-09-24T14:18:20.290",
-    "last_modified": "2026-12-18T05:19:38.237",
-    "cvss_v3": 7.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "A command injection flaw was found in rpm. Installing or rebuilding a source RPM whose source or spec file basenames contain a %() macro construct causes rpm to execute an attacker-controlled shell command via popen() while relocating the source file list. This allows arbitrary command execution as the invoking (typically non-root) user, simply by installing, rebuilding, or otherwise processing an untrusted .src.rpm.",
-    "references": [
-      "https://access.redhat.com/errata/RHSA-2026:111400",
-      "https://access.redhat.com/errata/RHSA-2026:112727",
-      "https://access.redhat.com/errata/RHSA-2026:112781",
-      "https://access.redhat.com/errata/RHSA-2026:113905",
-      "https://access.redhat.com/errata/RHSA-2026:113906",
-      "https://access.redhat.com/errata/RHSA-2026:113932",
-      "https://access.redhat.com/errata/RHSA-2026:113933",
-      "https://access.redhat.com/errata/RHSA-2026:113934",
-      "https://access.redhat.com/errata/RHSA-2026:113935",
-      "https://access.redhat.com/errata/RHSA-2026:113937",
-      "https://access.redhat.com/errata/RHSA-2026:113966",
-      "https://access.redhat.com/errata/RHSA-2026:113969",
-      "https://access.redhat.com/errata/RHSA-2026:113970",
-      "https://access.redhat.com/errata/RHSA-2026:115664",
-      "https://access.redhat.com/errata/RHSA-2026:115665",
-      "https://access.redhat.com/errata/RHSA-2026:116491",
-      "https://access.redhat.com/errata/RHSA-2026:116492",
-      "https://access.redhat.com/errata/RHSA-2026:116493",
-      "https://access.redhat.com/errata/RHSA-2026:116494",
-      "https://access.redhat.com/errata/RHSA-2026:116495",
-      "https://access.redhat.com/errata/RHSA-2026:116497",
-      "https://access.redhat.com/errata/RHSA-2026:116498",
-      "https://access.redhat.com/errata/RHSA-2026:116499",
-      "https://access.redhat.com/errata/RHSA-2026:116500",
-      "https://access.redhat.com/errata/RHSA-2026:116502",
-      "https://access.redhat.com/errata/RHSA-2026:116503",
-      "https://access.redhat.com/errata/RHSA-2026:116504",
-      "https://access.redhat.com/errata/RHSA-2026:116505",
-      "https://access.redhat.com/errata/RHSA-2026:116514",
-      "https://access.redhat.com/errata/RHSA-2026:118091",
-      "https://access.redhat.com/errata/RHSA-2026:118095",
-      "https://access.redhat.com/errata/RHSA-2026:118097",
-      "https://access.redhat.com/errata/RHSA-2026:118098",
-      "https://access.redhat.com/errata/RHSA-2026:118099",
-      "https://access.redhat.com/errata/RHSA-2026:118100",
-      "https://access.redhat.com/errata/RHSA-2026:118187",
-      "https://access.redhat.com/errata/RHSA-2026:118197",
-      "https://access.redhat.com/errata/RHSA-2026:118209",
-      "https://access.redhat.com/security/cve/CVE-2026-95521",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2537812"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.9,
-    "epss_percentile": 61.9,
-    "score_breakdown": {
-      "base_cvss": 39.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: command_injection",
-          "points": 18
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [
-      "command_injection"
-    ],
-    "intel_score": 67.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "command_injection+18"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-11460",
     "published": "2026-06-07T20:16:39.993",
     "last_modified": "2026-12-18T18:18:45.930",
@@ -10506,6 +9939,120 @@
     "reasons": [
       "recently modified (last 48h)",
       "deserialization+20"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-131891",
+    "published": "2026-12-17T19:18:07.967",
+    "last_modified": "2026-12-18T17:17:56.077",
+    "cvss_v3": 7.7,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "A stored SQL injection vulnerability exists in Tenable Security Center versions prior to 6.10.0 in report definitions. A value saved by an authenticated, remote user is later used in a database query by the report worker, allowing the user to read data across organizations.",
+    "references": [
+      "https://www.tenable.com/security/tns-2026-39"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 0.8,
+    "epss_percentile": 57.5,
+    "score_breakdown": {
+      "base_cvss": 38.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: sqli",
+          "points": 18
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N",
+    "tags": [
+      "sqli"
+    ],
+    "intel_score": 66.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "sqli+18"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-131895",
+    "published": "2026-12-17T19:18:08.583",
+    "last_modified": "2026-12-18T17:17:56.657",
+    "cvss_v3": 7.7,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "An SQL injection vulnerability exists in Tenable Security Center versions prior to 6.10.0 in a query parameter used when retrieving asset templates. An authenticated, remote user could read data across organizations, including stored credentials.",
+    "references": [
+      "https://www.tenable.com/security/tns-2026-39"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 0.8,
+    "epss_percentile": 57.5,
+    "score_breakdown": {
+      "base_cvss": 38.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: sqli",
+          "points": 18
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N",
+    "tags": [
+      "sqli"
+    ],
+    "intel_score": 66.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "sqli+18"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-131878",
+    "published": "2026-12-17T20:18:03.733",
+    "last_modified": "2026-12-18T17:17:55.790",
+    "cvss_v3": 7.7,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "An SQL injection vulnerability exists in Tenable Security Center versions prior to 6.10.0 in the handling of credential preferences. An authenticated, remote attacker with low privileges could inject SQL and read data belonging to other organizations.",
+    "references": [
+      "https://www.tenable.com/security/tns-2026-39"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 0.6,
+    "epss_percentile": 48.7,
+    "score_breakdown": {
+      "base_cvss": 38.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: sqli",
+          "points": 18
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N",
+    "tags": [
+      "sqli"
+    ],
+    "intel_score": 66.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "sqli+18"
     ]
   },
   {
@@ -11113,6 +10660,44 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-147700",
+    "published": "2026-12-17T22:18:07.110",
+    "last_modified": "2026-12-18T18:42:06.173",
+    "cvss_v3": 7.4,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "The dsrcts_server service listens on TCP port 8887 without authentication. It accepts a port number and data from network requests and uses them to create files under /var/run/. The service runs with root privileges and does not validate existing symbolic links before writing to files. Consequently, a remote unauthenticated attacker could exploit a pre-existing symbolic link to create or overwrite files with attacker-controlled content, potentially affecting files targeted through symbolic links. This results in an unauthenticated root-privileged file write vulnerability in the Lantronix EDS5000.",
+    "references": [
+      "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-05"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 1.1,
+    "epss_percentile": 66.1,
+    "score_breakdown": {
+      "base_cvss": 37.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: file_write",
+          "points": 15
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:H",
+    "tags": [
+      "file_write"
+    ],
+    "intel_score": 62.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "file_write+15"
+    ]
+  },
+  {
     "cve_id": "CVE-2026-140310",
     "published": "2026-12-15T22:19:44.247",
     "last_modified": "2026-12-18T18:41:46.040",
@@ -11403,6 +10988,39 @@
     "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N",
     "tags": [],
     "intel_score": 60.0,
+    "reasons": [
+      "recently modified (last 48h)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-132151",
+    "published": "2026-11-19T16:20:13.570",
+    "last_modified": "2026-12-21T09:21:05.920",
+    "cvss_v3": 9.9,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "A flaw was found in Cluster Observability Operator. An authenticated low-privileged user can configure customized observability resources to force the operator to read sensitive secrets from other namespaces using its high-level permissions. This credential data can then be sent to an external, attacker-controlled location. As a result, an attacker can leverage this unauthorized access to escalate privileges to cluster administrator.",
+    "references": [
+      "https://access.redhat.com/errata/RHSA-2026:119600",
+      "https://access.redhat.com/security/cve/CVE-2026-132151",
+      "https://access.redhat.com/security/vulnerabilities/RHSB-2026-022",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2584926"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 0.4,
+    "epss_percentile": 35.0,
+    "score_breakdown": {
+      "base_cvss": 49.5,
+      "freshness": 10,
+      "components": []
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+    "tags": [],
+    "intel_score": 59.5,
     "reasons": [
       "recently modified (last 48h)"
     ]
@@ -11770,37 +11388,6 @@
     "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
     "tags": [],
     "intel_score": 59.5,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2023-1617",
-    "published": "2023-04-14T12:15:07.377",
-    "last_modified": "2026-12-18T10:17:49.760",
-    "cvss_v3": 9.8,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "Improper Authentication vulnerability in B&R Industrial Automation B&R VC4 (VNC-Server modules).  This vulnerability may allow an unauthenticated network-based attacker to bypass the authentication mechanism of the VC4 visualization on affected devices. The impact of this vulnerability depends on the functionality provided in the visualization.\n\n\nThis issue affects B&R VC4: from 3.* through 3.96.7, from 4.0* through 4.06.7, from 4.1* through 4.16.3, from 4.2* through 4.26.8, from 4.3* through 4.34.6, from 4.4* through 4.45.1, from 4.5* through 4.45.3, from 4.7* through 4.72.9.  Note: Prior Version lines are also affected.",
-    "references": [
-      "https://br-cws-assets.de-fra-1.linodeobjects.com/SA23P002_Several_Issues_in_BR_VC4_Visualization-0d1c6628.pdf",
-      "https://www.br-automation.com/downloads_br_productcatalogue/assets/1681046878970-en-original-1.0.pdf"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.7,
-    "epss_percentile": 55.9,
-    "score_breakdown": {
-      "base_cvss": 49.0,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [],
-    "intel_score": 59.0,
     "reasons": [
       "recently modified (last 48h)"
     ]
@@ -12773,6 +12360,66 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-123793",
+    "published": "2026-12-17T22:17:56.760",
+    "last_modified": "2026-12-18T18:42:06.173",
+    "cvss_v3": 9.8,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "An unauthenticated attacker can fully view and modify the device's network and Modbus configuration through unprotected web-based interfaces.",
+    "references": [
+      "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-04"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 0.9,
+    "epss_percentile": 61.9,
+    "score_breakdown": {
+      "base_cvss": 49.0,
+      "freshness": 10,
+      "components": []
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [],
+    "intel_score": 59.0,
+    "reasons": [
+      "recently modified (last 48h)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-147536",
+    "published": "2026-12-17T22:18:06.930",
+    "last_modified": "2026-12-18T18:42:06.173",
+    "cvss_v3": 9.8,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "In all versions of Crebri ERP, an unauthenticated attacker can access the password reset token for any user allowing them to reset the password and takeover accounts.",
+    "references": [
+      "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-01"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 0.8,
+    "epss_percentile": 59.5,
+    "score_breakdown": {
+      "base_cvss": 49.0,
+      "freshness": 10,
+      "components": []
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [],
+    "intel_score": 59.0,
+    "reasons": [
+      "recently modified (last 48h)"
+    ]
+  },
+  {
     "cve_id": "CVE-2026-102529",
     "published": "2026-11-17T21:17:36.250",
     "last_modified": "2026-12-18T21:55:18.980",
@@ -12816,6 +12463,46 @@
       "recently modified (last 48h)",
       "xss+8",
       "dos+3"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-152996",
+    "published": "2026-12-17T21:18:04.210",
+    "last_modified": "2026-12-18T20:47:15.543",
+    "cvss_v3": 8.1,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Cross-site scripting in the OAuth authorization endpoint handling of Loom for AWS before version 1.9.0 might allow a third party to run script in another user's browser session and obtain that user's Loom session tokens. This could occur if the third party controls the discovery document of a registered authorizer or identity provider and sets the authorization endpoint to a javascript: URL.\n\n\n\nTo remediate this issue, users should upgrade to version 1.9.0 or later.",
+    "references": [
+      "https://aws.amazon.com/security/security-bulletins/2026-230-aws/",
+      "https://github.com/awslabs/loom/releases/tag/v1.9.0",
+      "https://github.com/awslabs/loom/security/advisories/GHSA-jqp9-hhv5-hv34"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 0.7,
+    "epss_percentile": 56.7,
+    "score_breakdown": {
+      "base_cvss": 40.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: xss",
+          "points": 8
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:R/S:C/C:H/I:H/A:N",
+    "tags": [
+      "xss"
+    ],
+    "intel_score": 58.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "xss+8"
     ]
   },
   {
@@ -13033,96 +12720,6 @@
       "components": []
     },
     "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:H/A:N",
-    "tags": [],
-    "intel_score": 56.5,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-149556",
-    "published": "2026-12-17T17:20:27.840",
-    "last_modified": "2026-12-18T05:19:25.993",
-    "cvss_v3": 9.3,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "VMware ESX, Workstation, and Fusion contain a heap out-of-bounds memory access vulnerability in the SVGA device. A malicious actor with administrative privileges on a virtual machine with 3D acceleration enabled may be able to exploit this issue to execute code on the host.\nVMware ESX 9.1.x.x: fixed in ESXi-9.1.2.0-25946735\nVMware ESX 9.0.x.x: fixed in ESXi-9.0.2.0200-25953133\nVMware ESX 8.0: fixed in ESXi80U3m-25926933\nVMware Workstation 26H1: fixed in 26H2\nVMware Fusion 26H1: fixed in 26H2\nVMware Cloud Foundation (ESX) 5.x: fixed in 5.2.5\nVMware Telco Cloud Platform (ESX) 5.0.x: affected (see advisory for remediation)\nVMware Telco Cloud Platform (ESX) 5.1.x: affected (see advisory for remediation)",
-    "references": [
-      "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.5,
-    "epss_percentile": 42.6,
-    "score_breakdown": {
-      "base_cvss": 46.5,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-    "tags": [],
-    "intel_score": 56.5,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-149557",
-    "published": "2026-12-17T17:20:28.017",
-    "last_modified": "2026-12-18T05:19:26.157",
-    "cvss_v3": 9.3,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "VMware Workstation and Fusion contain a heap-overflow vulnerability in the 9PFS shared folders feature. A malicious actor with administrative privileges on a guest virtual machine with shared folders enabled may be able to exploit this issue to execute code on the host. 9PFS is disabled by default.\nVMware Workstation 26H1: fixed in 26H2\nVMware Fusion 26H1: fixed in 26H2",
-    "references": [
-      "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.4,
-    "epss_percentile": 40.3,
-    "score_breakdown": {
-      "base_cvss": 46.5,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-    "tags": [],
-    "intel_score": 56.5,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-149558",
-    "published": "2026-12-17T17:20:28.200",
-    "last_modified": "2026-12-18T05:19:26.307",
-    "cvss_v3": 9.3,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "VMware Workstation and Fusion contain an out-of-bounds write vulnerability in the VMXNET3 virtual network adapter. A malicious actor with administrative privileges on a virtual machine with a VMXNET3 adapter may be able to exploit this issue to execute code on the host. Virtual machines using other network adapter types are not affected.\nVMware Workstation 26H1: fixed in 26H2\nVMware Fusion 26H1: fixed in 26H2",
-    "references": [
-      "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.5,
-    "epss_percentile": 41.8,
-    "score_breakdown": {
-      "base_cvss": 46.5,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
     "tags": [],
     "intel_score": 56.5,
     "reasons": [
@@ -13605,6 +13202,66 @@
       "components": []
     },
     "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H",
+    "tags": [],
+    "intel_score": 55.5,
+    "reasons": [
+      "recently modified (last 48h)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-137380",
+    "published": "2026-12-17T19:18:15.180",
+    "last_modified": "2026-12-20T20:54:35.557",
+    "cvss_v3": 9.1,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "IBM WebSphere Extreme Scale 8.6.1.0 through 8.6.2.2 could allow a remote authenticated attacker to obtain sensitive information due to exposure of sensitive information to an unauthorized actor.",
+    "references": [
+      "https://www.ibm.com/support/pages/node/7299469"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 0.8,
+    "epss_percentile": 58.6,
+    "score_breakdown": {
+      "base_cvss": 45.5,
+      "freshness": 10,
+      "components": []
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H",
+    "tags": [],
+    "intel_score": 55.5,
+    "reasons": [
+      "recently modified (last 48h)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-147701",
+    "published": "2026-12-17T22:18:07.297",
+    "last_modified": "2026-12-18T18:42:06.173",
+    "cvss_v3": 9.1,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "The dsrcts_server service listens on TCP port 8887 and exposes critical file creation functionality without requiring authentication. It accepts a port number and data from network requests and uses them to create files under /var/run/. Since the service runs with root privileges and does not enforce authentication, a remote unauthenticated attacker can invoke these sensitive operations and potentially create or overwrite files with attacker-controlled content, resulting in unauthorized file operations with root privileges.",
+    "references": [
+      "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-05"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 1.3,
+    "epss_percentile": 71.5,
+    "score_breakdown": {
+      "base_cvss": 45.5,
+      "freshness": 10,
+      "components": []
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H",
     "tags": [],
     "intel_score": 55.5,
     "reasons": [
@@ -15920,38 +15577,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-151693",
-    "published": "2026-12-14T18:20:14.867",
-    "last_modified": "2026-12-18T04:18:18.887",
-    "cvss_v3": 8.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "A potential privilege-escalation flaw was identified in the Kiali Operator when namespaced Kiali custom resources are writable by namespace administrators or editors through OLM-generated aggregate roles or other delegation. The operator can create a ClusterRoleBinding to a Kiali ServiceAccount in the custom resource's namespace. In the supported anonymous-auth configuration with view-only mode disabled, the bound ClusterRole permits workload patching across namespaces. A user able to run workloads using ServiceAccounts in that namespace could obtain those permissions and act outside their namespace. This is a source-assessed finding; no exploit or cluster-based reproduction was performed.",
-    "references": [
-      "https://access.redhat.com/errata/RHSA-2026:118292",
-      "https://access.redhat.com/security/cve/CVE-2026-151693",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2596986"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.6,
-    "epss_percentile": 52.3,
-    "score_breakdown": {
-      "base_cvss": 44.0,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [],
-    "intel_score": 54.0,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-151785",
     "published": "2026-12-14T19:18:36.137",
     "last_modified": "2026-12-18T18:13:51.990",
@@ -16170,23 +15795,53 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-149565",
-    "published": "2026-12-17T17:20:29.287",
-    "last_modified": "2026-12-18T05:19:27.057",
+    "cve_id": "CVE-2026-131893",
+    "published": "2026-12-17T19:18:08.283",
+    "last_modified": "2026-12-18T17:17:56.367",
     "cvss_v3": 8.8,
     "severity": "HIGH",
     "affected": [],
-    "summary": "VMware vCenter contains a command-injection vulnerability in the SMB workflow. A malicious actor with write access to the file-based backup repository may be able to tamper with backup data to run arbitrary commands on vCenter.\nVMware vCenter 9.1.x.x: fixed in 9.1.2.0100\nVMware vCenter 9.0.x.x: affected (see advisory for remediation)\nVMware vCenter 8.0: fixed in 8.0 U3n\nVMware Cloud Foundation (vCenter) 5.x: affected (see advisory for remediation)\nVMware Telco Cloud Platform (vCenter) 3.0: affected (see advisory for remediation)\nVMware Telco Cloud Platform (vCenter) 4.x: affected (see advisory for remediation)\nVMware Telco Cloud Platform (vCenter) 5.0.x: affected (see advisory for remediation)\nVMware Telco Cloud Platform (vCenter) 5.1.x: affected (see advisory for remediation)\nVMware Telco Cloud Platform (vCenter) 5.2: affected (see advisory for remediation)\nVMware Telco Cloud Infrastructure (vCenter) 3.0: affected (see advisory for remediation)",
+    "summary": "When certificate authentication is enabled, Tenable Security Center versions prior to 6.10.0 verify certain internal tokens against the connecting client's own certificate. An authenticated, remote user could use this to bypass authentication checks and act as another user.",
     "references": [
-      "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937"
+      "https://www.tenable.com/security/tns-2026-39"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 0.7,
+    "epss_percentile": 55.3,
+    "score_breakdown": {
+      "base_cvss": 44.0,
+      "freshness": 10,
+      "components": []
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [],
+    "intel_score": 54.0,
+    "reasons": [
+      "recently modified (last 48h)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-150957",
+    "published": "2026-12-17T19:18:29.430",
+    "last_modified": "2026-12-20T21:12:46.550",
+    "cvss_v3": 8.8,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Cross-Site Request Forgery (CSRF) vulnerability in e4jvikwp VikBooking Hotel Booking Engine & PMS vikbooking allows Cross Site Request Forgery.This issue affects VikBooking Hotel Booking Engine & PMS: from n/a before 1.8.24.",
+    "references": [
+      "https://patchstack.com/database/wordpress/plugin/vikbooking/vulnerability/wordpress-vikbooking-hotel-booking-engine-pms-plugin-1-8-24-cross-site-request-forgery-csrf-vulnerability?_s_id=cve"
     ],
     "source": "NVD",
     "cisa_kev": false,
     "ransomware_campaign": false,
     "pre_auth": true,
     "weaponized": false,
-    "epss": 0.9,
-    "epss_percentile": 61.2,
+    "epss": 0.3,
+    "epss_percentile": 23.4,
     "score_breakdown": {
       "base_cvss": 44.0,
       "freshness": 10,
@@ -16200,23 +15855,54 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-149568",
-    "published": "2026-12-17T17:20:29.787",
-    "last_modified": "2026-12-18T05:19:27.393",
+    "cve_id": "CVE-2021-25632",
+    "published": "2026-12-17T20:17:48.837",
+    "last_modified": "2026-12-18T21:18:03.043",
     "cvss_v3": 8.8,
     "severity": "HIGH",
     "affected": [],
-    "summary": "VMware Workstation, Fusion, and Remote Console contain an out-of-bounds write vulnerability. A malicious actor who convinces a user to open a crafted link may be able to execute code on the host.\nVMware Workstation 26H1: fixed in 26H2\nVMware Fusion 26H1: fixed in 26H2\nVMware Remote Console 13.x: fixed in 13.1.2",
+    "summary": "LibreOffice has a feature where hyperlinks in a document can be activated by CTRL+click. Under macOS the link can be passed to the system 'open' utility for handling. LibreOffice contains a denylist of extensions that it blocks from passing to 'open' to avoid attempting to launch executables. In the LibreOffice 7-1 series in versions prior to 7.1.3, and in the 7-0 series in versions prior to 7.0.6, the denylist did not include the .fileloc extension, which could be used to launch an executable on the system.",
     "references": [
-      "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937"
+      "https://www.libreoffice.org/about-us/security/advisories/cve-2021-25632/"
     ],
     "source": "NVD",
     "cisa_kev": false,
     "ransomware_campaign": false,
     "pre_auth": true,
     "weaponized": false,
-    "epss": 1.2,
-    "epss_percentile": 68.9,
+    "epss": 0.8,
+    "epss_percentile": 58.0,
+    "score_breakdown": {
+      "base_cvss": 44.0,
+      "freshness": 10,
+      "components": []
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+    "tags": [],
+    "intel_score": 54.0,
+    "reasons": [
+      "recently modified (last 48h)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-155245",
+    "published": "2026-12-17T20:18:35.357",
+    "last_modified": "2026-12-18T21:18:18.220",
+    "cvss_v3": 8.8,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Use after free in Paint in Google Chrome prior to 159.0.8154.112 allowed a remote attacker to read memory inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
+    "references": [
+      "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01147941507.html",
+      "https://issues.chromium.org/issues/581362637"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 0.9,
+    "epss_percentile": 62.1,
     "score_breakdown": {
       "base_cvss": 44.0,
       "freshness": 10,
@@ -16769,39 +16455,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-152213",
-    "published": "2026-12-15T16:18:57.997",
-    "last_modified": "2026-12-18T11:17:55.707",
-    "cvss_v3": 8.5,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "A flaw was found in the OpenShift Serverless Logic Operator's SonataFlow controller. A user with namespace-scoped edit access can create or modify a SonataFlow or SonataFlowPlatform resource that references a Knative Broker in another namespace. The controller checks only that the Broker exists and is ready, then uses its own cluster-wide permissions to create a Trigger in the Broker's namespace that sends events to a service in the user's namespace. It does not check whether the user may access that namespace. As a result, the user can receive events from Brokers in namespaces they cannot otherwise read, and the Trigger stays in the other namespace under the operator's identity.",
-    "references": [
-      "https://access.redhat.com/security/cve/CVE-2026-133354",
-      "https://access.redhat.com/security/cve/CVE-2026-152213",
-      "https://access.redhat.com/security/vulnerabilities/RHSB-2026-022",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2596807"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.6,
-    "epss_percentile": 49.3,
-    "score_breakdown": {
-      "base_cvss": 42.5,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:L/A:N",
-    "tags": [],
-    "intel_score": 52.5,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-154227",
     "published": "2026-12-16T18:19:18.117",
     "last_modified": "2026-12-20T21:15:12.767",
@@ -17134,6 +16787,36 @@
       "components": []
     },
     "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:H/A:H",
+    "tags": [],
+    "intel_score": 51.5,
+    "reasons": [
+      "recently modified (last 48h)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-136239",
+    "published": "2026-12-17T18:18:08.397",
+    "last_modified": "2026-12-20T20:53:27.683",
+    "cvss_v3": 8.3,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "IBM Langflow OSS 1.0.0 through 1.13.3 could allow a remote authenticated attacker to bypass security restrictions due to improper access control.",
+    "references": [
+      "https://www.ibm.com/support/pages/node/7300040"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 0.6,
+    "epss_percentile": 52.5,
+    "score_breakdown": {
+      "base_cvss": 41.5,
+      "freshness": 10,
+      "components": []
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:L",
     "tags": [],
     "intel_score": 51.5,
     "reasons": [
@@ -17628,6 +17311,40 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-150292",
+    "published": "2026-12-17T20:18:16.023",
+    "last_modified": "2026-12-18T20:47:15.543",
+    "cvss_v3": 8.2,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Use of non-canonical URL paths in the credential scope check in Strands Shell before 0.7.2 might allow an actor who can influence the URLs an agent requests to have a path-scoped credential attached to requests for other paths on the same origin, via a crafted request URL.\n\n\n\nTo remediate this issue, users should upgrade to version 0.7.2 or later. Applications that embed Strands Shell should update the bundled dependency and redeploy.",
+    "references": [
+      "https://aws.amazon.com/security/security-bulletins/2026-229-aws/",
+      "https://github.com/strands-agents/shell/releases/tag/v0.7.2",
+      "https://github.com/strands-agents/shell/security/advisories/GHSA-gwhr-hppq-927q",
+      "https://pypi.org/project/strands-shell/0.7.2/",
+      "https://www.npmjs.com/package/@strands-agents/shell/v/0.7.2"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 0.3,
+    "epss_percentile": 29.9,
+    "score_breakdown": {
+      "base_cvss": 41.0,
+      "freshness": 10,
+      "components": []
+    },
+    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:N",
+    "tags": [],
+    "intel_score": 51.0,
+    "reasons": [
+      "recently modified (last 48h)"
+    ]
+  },
+  {
     "cve_id": "CVE-2025-13836",
     "published": "2025-12-01T18:16:04.200",
     "last_modified": "2026-12-19T04:11:23.043",
@@ -17772,572 +17489,6 @@
     "weaponized": false,
     "epss": 0.7,
     "epss_percentile": 54.1,
-    "score_breakdown": {
-      "base_cvss": 37.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: dos",
-          "points": 3
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-    "tags": [
-      "dos"
-    ],
-    "intel_score": 50.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "dos+3"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-112314",
-    "published": "2026-11-09T19:16:39.867",
-    "last_modified": "2026-12-18T05:19:19.477",
-    "cvss_v3": 7.5,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "clnttcp_call() in lib/rpc/clnt_tcp.c in MIT Kerberos 5 (aka krb5) does not free the RPC reply verifier between retries, which allows remote attackers to cause a denial of service (memory leak in GSS-RPC client programs) by injecting RPC replies with mismatched XIDs or by triggering authentication retries.",
-    "references": [
-      "https://access.redhat.com/errata/RHSA-2026:102947",
-      "https://access.redhat.com/errata/RHSA-2026:104755",
-      "https://access.redhat.com/errata/RHSA-2026:104803",
-      "https://access.redhat.com/errata/RHSA-2026:109200",
-      "https://access.redhat.com/errata/RHSA-2026:109209",
-      "https://access.redhat.com/errata/RHSA-2026:109219",
-      "https://access.redhat.com/errata/RHSA-2026:109226",
-      "https://access.redhat.com/errata/RHSA-2026:109227",
-      "https://access.redhat.com/errata/RHSA-2026:109232",
-      "https://access.redhat.com/errata/RHSA-2026:109363",
-      "https://access.redhat.com/errata/RHSA-2026:109501",
-      "https://access.redhat.com/errata/RHSA-2026:109647",
-      "https://access.redhat.com/errata/RHSA-2026:110509",
-      "https://access.redhat.com/errata/RHSA-2026:110511",
-      "https://access.redhat.com/errata/RHSA-2026:111862",
-      "https://access.redhat.com/errata/RHSA-2026:112674",
-      "https://access.redhat.com/errata/RHSA-2026:112675",
-      "https://access.redhat.com/errata/RHSA-2026:112678",
-      "https://access.redhat.com/errata/RHSA-2026:112680",
-      "https://access.redhat.com/errata/RHSA-2026:112681",
-      "https://access.redhat.com/errata/RHSA-2026:112682",
-      "https://access.redhat.com/errata/RHSA-2026:112683",
-      "https://access.redhat.com/errata/RHSA-2026:112685",
-      "https://access.redhat.com/errata/RHSA-2026:112686",
-      "https://access.redhat.com/errata/RHSA-2026:112687",
-      "https://access.redhat.com/errata/RHSA-2026:112688",
-      "https://access.redhat.com/errata/RHSA-2026:112690",
-      "https://access.redhat.com/errata/RHSA-2026:112691",
-      "https://access.redhat.com/errata/RHSA-2026:112692",
-      "https://access.redhat.com/errata/RHSA-2026:112693",
-      "https://access.redhat.com/errata/RHSA-2026:112694",
-      "https://access.redhat.com/errata/RHSA-2026:112695",
-      "https://access.redhat.com/errata/RHSA-2026:112696",
-      "https://access.redhat.com/errata/RHSA-2026:112697",
-      "https://access.redhat.com/errata/RHSA-2026:112698",
-      "https://access.redhat.com/errata/RHSA-2026:112699",
-      "https://access.redhat.com/errata/RHSA-2026:112700",
-      "https://access.redhat.com/errata/RHSA-2026:112701",
-      "https://access.redhat.com/errata/RHSA-2026:112702",
-      "https://access.redhat.com/errata/RHSA-2026:112708",
-      "https://access.redhat.com/errata/RHSA-2026:112770",
-      "https://access.redhat.com/errata/RHSA-2026:112771",
-      "https://access.redhat.com/errata/RHSA-2026:112772",
-      "https://access.redhat.com/errata/RHSA-2026:118039",
-      "https://access.redhat.com/errata/RHSA-2026:118041",
-      "https://access.redhat.com/errata/RHSA-2026:118042",
-      "https://access.redhat.com/errata/RHSA-2026:118043",
-      "https://access.redhat.com/errata/RHSA-2026:118044",
-      "https://access.redhat.com/errata/RHSA-2026:118048",
-      "https://access.redhat.com/errata/RHSA-2026:118051",
-      "https://access.redhat.com/errata/RHSA-2026:97811",
-      "https://access.redhat.com/errata/RHSA-2026:99624",
-      "https://access.redhat.com/errata/RHSA-2026:99625",
-      "https://access.redhat.com/errata/RHSA-2026:99715",
-      "https://access.redhat.com/errata/RHSA-2026:99716",
-      "https://access.redhat.com/security/cve/CVE-2026-112314",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2478446",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2478446"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 1.5,
-    "epss_percentile": 76.1,
-    "score_breakdown": {
-      "base_cvss": 37.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: dos",
-          "points": 3
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-    "tags": [
-      "dos"
-    ],
-    "intel_score": 50.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "dos+3"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-112320",
-    "published": "2026-11-09T19:16:40.887",
-    "last_modified": "2026-12-18T04:18:15.513",
-    "cvss_v3": 7.5,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "The GSS-RPC transport layer in MIT Kerberos 5 (aka krb5) 1.4 and later does not release the previous authentication context when a client switches from an RPCSEC_GSS or AUTH_GSSAPI flavor to a non-GSS flavor on the same TCP connection. This allows remote attackers to cause a denial of service (memory exhaustion in kadmind) by repeatedly establishing and abandoning GSS authentication contexts.",
-    "references": [
-      "https://access.redhat.com/errata/RHSA-2026:102947",
-      "https://access.redhat.com/errata/RHSA-2026:104755",
-      "https://access.redhat.com/errata/RHSA-2026:104803",
-      "https://access.redhat.com/errata/RHSA-2026:109200",
-      "https://access.redhat.com/errata/RHSA-2026:109209",
-      "https://access.redhat.com/errata/RHSA-2026:109219",
-      "https://access.redhat.com/errata/RHSA-2026:109226",
-      "https://access.redhat.com/errata/RHSA-2026:109227",
-      "https://access.redhat.com/errata/RHSA-2026:109232",
-      "https://access.redhat.com/errata/RHSA-2026:109363",
-      "https://access.redhat.com/errata/RHSA-2026:109501",
-      "https://access.redhat.com/errata/RHSA-2026:109647",
-      "https://access.redhat.com/errata/RHSA-2026:110509",
-      "https://access.redhat.com/errata/RHSA-2026:110511",
-      "https://access.redhat.com/errata/RHSA-2026:111862",
-      "https://access.redhat.com/errata/RHSA-2026:112674",
-      "https://access.redhat.com/errata/RHSA-2026:112675",
-      "https://access.redhat.com/errata/RHSA-2026:112678",
-      "https://access.redhat.com/errata/RHSA-2026:112680",
-      "https://access.redhat.com/errata/RHSA-2026:112681",
-      "https://access.redhat.com/errata/RHSA-2026:112682",
-      "https://access.redhat.com/errata/RHSA-2026:112683",
-      "https://access.redhat.com/errata/RHSA-2026:112685",
-      "https://access.redhat.com/errata/RHSA-2026:112686",
-      "https://access.redhat.com/errata/RHSA-2026:112687",
-      "https://access.redhat.com/errata/RHSA-2026:112688",
-      "https://access.redhat.com/errata/RHSA-2026:112690",
-      "https://access.redhat.com/errata/RHSA-2026:112691",
-      "https://access.redhat.com/errata/RHSA-2026:112692",
-      "https://access.redhat.com/errata/RHSA-2026:112693",
-      "https://access.redhat.com/errata/RHSA-2026:112694",
-      "https://access.redhat.com/errata/RHSA-2026:112695",
-      "https://access.redhat.com/errata/RHSA-2026:112696",
-      "https://access.redhat.com/errata/RHSA-2026:112697",
-      "https://access.redhat.com/errata/RHSA-2026:112698",
-      "https://access.redhat.com/errata/RHSA-2026:112699",
-      "https://access.redhat.com/errata/RHSA-2026:112700",
-      "https://access.redhat.com/errata/RHSA-2026:112701",
-      "https://access.redhat.com/errata/RHSA-2026:112702",
-      "https://access.redhat.com/errata/RHSA-2026:112708",
-      "https://access.redhat.com/errata/RHSA-2026:112770",
-      "https://access.redhat.com/errata/RHSA-2026:112771",
-      "https://access.redhat.com/errata/RHSA-2026:112772",
-      "https://access.redhat.com/errata/RHSA-2026:118039",
-      "https://access.redhat.com/errata/RHSA-2026:118041",
-      "https://access.redhat.com/errata/RHSA-2026:118042",
-      "https://access.redhat.com/errata/RHSA-2026:118043",
-      "https://access.redhat.com/errata/RHSA-2026:118044",
-      "https://access.redhat.com/errata/RHSA-2026:118048",
-      "https://access.redhat.com/errata/RHSA-2026:118051",
-      "https://access.redhat.com/errata/RHSA-2026:97811",
-      "https://access.redhat.com/errata/RHSA-2026:99624",
-      "https://access.redhat.com/errata/RHSA-2026:99625",
-      "https://access.redhat.com/errata/RHSA-2026:99715",
-      "https://access.redhat.com/errata/RHSA-2026:99716",
-      "https://access.redhat.com/security/cve/CVE-2026-112320",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2478449"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 1.4,
-    "epss_percentile": 73.6,
-    "score_breakdown": {
-      "base_cvss": 37.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: dos",
-          "points": 3
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-    "tags": [
-      "dos"
-    ],
-    "intel_score": 50.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "dos+3"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-112321",
-    "published": "2026-11-09T19:16:41.050",
-    "last_modified": "2026-12-18T04:18:15.983",
-    "cvss_v3": 7.5,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "The AUTH_GSSAPI handler in lib/rpc/svc_auth_gssapi.c in MIT Kerberos 5 (aka krb5) does not free decoded arguments on certain error paths, which allows remote attackers to cause a denial of service (memory exhaustion in kadmind) via crafted AUTH_GSSAPI_INIT requests that trigger authentication failures.",
-    "references": [
-      "https://access.redhat.com/errata/RHSA-2026:102947",
-      "https://access.redhat.com/errata/RHSA-2026:104755",
-      "https://access.redhat.com/errata/RHSA-2026:104803",
-      "https://access.redhat.com/errata/RHSA-2026:109200",
-      "https://access.redhat.com/errata/RHSA-2026:109209",
-      "https://access.redhat.com/errata/RHSA-2026:109219",
-      "https://access.redhat.com/errata/RHSA-2026:109226",
-      "https://access.redhat.com/errata/RHSA-2026:109227",
-      "https://access.redhat.com/errata/RHSA-2026:109232",
-      "https://access.redhat.com/errata/RHSA-2026:109363",
-      "https://access.redhat.com/errata/RHSA-2026:109501",
-      "https://access.redhat.com/errata/RHSA-2026:109647",
-      "https://access.redhat.com/errata/RHSA-2026:110509",
-      "https://access.redhat.com/errata/RHSA-2026:110511",
-      "https://access.redhat.com/errata/RHSA-2026:111862",
-      "https://access.redhat.com/errata/RHSA-2026:112674",
-      "https://access.redhat.com/errata/RHSA-2026:112675",
-      "https://access.redhat.com/errata/RHSA-2026:112678",
-      "https://access.redhat.com/errata/RHSA-2026:112680",
-      "https://access.redhat.com/errata/RHSA-2026:112681",
-      "https://access.redhat.com/errata/RHSA-2026:112682",
-      "https://access.redhat.com/errata/RHSA-2026:112683",
-      "https://access.redhat.com/errata/RHSA-2026:112685",
-      "https://access.redhat.com/errata/RHSA-2026:112686",
-      "https://access.redhat.com/errata/RHSA-2026:112687",
-      "https://access.redhat.com/errata/RHSA-2026:112688",
-      "https://access.redhat.com/errata/RHSA-2026:112690",
-      "https://access.redhat.com/errata/RHSA-2026:112691",
-      "https://access.redhat.com/errata/RHSA-2026:112692",
-      "https://access.redhat.com/errata/RHSA-2026:112693",
-      "https://access.redhat.com/errata/RHSA-2026:112694",
-      "https://access.redhat.com/errata/RHSA-2026:112695",
-      "https://access.redhat.com/errata/RHSA-2026:112696",
-      "https://access.redhat.com/errata/RHSA-2026:112697",
-      "https://access.redhat.com/errata/RHSA-2026:112698",
-      "https://access.redhat.com/errata/RHSA-2026:112699",
-      "https://access.redhat.com/errata/RHSA-2026:112700",
-      "https://access.redhat.com/errata/RHSA-2026:112701",
-      "https://access.redhat.com/errata/RHSA-2026:112702",
-      "https://access.redhat.com/errata/RHSA-2026:112708",
-      "https://access.redhat.com/errata/RHSA-2026:112770",
-      "https://access.redhat.com/errata/RHSA-2026:112771",
-      "https://access.redhat.com/errata/RHSA-2026:112772",
-      "https://access.redhat.com/errata/RHSA-2026:118039",
-      "https://access.redhat.com/errata/RHSA-2026:118041",
-      "https://access.redhat.com/errata/RHSA-2026:118042",
-      "https://access.redhat.com/errata/RHSA-2026:118043",
-      "https://access.redhat.com/errata/RHSA-2026:118044",
-      "https://access.redhat.com/errata/RHSA-2026:118048",
-      "https://access.redhat.com/errata/RHSA-2026:118051",
-      "https://access.redhat.com/errata/RHSA-2026:97811",
-      "https://access.redhat.com/errata/RHSA-2026:99624",
-      "https://access.redhat.com/errata/RHSA-2026:99625",
-      "https://access.redhat.com/errata/RHSA-2026:99715",
-      "https://access.redhat.com/errata/RHSA-2026:99716",
-      "https://access.redhat.com/security/cve/CVE-2026-112321",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2478448"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 1.4,
-    "epss_percentile": 73.6,
-    "score_breakdown": {
-      "base_cvss": 37.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: dos",
-          "points": 3
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-    "tags": [
-      "dos"
-    ],
-    "intel_score": 50.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "dos+3"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-112322",
-    "published": "2026-11-09T19:16:41.207",
-    "last_modified": "2026-12-18T04:18:16.463",
-    "cvss_v3": 7.5,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "clean_client() in lib/rpc/svc_auth_gssapi.c in MIT Kerberos 5 (aka krb5) restarts its scan from the head of the client list after each removal, resulting in quadratic CPU cost. Remote attackers can cause a denial of service (CPU consumption in kadmind) by accumulating a large number of AUTH_GSSAPI client entries.",
-    "references": [
-      "https://access.redhat.com/errata/RHSA-2026:102947",
-      "https://access.redhat.com/errata/RHSA-2026:104755",
-      "https://access.redhat.com/errata/RHSA-2026:104803",
-      "https://access.redhat.com/errata/RHSA-2026:109200",
-      "https://access.redhat.com/errata/RHSA-2026:109209",
-      "https://access.redhat.com/errata/RHSA-2026:109219",
-      "https://access.redhat.com/errata/RHSA-2026:109226",
-      "https://access.redhat.com/errata/RHSA-2026:109227",
-      "https://access.redhat.com/errata/RHSA-2026:109232",
-      "https://access.redhat.com/errata/RHSA-2026:109363",
-      "https://access.redhat.com/errata/RHSA-2026:109501",
-      "https://access.redhat.com/errata/RHSA-2026:109647",
-      "https://access.redhat.com/errata/RHSA-2026:110509",
-      "https://access.redhat.com/errata/RHSA-2026:110511",
-      "https://access.redhat.com/errata/RHSA-2026:111862",
-      "https://access.redhat.com/errata/RHSA-2026:112674",
-      "https://access.redhat.com/errata/RHSA-2026:112675",
-      "https://access.redhat.com/errata/RHSA-2026:112678",
-      "https://access.redhat.com/errata/RHSA-2026:112680",
-      "https://access.redhat.com/errata/RHSA-2026:112681",
-      "https://access.redhat.com/errata/RHSA-2026:112682",
-      "https://access.redhat.com/errata/RHSA-2026:112683",
-      "https://access.redhat.com/errata/RHSA-2026:112685",
-      "https://access.redhat.com/errata/RHSA-2026:112686",
-      "https://access.redhat.com/errata/RHSA-2026:112687",
-      "https://access.redhat.com/errata/RHSA-2026:112688",
-      "https://access.redhat.com/errata/RHSA-2026:112690",
-      "https://access.redhat.com/errata/RHSA-2026:112691",
-      "https://access.redhat.com/errata/RHSA-2026:112692",
-      "https://access.redhat.com/errata/RHSA-2026:112693",
-      "https://access.redhat.com/errata/RHSA-2026:112694",
-      "https://access.redhat.com/errata/RHSA-2026:112695",
-      "https://access.redhat.com/errata/RHSA-2026:112696",
-      "https://access.redhat.com/errata/RHSA-2026:112697",
-      "https://access.redhat.com/errata/RHSA-2026:112698",
-      "https://access.redhat.com/errata/RHSA-2026:112699",
-      "https://access.redhat.com/errata/RHSA-2026:112700",
-      "https://access.redhat.com/errata/RHSA-2026:112701",
-      "https://access.redhat.com/errata/RHSA-2026:112702",
-      "https://access.redhat.com/errata/RHSA-2026:112708",
-      "https://access.redhat.com/errata/RHSA-2026:112770",
-      "https://access.redhat.com/errata/RHSA-2026:112771",
-      "https://access.redhat.com/errata/RHSA-2026:112772",
-      "https://access.redhat.com/errata/RHSA-2026:118039",
-      "https://access.redhat.com/errata/RHSA-2026:118041",
-      "https://access.redhat.com/errata/RHSA-2026:118042",
-      "https://access.redhat.com/errata/RHSA-2026:118043",
-      "https://access.redhat.com/errata/RHSA-2026:118044",
-      "https://access.redhat.com/errata/RHSA-2026:118048",
-      "https://access.redhat.com/errata/RHSA-2026:118051",
-      "https://access.redhat.com/errata/RHSA-2026:97811",
-      "https://access.redhat.com/errata/RHSA-2026:99624",
-      "https://access.redhat.com/errata/RHSA-2026:99625",
-      "https://access.redhat.com/errata/RHSA-2026:99715",
-      "https://access.redhat.com/errata/RHSA-2026:99716",
-      "https://access.redhat.com/security/cve/CVE-2026-112322",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2478445"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 1.2,
-    "epss_percentile": 70.9,
-    "score_breakdown": {
-      "base_cvss": 37.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: dos",
-          "points": 3
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-    "tags": [
-      "dos"
-    ],
-    "intel_score": 50.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "dos+3"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-112323",
-    "published": "2026-11-09T19:16:41.360",
-    "last_modified": "2026-12-18T04:18:16.933",
-    "cvss_v3": 7.5,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "The AUTH_GSSAPI handler in lib/rpc/svc_auth_gssapi.c in MIT Kerberos 5 (aka krb5) 1.5.2 and later allows remote attackers to cause a denial of service (memory exhaustion in kadmind) by sending repeated failed AUTH_GSSAPI_INIT requests. Each failed request allocates client state that is only freed after a 15-minute expiration timeout, allowing an attacker to accumulate memory faster than it is reclaimed.",
-    "references": [
-      "https://access.redhat.com/errata/RHSA-2026:102947",
-      "https://access.redhat.com/errata/RHSA-2026:104755",
-      "https://access.redhat.com/errata/RHSA-2026:104803",
-      "https://access.redhat.com/errata/RHSA-2026:109200",
-      "https://access.redhat.com/errata/RHSA-2026:109209",
-      "https://access.redhat.com/errata/RHSA-2026:109219",
-      "https://access.redhat.com/errata/RHSA-2026:109226",
-      "https://access.redhat.com/errata/RHSA-2026:109227",
-      "https://access.redhat.com/errata/RHSA-2026:109232",
-      "https://access.redhat.com/errata/RHSA-2026:109363",
-      "https://access.redhat.com/errata/RHSA-2026:109501",
-      "https://access.redhat.com/errata/RHSA-2026:109647",
-      "https://access.redhat.com/errata/RHSA-2026:110509",
-      "https://access.redhat.com/errata/RHSA-2026:110511",
-      "https://access.redhat.com/errata/RHSA-2026:111862",
-      "https://access.redhat.com/errata/RHSA-2026:112674",
-      "https://access.redhat.com/errata/RHSA-2026:112675",
-      "https://access.redhat.com/errata/RHSA-2026:112678",
-      "https://access.redhat.com/errata/RHSA-2026:112680",
-      "https://access.redhat.com/errata/RHSA-2026:112681",
-      "https://access.redhat.com/errata/RHSA-2026:112682",
-      "https://access.redhat.com/errata/RHSA-2026:112683",
-      "https://access.redhat.com/errata/RHSA-2026:112685",
-      "https://access.redhat.com/errata/RHSA-2026:112686",
-      "https://access.redhat.com/errata/RHSA-2026:112687",
-      "https://access.redhat.com/errata/RHSA-2026:112688",
-      "https://access.redhat.com/errata/RHSA-2026:112690",
-      "https://access.redhat.com/errata/RHSA-2026:112691",
-      "https://access.redhat.com/errata/RHSA-2026:112692",
-      "https://access.redhat.com/errata/RHSA-2026:112693",
-      "https://access.redhat.com/errata/RHSA-2026:112694",
-      "https://access.redhat.com/errata/RHSA-2026:112695",
-      "https://access.redhat.com/errata/RHSA-2026:112696",
-      "https://access.redhat.com/errata/RHSA-2026:112697",
-      "https://access.redhat.com/errata/RHSA-2026:112698",
-      "https://access.redhat.com/errata/RHSA-2026:112699",
-      "https://access.redhat.com/errata/RHSA-2026:112700",
-      "https://access.redhat.com/errata/RHSA-2026:112701",
-      "https://access.redhat.com/errata/RHSA-2026:112702",
-      "https://access.redhat.com/errata/RHSA-2026:112708",
-      "https://access.redhat.com/errata/RHSA-2026:112770",
-      "https://access.redhat.com/errata/RHSA-2026:112771",
-      "https://access.redhat.com/errata/RHSA-2026:112772",
-      "https://access.redhat.com/errata/RHSA-2026:118039",
-      "https://access.redhat.com/errata/RHSA-2026:118041",
-      "https://access.redhat.com/errata/RHSA-2026:118042",
-      "https://access.redhat.com/errata/RHSA-2026:118043",
-      "https://access.redhat.com/errata/RHSA-2026:118044",
-      "https://access.redhat.com/errata/RHSA-2026:118048",
-      "https://access.redhat.com/errata/RHSA-2026:118051",
-      "https://access.redhat.com/errata/RHSA-2026:97811",
-      "https://access.redhat.com/errata/RHSA-2026:99624",
-      "https://access.redhat.com/errata/RHSA-2026:99625",
-      "https://access.redhat.com/errata/RHSA-2026:99715",
-      "https://access.redhat.com/errata/RHSA-2026:99716",
-      "https://access.redhat.com/security/cve/CVE-2026-112323",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2478440"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 1.2,
-    "epss_percentile": 70.9,
-    "score_breakdown": {
-      "base_cvss": 37.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: dos",
-          "points": 3
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-    "tags": [
-      "dos"
-    ],
-    "intel_score": 50.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "dos+3"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-119079",
-    "published": "2026-11-09T19:16:43.023",
-    "last_modified": "2026-12-18T04:18:17.407",
-    "cvss_v3": 7.5,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "decode_sequence_of() in lib/krb5/asn.1/asn1_encode.c in MIT Kerberos 5 (aka krb5) 1.11 and later grows the decoded element array one entry at a time, which allows remote attackers to cause a denial of service (CPU consumption in the KDC) by sending an unauthenticated AS-REQ or TGS-REQ with a large number of elements in a SEQUENCE OF field over TCP.",
-    "references": [
-      "https://access.redhat.com/errata/RHSA-2026:102947",
-      "https://access.redhat.com/errata/RHSA-2026:104755",
-      "https://access.redhat.com/errata/RHSA-2026:104803",
-      "https://access.redhat.com/errata/RHSA-2026:109200",
-      "https://access.redhat.com/errata/RHSA-2026:109209",
-      "https://access.redhat.com/errata/RHSA-2026:109219",
-      "https://access.redhat.com/errata/RHSA-2026:109226",
-      "https://access.redhat.com/errata/RHSA-2026:109227",
-      "https://access.redhat.com/errata/RHSA-2026:109232",
-      "https://access.redhat.com/errata/RHSA-2026:109363",
-      "https://access.redhat.com/errata/RHSA-2026:109501",
-      "https://access.redhat.com/errata/RHSA-2026:109647",
-      "https://access.redhat.com/errata/RHSA-2026:110509",
-      "https://access.redhat.com/errata/RHSA-2026:110511",
-      "https://access.redhat.com/errata/RHSA-2026:111862",
-      "https://access.redhat.com/errata/RHSA-2026:112674",
-      "https://access.redhat.com/errata/RHSA-2026:112675",
-      "https://access.redhat.com/errata/RHSA-2026:112678",
-      "https://access.redhat.com/errata/RHSA-2026:112680",
-      "https://access.redhat.com/errata/RHSA-2026:112681",
-      "https://access.redhat.com/errata/RHSA-2026:112682",
-      "https://access.redhat.com/errata/RHSA-2026:112683",
-      "https://access.redhat.com/errata/RHSA-2026:112685",
-      "https://access.redhat.com/errata/RHSA-2026:112686",
-      "https://access.redhat.com/errata/RHSA-2026:112687",
-      "https://access.redhat.com/errata/RHSA-2026:112688",
-      "https://access.redhat.com/errata/RHSA-2026:112690",
-      "https://access.redhat.com/errata/RHSA-2026:112691",
-      "https://access.redhat.com/errata/RHSA-2026:112692",
-      "https://access.redhat.com/errata/RHSA-2026:112693",
-      "https://access.redhat.com/errata/RHSA-2026:112694",
-      "https://access.redhat.com/errata/RHSA-2026:112695",
-      "https://access.redhat.com/errata/RHSA-2026:112696",
-      "https://access.redhat.com/errata/RHSA-2026:112697",
-      "https://access.redhat.com/errata/RHSA-2026:112698",
-      "https://access.redhat.com/errata/RHSA-2026:112699",
-      "https://access.redhat.com/errata/RHSA-2026:112700",
-      "https://access.redhat.com/errata/RHSA-2026:112701",
-      "https://access.redhat.com/errata/RHSA-2026:112702",
-      "https://access.redhat.com/errata/RHSA-2026:112708",
-      "https://access.redhat.com/errata/RHSA-2026:112770",
-      "https://access.redhat.com/errata/RHSA-2026:112771",
-      "https://access.redhat.com/errata/RHSA-2026:112772",
-      "https://access.redhat.com/errata/RHSA-2026:118039",
-      "https://access.redhat.com/errata/RHSA-2026:118041",
-      "https://access.redhat.com/errata/RHSA-2026:118042",
-      "https://access.redhat.com/errata/RHSA-2026:118043",
-      "https://access.redhat.com/errata/RHSA-2026:118044",
-      "https://access.redhat.com/errata/RHSA-2026:118048",
-      "https://access.redhat.com/errata/RHSA-2026:118051",
-      "https://access.redhat.com/errata/RHSA-2026:97811",
-      "https://access.redhat.com/errata/RHSA-2026:99624",
-      "https://access.redhat.com/errata/RHSA-2026:99625",
-      "https://access.redhat.com/errata/RHSA-2026:99715",
-      "https://access.redhat.com/errata/RHSA-2026:99716",
-      "https://access.redhat.com/security/cve/CVE-2026-119079",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2479231",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2479231"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 1.4,
-    "epss_percentile": 73.8,
     "score_breakdown": {
       "base_cvss": 37.5,
       "freshness": 10,
@@ -19681,29 +18832,94 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-149559",
-    "published": "2026-12-17T17:20:28.353",
-    "last_modified": "2026-12-18T05:19:26.453",
+    "cve_id": "CVE-2026-132193",
+    "published": "2026-12-17T18:18:06.217",
+    "last_modified": "2026-12-20T20:48:29.630",
     "cvss_v3": 8.1,
     "severity": "HIGH",
     "affected": [],
-    "summary": "VMware Workstation for Windows contains a reparse point abuse vulnerability in the HGFS shared folders feature. A malicious actor with non-administrative access to a virtual machine with a writable shared folder may be able to read, write, create or delete files on the host outside the shared folder.\nVMware Workstation 26H1: fixed in 26H2",
+    "summary": "IBM Langflow OSS 1.0.0 through 1.13.1 could allow an unauthenticated remote attacker to execute unauthorized workflow actions under certain conditions due to missing authentication on webhook endpoints. An attacker could trigger flows using the privileges and stored credentials of the flow owner.",
     "references": [
-      "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937"
+      "https://www.ibm.com/support/pages/node/7299648"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 0.7,
+    "epss_percentile": 56.5,
+    "score_breakdown": {
+      "base_cvss": 40.5,
+      "freshness": 10,
+      "components": []
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [],
+    "intel_score": 50.5,
+    "reasons": [
+      "recently modified (last 48h)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-155252",
+    "published": "2026-12-17T20:18:36.390",
+    "last_modified": "2026-12-18T21:18:18.387",
+    "cvss_v3": 8.1,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Integer overflow in Scroll in Google Chrome prior to 159.0.8154.112 allowed a remote attacker to bypass web origin policy via a crafted HTML page. (Chromium security severity: High)",
+    "references": [
+      "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01147941507.html",
+      "https://issues.chromium.org/issues/590435429"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 0.8,
+    "epss_percentile": 59.7,
+    "score_breakdown": {
+      "base_cvss": 40.5,
+      "freshness": 10,
+      "components": []
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:H",
+    "tags": [],
+    "intel_score": 50.5,
+    "reasons": [
+      "recently modified (last 48h)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-152994",
+    "published": "2026-12-17T21:18:03.980",
+    "last_modified": "2026-12-18T20:47:15.543",
+    "cvss_v3": 8.1,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Incorrect authorization in multiple features of Loom for AWS before version 1.10.6 might allow an authenticated user to exceed their intended permissions. The affected features are identity providers, authorizers, tool server credentials, session logs, the skill registry, tool-call approvals and code interpreters. The user could gain super administrator permissions or access to other resource groups through identity provider configuration. They could also send stored credentials and linked tokens to a host of their choice, read other users' conversations in their group, and run tools without required approval. In other resource groups, they could change agent instructions and delete code interpreters.\n\n\n\nTo remediate this issue, users should upgrade to version 1.10.6 or later, including the backend CloudFormation stack, and redeploy agents that use approval policies. Users should also rotate identity provider, authorizer and tool server client secrets and per-user tool server keys, and revoke linked users' refresh tokens.",
+    "references": [
+      "https://aws.amazon.com/security/security-bulletins/2026-230-aws/",
+      "https://github.com/awslabs/loom/releases/tag/v1.10.4",
+      "https://github.com/awslabs/loom/releases/tag/v1.10.5",
+      "https://github.com/awslabs/loom/releases/tag/v1.10.6",
+      "https://github.com/awslabs/loom/security/advisories/GHSA-4ffg-rjg4-5gp8"
     ],
     "source": "NVD",
     "cisa_kev": false,
     "ransomware_campaign": false,
     "pre_auth": false,
     "weaponized": false,
-    "epss": 0.4,
-    "epss_percentile": 36.7,
+    "epss": 0.6,
+    "epss_percentile": 52.5,
     "score_breakdown": {
       "base_cvss": 40.5,
       "freshness": 10,
       "components": []
     },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:R/S:C/C:H/I:H/A:N",
     "tags": [],
     "intel_score": 50.5,
     "reasons": [
@@ -21362,180 +20578,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-42965",
-    "published": "2026-05-29T11:16:16.923",
-    "last_modified": "2026-12-18T05:19:34.380",
-    "cvss_v3": 7.7,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "A flaw was found in the OpenShift Router. A user with EndpointSlice write access can exploit this vulnerability by creating a Service backed by an FQDN (Fully Qualified Domain Name) EndpointSlice that resolves to a cloud metadata endpoint. This allows the router to proxy requests to the cloud metadata endpoint, leading to the disclosure of instance credentials and other sensitive metadata. This bypasses previous security measures for validating IP addresses.",
-    "references": [
-      "https://access.redhat.com/errata/RHSA-2026:103812",
-      "https://access.redhat.com/errata/RHSA-2026:113727",
-      "https://access.redhat.com/errata/RHSA-2026:54583",
-      "https://access.redhat.com/errata/RHSA-2026:54602",
-      "https://access.redhat.com/errata/RHSA-2026:54770",
-      "https://access.redhat.com/errata/RHSA-2026:57408",
-      "https://access.redhat.com/errata/RHSA-2026:65852",
-      "https://access.redhat.com/errata/RHSA-2026:70587",
-      "https://access.redhat.com/security/cve/CVE-2026-42965",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2483184",
-      "https://access.redhat.com/errata/RHSA-2026:54583",
-      "https://access.redhat.com/errata/RHSA-2026:54602",
-      "https://access.redhat.com/errata/RHSA-2026:54770",
-      "https://access.redhat.com/errata/RHSA-2026:57408",
-      "https://access.redhat.com/security/cve/CVE-2026-42965",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2483184",
-      "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-42965.json"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.4,
-    "epss_percentile": 39.6,
-    "score_breakdown": {
-      "base_cvss": 38.5,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N",
-    "tags": [],
-    "intel_score": 48.5,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-17527",
-    "published": "2026-07-27T10:16:37.617",
-    "last_modified": "2026-12-18T05:19:33.527",
-    "cvss_v3": 7.7,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "In containerized-data-importer (CDI), the aggregated cdi.kubevirt.io:view ClusterRole, intended to provide read-only access to CDI resources, includes a rule granting create on the datavolumes/source subresource. CDI's DataVolume clone authorization accepts this permission as sufficient to authorize cloning the contents of any PVC the caller can name, without requiring write access to the source namespace. A user or service account bound to the view role, commonly granted cluster-wide via ClusterRoleBinding, who also has ordinary write access (edit/admin) to any single namespace, can use this to exfiltrate the contents of any PVC in the cluster into a namespace they control, bypassing namespace isolation and the read-only guarantee of the view role.",
-    "references": [
-      "https://access.redhat.com/errata/RHSA-2026:117944",
-      "https://access.redhat.com/errata/RHSA-2026:117950",
-      "https://access.redhat.com/errata/RHSA-2026:59062",
-      "https://access.redhat.com/errata/RHSA-2026:59083",
-      "https://access.redhat.com/errata/RHSA-2026:59109",
-      "https://access.redhat.com/errata/RHSA-2026:60117",
-      "https://access.redhat.com/errata/RHSA-2026:60301",
-      "https://access.redhat.com/errata/RHSA-2026:61666",
-      "https://access.redhat.com/errata/RHSA-2026:62599",
-      "https://access.redhat.com/errata/RHSA-2026:93958",
-      "https://access.redhat.com/security/cve/CVE-2026-17527",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2507413"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.4,
-    "epss_percentile": 39.3,
-    "score_breakdown": {
-      "base_cvss": 38.5,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N",
-    "tags": [],
-    "intel_score": 48.5,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-95619",
-    "published": "2026-09-22T13:17:13.300",
-    "last_modified": "2026-12-18T05:19:38.770",
-    "cvss_v3": 7.7,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "A flaw was found in libstdc++. An integer overflow can occur when processing large inputs to the aligned operator new in the C++ library. This vulnerability could lead to an undersized memory allocation, potentially causing memory corruption or application instability.",
-    "references": [
-      "https://access.redhat.com/errata/RHSA-2026:102895",
-      "https://access.redhat.com/errata/RHSA-2026:102947",
-      "https://access.redhat.com/errata/RHSA-2026:104803",
-      "https://access.redhat.com/errata/RHSA-2026:111140",
-      "https://access.redhat.com/errata/RHSA-2026:111173",
-      "https://access.redhat.com/errata/RHSA-2026:111227",
-      "https://access.redhat.com/errata/RHSA-2026:111229",
-      "https://access.redhat.com/errata/RHSA-2026:112674",
-      "https://access.redhat.com/errata/RHSA-2026:112675",
-      "https://access.redhat.com/errata/RHSA-2026:112678",
-      "https://access.redhat.com/errata/RHSA-2026:112680",
-      "https://access.redhat.com/errata/RHSA-2026:112681",
-      "https://access.redhat.com/errata/RHSA-2026:112682",
-      "https://access.redhat.com/errata/RHSA-2026:112683",
-      "https://access.redhat.com/errata/RHSA-2026:112685",
-      "https://access.redhat.com/errata/RHSA-2026:112686",
-      "https://access.redhat.com/errata/RHSA-2026:112687",
-      "https://access.redhat.com/errata/RHSA-2026:112688",
-      "https://access.redhat.com/errata/RHSA-2026:112690",
-      "https://access.redhat.com/errata/RHSA-2026:112691",
-      "https://access.redhat.com/errata/RHSA-2026:112692",
-      "https://access.redhat.com/errata/RHSA-2026:112693",
-      "https://access.redhat.com/errata/RHSA-2026:112694",
-      "https://access.redhat.com/errata/RHSA-2026:112695",
-      "https://access.redhat.com/errata/RHSA-2026:112696",
-      "https://access.redhat.com/errata/RHSA-2026:112697",
-      "https://access.redhat.com/errata/RHSA-2026:112698",
-      "https://access.redhat.com/errata/RHSA-2026:112699",
-      "https://access.redhat.com/errata/RHSA-2026:112700",
-      "https://access.redhat.com/errata/RHSA-2026:112701",
-      "https://access.redhat.com/errata/RHSA-2026:112702",
-      "https://access.redhat.com/errata/RHSA-2026:112708",
-      "https://access.redhat.com/errata/RHSA-2026:112770",
-      "https://access.redhat.com/errata/RHSA-2026:112771",
-      "https://access.redhat.com/errata/RHSA-2026:112772",
-      "https://access.redhat.com/errata/RHSA-2026:113670",
-      "https://access.redhat.com/errata/RHSA-2026:114362",
-      "https://access.redhat.com/errata/RHSA-2026:115027",
-      "https://access.redhat.com/errata/RHSA-2026:115162",
-      "https://access.redhat.com/errata/RHSA-2026:115165",
-      "https://access.redhat.com/errata/RHSA-2026:115169",
-      "https://access.redhat.com/errata/RHSA-2026:115171",
-      "https://access.redhat.com/errata/RHSA-2026:115177",
-      "https://access.redhat.com/errata/RHSA-2026:115178",
-      "https://access.redhat.com/errata/RHSA-2026:118091",
-      "https://access.redhat.com/errata/RHSA-2026:118095",
-      "https://access.redhat.com/errata/RHSA-2026:118097",
-      "https://access.redhat.com/errata/RHSA-2026:118098",
-      "https://access.redhat.com/errata/RHSA-2026:118099",
-      "https://access.redhat.com/errata/RHSA-2026:118100",
-      "https://access.redhat.com/errata/RHSA-2026:58503",
-      "https://access.redhat.com/errata/RHSA-2026:67275",
-      "https://access.redhat.com/errata/RHSA-2026:89830",
-      "https://access.redhat.com/errata/RHSA-2026:98475",
-      "https://access.redhat.com/errata/RHSA-2026:99032",
-      "https://access.redhat.com/security/cve/CVE-2026-95619",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2537811",
-      "https://cert-portal.siemens.com/productcert/html/ssa-457936.html"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.6,
-    "epss_percentile": 50.7,
-    "score_breakdown": {
-      "base_cvss": 38.5,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:H/A:H",
-    "tags": [],
-    "intel_score": 48.5,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-68903",
     "published": "2026-11-18T20:19:11.687",
     "last_modified": "2026-12-18T21:39:00.563",
@@ -21645,39 +20687,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-139814",
-    "published": "2026-12-15T10:19:56.467",
-    "last_modified": "2026-12-18T05:19:24.200",
-    "cvss_v3": 7.7,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "A flaw was found in Migration Toolkit for Virtualization (MTV) in the forklift-api component. The admission webhook server does not verify the identity of callers, and its ClusterIP Service is reachable from any pod in the cluster. A remote attacker with a foothold pod in the cluster and no role bindings can send a crafted AdmissionReview to the /secret-mutate endpoint referencing an ESXi provider in another namespace, causing the webhook to return that provider's credentials (user and password) in the admission patch response. This allows the attacker to read ESXi provider credentials from any namespace that contains one, bypassing namespace isolation.",
-    "references": [
-      "https://access.redhat.com/errata/RHSA-2026:117540",
-      "https://access.redhat.com/errata/RHSA-2026:118359",
-      "https://access.redhat.com/security/cve/CVE-2026-139814",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2586181"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 1.2,
-    "epss_percentile": 70.1,
-    "score_breakdown": {
-      "base_cvss": 38.5,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N",
-    "tags": [],
-    "intel_score": 48.5,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-127241",
     "published": "2026-12-15T19:18:14.507",
     "last_modified": "2026-12-18T17:10:54.110",
@@ -21702,38 +20711,6 @@
       "components": []
     },
     "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N",
-    "tags": [],
-    "intel_score": 48.5,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-152760",
-    "published": "2026-12-15T19:19:36.547",
-    "last_modified": "2026-12-18T11:17:56.517",
-    "cvss_v3": 7.7,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "A flaw was found in org.jgroups:jgroups. The X509Token authentication protocol uses a shared Cipher instance without synchronization, which can produce incorrect decryption results when multiple members join concurrently. Join tokens are not bound to a nonce, timestamp, or sender address, so a captured AUTH message can be replayed to impersonate a cluster member, and decrypted secrets are compared case-insensitively while RSA (PKCS#1 v1.5) is used by default. Exploitation requires AUTH to be explicitly configured with X509Token without transport-layer encryption.",
-    "references": [
-      "https://access.redhat.com/security/cve/CVE-2026-152760",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2599659",
-      "https://github.com/belaban/JGroups/tree/jgroups-5.5.8.Final"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.3,
-    "epss_percentile": 30.2,
-    "score_breakdown": {
-      "base_cvss": 38.5,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:L",
     "tags": [],
     "intel_score": 48.5,
     "reasons": [
@@ -21959,18 +20936,45 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-152219",
-    "published": "2026-12-17T15:24:46.110",
-    "last_modified": "2026-12-18T10:17:56.847",
+    "cve_id": "CVE-2026-131892",
+    "published": "2026-12-17T19:18:08.130",
+    "last_modified": "2026-12-18T17:17:56.223",
     "cvss_v3": 7.7,
     "severity": "HIGH",
     "affected": [],
-    "summary": "Source review identified potential credential and metrics disclosure in Cost Management Metrics Operator. Tenant-controlled path fields are concatenated with an allowed API base without ensuring the resulting destination remains trusted. A user able to change CostManagementMetricsConfig in the watched namespace may redirect uploads containing a Red Hat identity credential or cluster usage data to an attacker-controlled endpoint.",
+    "summary": "Tenable Security Center versions prior to 6.10.0 allow a client to choose the authentication path used for service requests, and then take the caller's identity from client-supplied token claims. A remote attacker able to meet the required conditions could impersonate another identity.",
     "references": [
-      "https://access.redhat.com/security/cve/CVE-2026-133354",
-      "https://access.redhat.com/security/cve/CVE-2026-152219",
-      "https://access.redhat.com/security/vulnerabilities/RHSB-2026-022",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2596794"
+      "https://www.tenable.com/security/tns-2026-39"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 0.8,
+    "epss_percentile": 59.6,
+    "score_breakdown": {
+      "base_cvss": 38.5,
+      "freshness": 10,
+      "components": []
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:L",
+    "tags": [],
+    "intel_score": 48.5,
+    "reasons": [
+      "recently modified (last 48h)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-136658",
+    "published": "2026-12-17T19:18:15.007",
+    "last_modified": "2026-12-20T20:53:52.617",
+    "cvss_v3": 7.7,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "IBM WebSphere Application Server - Liberty 17.0.0.3 through 26.0.0.11 could allow a remote authenticated attacker to obtain sensitive information due to generation of error message containing sensitive information.",
+    "references": [
+      "https://www.ibm.com/support/pages/node/7300691"
     ],
     "source": "NVD",
     "cisa_kev": false,
@@ -21978,7 +20982,7 @@
     "pre_auth": false,
     "weaponized": false,
     "epss": 0.8,
-    "epss_percentile": 59.0,
+    "epss_percentile": 57.6,
     "score_breakdown": {
       "base_cvss": 38.5,
       "freshness": 10,
@@ -21989,116 +20993,6 @@
     "intel_score": 48.5,
     "reasons": [
       "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-102010",
-    "published": "2026-09-28T19:16:48.830",
-    "last_modified": "2026-12-18T05:19:17.087",
-    "cvss_v3": 7.0,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "A flaw was found in GCC. When an application calls the erase_if function on a binary heap priority queue in libstdc++, the library reallocates storage but fails to update its internal entry pointer. An attacker capable of triggering this operation can exploit this use-after-free condition, leading to a Denial of Service (DoS) via an application crash or potential memory corruption.",
-    "references": [
-      "https://access.redhat.com/errata/RHSA-2026:102895",
-      "https://access.redhat.com/errata/RHSA-2026:102947",
-      "https://access.redhat.com/errata/RHSA-2026:104803",
-      "https://access.redhat.com/errata/RHSA-2026:111088",
-      "https://access.redhat.com/errata/RHSA-2026:111139",
-      "https://access.redhat.com/errata/RHSA-2026:111140",
-      "https://access.redhat.com/errata/RHSA-2026:111173",
-      "https://access.redhat.com/errata/RHSA-2026:111227",
-      "https://access.redhat.com/errata/RHSA-2026:111229",
-      "https://access.redhat.com/errata/RHSA-2026:111862",
-      "https://access.redhat.com/errata/RHSA-2026:112674",
-      "https://access.redhat.com/errata/RHSA-2026:112675",
-      "https://access.redhat.com/errata/RHSA-2026:112678",
-      "https://access.redhat.com/errata/RHSA-2026:112680",
-      "https://access.redhat.com/errata/RHSA-2026:112681",
-      "https://access.redhat.com/errata/RHSA-2026:112682",
-      "https://access.redhat.com/errata/RHSA-2026:112683",
-      "https://access.redhat.com/errata/RHSA-2026:112685",
-      "https://access.redhat.com/errata/RHSA-2026:112686",
-      "https://access.redhat.com/errata/RHSA-2026:112687",
-      "https://access.redhat.com/errata/RHSA-2026:112688",
-      "https://access.redhat.com/errata/RHSA-2026:112690",
-      "https://access.redhat.com/errata/RHSA-2026:112691",
-      "https://access.redhat.com/errata/RHSA-2026:112692",
-      "https://access.redhat.com/errata/RHSA-2026:112693",
-      "https://access.redhat.com/errata/RHSA-2026:112694",
-      "https://access.redhat.com/errata/RHSA-2026:112695",
-      "https://access.redhat.com/errata/RHSA-2026:112696",
-      "https://access.redhat.com/errata/RHSA-2026:112697",
-      "https://access.redhat.com/errata/RHSA-2026:112698",
-      "https://access.redhat.com/errata/RHSA-2026:112699",
-      "https://access.redhat.com/errata/RHSA-2026:112700",
-      "https://access.redhat.com/errata/RHSA-2026:112701",
-      "https://access.redhat.com/errata/RHSA-2026:112702",
-      "https://access.redhat.com/errata/RHSA-2026:112708",
-      "https://access.redhat.com/errata/RHSA-2026:112770",
-      "https://access.redhat.com/errata/RHSA-2026:112771",
-      "https://access.redhat.com/errata/RHSA-2026:112772",
-      "https://access.redhat.com/errata/RHSA-2026:113670",
-      "https://access.redhat.com/errata/RHSA-2026:114362",
-      "https://access.redhat.com/errata/RHSA-2026:115027",
-      "https://access.redhat.com/errata/RHSA-2026:115162",
-      "https://access.redhat.com/errata/RHSA-2026:115165",
-      "https://access.redhat.com/errata/RHSA-2026:115169",
-      "https://access.redhat.com/errata/RHSA-2026:115171",
-      "https://access.redhat.com/errata/RHSA-2026:115177",
-      "https://access.redhat.com/errata/RHSA-2026:115178",
-      "https://access.redhat.com/errata/RHSA-2026:115235",
-      "https://access.redhat.com/errata/RHSA-2026:115236",
-      "https://access.redhat.com/errata/RHSA-2026:118091",
-      "https://access.redhat.com/errata/RHSA-2026:118095",
-      "https://access.redhat.com/errata/RHSA-2026:118097",
-      "https://access.redhat.com/errata/RHSA-2026:118098",
-      "https://access.redhat.com/errata/RHSA-2026:118099",
-      "https://access.redhat.com/errata/RHSA-2026:118100",
-      "https://access.redhat.com/errata/RHSA-2026:73642",
-      "https://access.redhat.com/errata/RHSA-2026:74569",
-      "https://access.redhat.com/errata/RHSA-2026:89830",
-      "https://access.redhat.com/errata/RHSA-2026:89891",
-      "https://access.redhat.com/errata/RHSA-2026:90915",
-      "https://access.redhat.com/errata/RHSA-2026:95581",
-      "https://access.redhat.com/errata/RHSA-2026:98474",
-      "https://access.redhat.com/errata/RHSA-2026:98475",
-      "https://access.redhat.com/errata/RHSA-2026:98483",
-      "https://access.redhat.com/errata/RHSA-2026:98576",
-      "https://access.redhat.com/errata/RHSA-2026:98577",
-      "https://access.redhat.com/errata/RHSA-2026:98580",
-      "https://access.redhat.com/errata/RHSA-2026:99032",
-      "https://access.redhat.com/errata/RHSA-2026:99041",
-      "https://access.redhat.com/errata/RHSA-2026:99089",
-      "https://access.redhat.com/security/cve/CVE-2026-102010",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2478395",
-      "https://cert-portal.siemens.com/productcert/html/ssa-457936.html"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.5,
-    "epss_percentile": 41.7,
-    "score_breakdown": {
-      "base_cvss": 35.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: dos",
-          "points": 3
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:H",
-    "tags": [
-      "dos"
-    ],
-    "intel_score": 48.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "dos+3"
     ]
   },
   {
@@ -25821,6 +24715,130 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-136646",
+    "published": "2026-12-17T18:18:09.227",
+    "last_modified": "2026-12-20T20:53:52.327",
+    "cvss_v3": 7.5,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "IBM Langflow OSS 1.0.0 through 1.13.3 could allow a remote attacker to obtain sensitive information due to improper access control.",
+    "references": [
+      "https://www.ibm.com/support/pages/node/7300040"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 0.9,
+    "epss_percentile": 61.9,
+    "score_breakdown": {
+      "base_cvss": 37.5,
+      "freshness": 10,
+      "components": []
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+    "tags": [],
+    "intel_score": 47.5,
+    "reasons": [
+      "recently modified (last 48h)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-149929",
+    "published": "2026-12-17T20:18:14.870",
+    "last_modified": "2026-12-18T20:47:15.543",
+    "cvss_v3": 7.5,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Unverified ownership of the default S3 bucket in the training and AI Registry workflows in AWS SageMaker Python SDK before 3.22.1 might allow a remote unauthenticated actor to receive customer training data and replace model artifacts used by downstream workflows via a pre-created bucket that matches the SDK's predictable default bucket name.\n\n\n\nTo remediate this issue, users should upgrade to version 3.22.1 or later. Users of affected versions should also confirm that their account owns the default SageMaker bucket in each region they use.",
+    "references": [
+      "https://aws.amazon.com/security/security-bulletins/2026-228-aws/",
+      "https://github.com/aws/sagemaker-python-sdk/releases/tag/v3.22.1",
+      "https://github.com/aws/sagemaker-python-sdk/security/advisories/GHSA-gp7j-g575-f9jr"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 0.7,
+    "epss_percentile": 55.3,
+    "score_breakdown": {
+      "base_cvss": 37.5,
+      "freshness": 10,
+      "components": []
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+    "tags": [],
+    "intel_score": 47.5,
+    "reasons": [
+      "recently modified (last 48h)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-154223",
+    "published": "2026-12-17T21:18:06.237",
+    "last_modified": "2026-12-18T20:47:15.543",
+    "cvss_v3": 7.5,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Access of resource using incompatible type in the MQTT5 client in AWS aws-c-mqtt before 1.1.2 might allow a remote actor controlling an MQTT broker to crash the client application via a crafted acknowledgement packet.\n\n\n\nTo remediate this issue, users should upgrade to aws-c-mqtt 1.1.2 or later, or to an AWS Common Runtime or AWS IoT Device SDK release that bundles it.",
+    "references": [
+      "https://aws.amazon.com/security/security-bulletins/2026-231-aws/",
+      "https://github.com/awslabs/aws-c-mqtt/releases/tag/v1.1.2",
+      "https://github.com/awslabs/aws-c-mqtt/security/advisories/GHSA-m727-92vg-vj4c"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 1.5,
+    "epss_percentile": 75.7,
+    "score_breakdown": {
+      "base_cvss": 37.5,
+      "freshness": 10,
+      "components": []
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+    "tags": [],
+    "intel_score": 47.5,
+    "reasons": [
+      "recently modified (last 48h)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-154393",
+    "published": "2026-12-17T21:18:07.477",
+    "last_modified": "2026-12-19T06:40:31.350",
+    "cvss_v3": 7.5,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "VINCE (Vulnerability Information and Coordination Environment) exposes two VinceComm views, ViewStatusView (/vince/comm/case/<pk>/<vendor_id>/status/) and AddStatement (/vince/comm/vul/<pk>/providestmt/<vendor_id>/), that accept a vendor_id path parameter identifying the CaseMember to act as. This is a same weakness class previously fixed in GetStatementView (CVE-2026-18744); these two sibling views were not covered",
+    "references": [
+      "https://github.com/CERTCC/VINCE/security/advisories/GHSA-f82f-3wwq-2hjq"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 0.6,
+    "epss_percentile": 52.5,
+    "score_breakdown": {
+      "base_cvss": 37.5,
+      "freshness": 10,
+      "components": []
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+    "tags": [],
+    "intel_score": 47.5,
+    "reasons": [
+      "recently modified (last 48h)"
+    ]
+  },
+  {
     "cve_id": "CVE-2026-71861",
     "published": "2026-11-18T16:18:16.967",
     "last_modified": "2026-12-18T21:37:56.610",
@@ -26278,6 +25296,70 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-135900",
+    "published": "2026-12-17T18:18:07.450",
+    "last_modified": "2026-12-20T20:52:56.303",
+    "cvss_v3": 7.4,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "IBM Langflow OSS 1.0.0 through 1.13.3 could allow a remote attacker to bypass security restrictions due to improper authentication.",
+    "references": [
+      "https://www.ibm.com/support/pages/node/7300040"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 0.9,
+    "epss_percentile": 61.0,
+    "score_breakdown": {
+      "base_cvss": 37.0,
+      "freshness": 10,
+      "components": []
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+    "tags": [],
+    "intel_score": 47.0,
+    "reasons": [
+      "recently modified (last 48h)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-150370",
+    "published": "2026-12-17T20:18:16.213",
+    "last_modified": "2026-12-18T20:47:15.543",
+    "cvss_v3": 7.4,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Use of non-canonical URL paths in the URL allowlist check in Strands Shell before 0.7.2 might allow an actor who can influence the URLs an agent requests to reach paths outside a path-scoped allowlist entry on an allowed private destination, via a crafted request URL.\n\n\n\nTo remediate this issue, users should upgrade to version 0.7.2 or later. Applications that embed Strands Shell should update the bundled dependency and redeploy.",
+    "references": [
+      "https://aws.amazon.com/security/security-bulletins/2026-229-aws/",
+      "https://github.com/strands-agents/shell/releases/tag/v0.7.2",
+      "https://github.com/strands-agents/shell/security/advisories/GHSA-7fg9-q5rq-h8hj",
+      "https://pypi.org/project/strands-shell/0.7.2/",
+      "https://www.npmjs.com/package/@strands-agents/shell/v/0.7.2"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 0.3,
+    "epss_percentile": 29.8,
+    "score_breakdown": {
+      "base_cvss": 37.0,
+      "freshness": 10,
+      "components": []
+    },
+    "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:C/C:H/I:H/A:N",
+    "tags": [],
+    "intel_score": 47.0,
+    "reasons": [
+      "recently modified (last 48h)"
+    ]
+  },
+  {
     "cve_id": "CVE-2025-13792",
     "published": "2025-11-30T16:15:47.260",
     "last_modified": "2026-12-19T04:11:02.920",
@@ -26569,36 +25651,6 @@
       "components": []
     },
     "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
-    "tags": [],
-    "intel_score": 46.5,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-149562",
-    "published": "2026-12-17T17:20:28.830",
-    "last_modified": "2026-12-18T05:19:26.897",
-    "cvss_v3": 7.3,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "VMware Workstation contains a directory-traversal vulnerability in the handling of the log file path in VMX configuration files. A malicious actor who convinces a local user to open and power on a crafted VMX file may be able to write arbitrary files outside the virtual machine directory on the host with that user's privileges.\nVMware Workstation 26H1: fixed in 26H2",
-    "references": [
-      "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.4,
-    "epss_percentile": 39.9,
-    "score_breakdown": {
-      "base_cvss": 36.5,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:L",
     "tags": [],
     "intel_score": 46.5,
     "reasons": [
@@ -26972,23 +26024,26 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-149566",
-    "published": "2026-12-17T17:20:29.443",
-    "last_modified": "2026-12-18T05:19:27.227",
+    "cve_id": "CVE-2026-152674",
+    "published": "2026-12-17T21:18:03.350",
+    "last_modified": "2026-12-18T20:47:15.543",
     "cvss_v3": 7.2,
     "severity": "HIGH",
     "affected": [],
-    "summary": "VMware vCenter contains an authenticated command-injection vulnerability in the sendmail workflow. A malicious actor with network access to vCenter and administrative privileges may be able to run arbitrary commands on vCenter.\nVMware vCenter 9.1.x.x: fixed in 9.1.2.0100\nVMware vCenter 9.0.x.x: affected (see advisory for remediation)\nVMware vCenter 8.0: fixed in 8.0 U3n\nVMware Cloud Foundation (vCenter) 5.x: affected (see advisory for remediation)\nVMware Telco Cloud Platform (vCenter) 3.0: affected (see advisory for remediation)\nVMware Telco Cloud Platform (vCenter) 4.x: affected (see advisory for remediation)\nVMware Telco Cloud Platform (vCenter) 5.0.x: affected (see advisory for remediation)\nVMware Telco Cloud Platform (vCenter) 5.1.x: affected (see advisory for remediation)\nVMware Telco Cloud Platform (vCenter) 5.2: affected (see advisory for remediation)\nVMware Telco Cloud Infrastructure (vCenter) 3.0: affected (see advisory for remediation)",
+    "summary": "Incorrect authorization in the identity provider group mapping feature of Loom for AWS before version 1.8.2 might allow an authenticated user with security administrator permissions to gain super administrator permissions for the deployment by creating or updating an identity provider configuration.\n\n\n\nTo remediate this issue, users should upgrade to version 1.8.2 or later.",
     "references": [
-      "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937"
+      "https://aws.amazon.com/security/security-bulletins/2026-230-aws/",
+      "https://github.com/awslabs/loom/releases/tag/v1.7.1",
+      "https://github.com/awslabs/loom/releases/tag/v1.8.2",
+      "https://github.com/awslabs/loom/security/advisories/GHSA-m95c-7h8f-xc59"
     ],
     "source": "NVD",
     "cisa_kev": false,
     "ransomware_campaign": false,
     "pre_auth": false,
     "weaponized": false,
-    "epss": 1.3,
-    "epss_percentile": 71.3,
+    "epss": 0.9,
+    "epss_percentile": 61.3,
     "score_breakdown": {
       "base_cvss": 36.0,
       "freshness": 10,
@@ -26997,41 +26052,6 @@
     "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
     "tags": [],
     "intel_score": 46.0,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-0810",
-    "published": "2026-01-26T20:16:09.600",
-    "last_modified": "2026-12-18T11:17:49.663",
-    "cvss_v3": 7.1,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "A flaw was found in gix-date. The `gix_date::parse::TimeBuf::as_str` function can generate strings containing invalid non-UTF8 characters. This issue violates the internal safety invariants of the `TimeBuf` component, leading to undefined behavior when these malformed strings are subsequently processed. This could potentially result in application instability or other unforeseen consequences.",
-    "references": [
-      "https://access.redhat.com/security/cve/CVE-2026-0810",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2427057",
-      "https://crates.io/crates/gix-date",
-      "https://github.com/GitoxideLabs/gitoxide/issues/2305",
-      "https://rustsec.org/advisories/RUSTSEC-2025-0140.html",
-      "https://github.com/GitoxideLabs/gitoxide/issues/2305"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.2,
-    "epss_percentile": 11.6,
-    "score_breakdown": {
-      "base_cvss": 35.5,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:H",
-    "tags": [],
-    "intel_score": 45.5,
     "reasons": [
       "recently modified (last 48h)"
     ]
@@ -27096,141 +26116,6 @@
       "components": []
     },
     "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:H",
-    "tags": [],
-    "intel_score": 45.5,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-95520",
-    "published": "2026-09-29T12:17:12.650",
-    "last_modified": "2026-12-18T05:19:37.653",
-    "cvss_v3": 7.1,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "A heap-based buffer overflow flaw was found in rpm. Parsing a symlink entry in an untrusted RPM package whose declared RPMTAG_LONGFILESIZES value is 0xFFFFFFFFFFFFFFFF causes an integer overflow in iterReadArchiveNext() that shrinks a buffer allocation to one byte, after which the payload's independently-controlled cpio filesize field is used to write attacker-controlled data past the end of that allocation. This is reachable via rpm2cpio, rpm2archive, and rpm -qlvp on an  untrusted package.",
-    "references": [
-      "https://access.redhat.com/errata/RHSA-2026:111400",
-      "https://access.redhat.com/errata/RHSA-2026:112727",
-      "https://access.redhat.com/errata/RHSA-2026:112781",
-      "https://access.redhat.com/errata/RHSA-2026:113905",
-      "https://access.redhat.com/errata/RHSA-2026:113906",
-      "https://access.redhat.com/errata/RHSA-2026:113933",
-      "https://access.redhat.com/errata/RHSA-2026:113934",
-      "https://access.redhat.com/errata/RHSA-2026:113935",
-      "https://access.redhat.com/errata/RHSA-2026:113937",
-      "https://access.redhat.com/errata/RHSA-2026:113966",
-      "https://access.redhat.com/errata/RHSA-2026:113969",
-      "https://access.redhat.com/errata/RHSA-2026:113970",
-      "https://access.redhat.com/errata/RHSA-2026:115664",
-      "https://access.redhat.com/errata/RHSA-2026:115665",
-      "https://access.redhat.com/errata/RHSA-2026:116491",
-      "https://access.redhat.com/errata/RHSA-2026:116492",
-      "https://access.redhat.com/errata/RHSA-2026:116493",
-      "https://access.redhat.com/errata/RHSA-2026:116494",
-      "https://access.redhat.com/errata/RHSA-2026:116495",
-      "https://access.redhat.com/errata/RHSA-2026:116497",
-      "https://access.redhat.com/errata/RHSA-2026:116498",
-      "https://access.redhat.com/errata/RHSA-2026:116499",
-      "https://access.redhat.com/errata/RHSA-2026:116500",
-      "https://access.redhat.com/errata/RHSA-2026:116502",
-      "https://access.redhat.com/errata/RHSA-2026:116503",
-      "https://access.redhat.com/errata/RHSA-2026:116504",
-      "https://access.redhat.com/errata/RHSA-2026:116505",
-      "https://access.redhat.com/errata/RHSA-2026:116514",
-      "https://access.redhat.com/errata/RHSA-2026:118091",
-      "https://access.redhat.com/errata/RHSA-2026:118095",
-      "https://access.redhat.com/errata/RHSA-2026:118097",
-      "https://access.redhat.com/errata/RHSA-2026:118098",
-      "https://access.redhat.com/errata/RHSA-2026:118099",
-      "https://access.redhat.com/errata/RHSA-2026:118100",
-      "https://access.redhat.com/errata/RHSA-2026:118187",
-      "https://access.redhat.com/errata/RHSA-2026:118197",
-      "https://access.redhat.com/errata/RHSA-2026:118209",
-      "https://access.redhat.com/errata/RHSA-2026:98095",
-      "https://access.redhat.com/security/cve/CVE-2026-95520",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2537809"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.2,
-    "epss_percentile": 10.1,
-    "score_breakdown": {
-      "base_cvss": 35.5,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:H",
-    "tags": [],
-    "intel_score": 45.5,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-103242",
-    "published": "2026-09-30T12:17:12.653",
-    "last_modified": "2026-12-18T05:19:18.360",
-    "cvss_v3": 7.1,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "A heap-based buffer overflow flaw was found in rpm. RPMTAG_FILESIGNATURES in a crafted, unsigned RPM package's main header is declared with the wrong header type, causing hex2binv() to allocate a one-byte buffer and then write the tag's attacker-controlled, hex-decoded content — of attacker-chosen length — past the end of that allocation. This is reachable via rpm2cpio, rpm2archive, and rpm -qlvp on an untrusted package.",
-    "references": [
-      "https://access.redhat.com/errata/RHSA-2026:111400",
-      "https://access.redhat.com/errata/RHSA-2026:112727",
-      "https://access.redhat.com/errata/RHSA-2026:112781",
-      "https://access.redhat.com/errata/RHSA-2026:113905",
-      "https://access.redhat.com/errata/RHSA-2026:113906",
-      "https://access.redhat.com/errata/RHSA-2026:113937",
-      "https://access.redhat.com/errata/RHSA-2026:113966",
-      "https://access.redhat.com/errata/RHSA-2026:113969",
-      "https://access.redhat.com/errata/RHSA-2026:113970",
-      "https://access.redhat.com/errata/RHSA-2026:115664",
-      "https://access.redhat.com/errata/RHSA-2026:115665",
-      "https://access.redhat.com/errata/RHSA-2026:116491",
-      "https://access.redhat.com/errata/RHSA-2026:116492",
-      "https://access.redhat.com/errata/RHSA-2026:116493",
-      "https://access.redhat.com/errata/RHSA-2026:116494",
-      "https://access.redhat.com/errata/RHSA-2026:116495",
-      "https://access.redhat.com/errata/RHSA-2026:116497",
-      "https://access.redhat.com/errata/RHSA-2026:116498",
-      "https://access.redhat.com/errata/RHSA-2026:116499",
-      "https://access.redhat.com/errata/RHSA-2026:116500",
-      "https://access.redhat.com/errata/RHSA-2026:116502",
-      "https://access.redhat.com/errata/RHSA-2026:116503",
-      "https://access.redhat.com/errata/RHSA-2026:116504",
-      "https://access.redhat.com/errata/RHSA-2026:116505",
-      "https://access.redhat.com/errata/RHSA-2026:116514",
-      "https://access.redhat.com/errata/RHSA-2026:118091",
-      "https://access.redhat.com/errata/RHSA-2026:118095",
-      "https://access.redhat.com/errata/RHSA-2026:118097",
-      "https://access.redhat.com/errata/RHSA-2026:118098",
-      "https://access.redhat.com/errata/RHSA-2026:118099",
-      "https://access.redhat.com/errata/RHSA-2026:118100",
-      "https://access.redhat.com/errata/RHSA-2026:118187",
-      "https://access.redhat.com/errata/RHSA-2026:118197",
-      "https://access.redhat.com/errata/RHSA-2026:118209",
-      "https://access.redhat.com/errata/RHSA-2026:98095",
-      "https://access.redhat.com/security/cve/CVE-2026-103242",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2543866"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.2,
-    "epss_percentile": 10.1,
-    "score_breakdown": {
-      "base_cvss": 35.5,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:H",
     "tags": [],
     "intel_score": 45.5,
     "reasons": [
@@ -28362,38 +27247,6 @@
       "components": []
     },
     "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [],
-    "intel_score": 45.0,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-154197",
-    "published": "2026-12-16T21:22:25.157",
-    "last_modified": "2026-12-18T04:18:19.347",
-    "cvss_v3": 7.0,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "A flaw was found in cryptsetup. An attacker who provides a crafted Linux Unified Key Setup (LUKS) disk image or modifies a disk header can exploit this vulnerability when a user or administrator opens the volume. By inserting unvalidated spaces into the cipher parameter string, the attacker can manipulate disk mapping settings during initialization. This allows the attacker to read or overwrite arbitrary data on other storage devices on the system.",
-    "references": [
-      "https://access.redhat.com/errata/RHSA-2026:106931",
-      "https://access.redhat.com/security/cve/CVE-2026-154197",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2600588"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.4,
-    "epss_percentile": 33.4,
-    "score_breakdown": {
-      "base_cvss": 35.0,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:P/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:N",
     "tags": [],
     "intel_score": 45.0,
     "reasons": [
