@@ -582,7 +582,7 @@
   {
     "cve_id": "CVE-2026-138442",
     "published": "2026-12-17T20:18:10.357",
-    "last_modified": "2026-12-22T20:19:00.200",
+    "last_modified": "2026-12-23T05:19:46.783",
     "cvss_v3": 10.0,
     "severity": "CRITICAL",
     "affected": [],
@@ -1028,6 +1028,68 @@
       "deserialization+20",
       "CISA KEV active exploitation (+40)",
       "High EPSS exploit prob 99.2% (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-98432",
+    "published": "2026-10-15T13:17:13.987",
+    "last_modified": "2026-12-23T05:20:02.433",
+    "cvss_v3": 9.8,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nipv4: free inet_opt and ireq_opt after an RCU grace period\n\ntcp_v4_syn_recv_sock() transfers ownership of ireq->ireq_opt to the\nchild socket (newinet->inet_opt) without copying it.\n\nAnother cpu can concurrently process a retransmitted SYN for the same\nrequest socket, and send a SYNACK from tcp_check_req().\ntcp_v4_send_synack() and inet_csk_route_req() read ireq->ireq_opt\nunder rcu_read_lock() only, and ip_build_and_send_pkt() and\nip_options_build() then read opt->optlen twice.\n\nNote that the SYNACK timer itself is not an issue: it holds a\nreference on its request socket, and inet_csk_reqsk_queue_drop()\ncalls timer_delete_sync() before the child can be freed.\n\nSince commit 079096f103fa (\"tcp/dccp: install syn_recv requests\ninto ehash table\"), request sockets are processed without holding\nthe listener lock, so nothing prevents the child socket from being\nfreed while the SYNACK is still being built. TCP child sockets do\nnot have SOCK_RCU_FREE, and inet_sock_destruct() frees inet_opt\nwith a plain kfree(), leading to a use-after-free in\nip_options_build().\n\nA similar issue exists with request socket migration\n(net.ipv4.tcp_migrate_req=1, or a BPF_SK_REUSEPORT_SELECT_OR_MIGRATE\nprogram). reqsk_timer_handler() clones the request socket with\ninet_reqsk_clone(), so that the old request socket and its clone\nshare the same ireq_opt, then reqsk_migrate_reset() clears the\npointer in the old one. Another cpu holding a reference on the old\nrequest socket can still be using these options (sending a SYNACK,\nor creating a child in tcp_v4_syn_recv_sock()) when the clone is\nfreed, and tcp_v4_reqsk_destructor() also uses a plain kfree().\n\nReaders already use RCU, and other paths replacing inet_opt\n(do_ip_setsockopt(), cipso_v4_sock_setattr()...) already use\nkfree_rcu(). Use kfree_rcu() in inet_sock_destruct() and\ntcp_v4_reqsk_destructor() as well.\n\nIPv6 is not affected by the first issue, because tcp_v6_syn_recv_sock()\nduplicates the options. tcp_v6_reqsk_destructor() has the same\nmigration issue with ipv6_opt, which is only set by CALIPSO. This\nwill be addressed in a separate patch.",
+    "references": [
+      "https://git.kernel.org/stable/c/11a03ce3c4a62d84c10ccdfe47f8075006498568",
+      "https://git.kernel.org/stable/c/26d4c36d318cffbbd160884a0e4cec0da4da4936",
+      "https://git.kernel.org/stable/c/742f73df544e03744f2981c467d6542fe8172a2a",
+      "https://git.kernel.org/stable/c/89b5b1eb7d633c33832b7ff2c02e19a144705036",
+      "https://git.kernel.org/stable/c/95a8c8fa9f27dce64c40c41c062de7728bf34ab5",
+      "https://git.kernel.org/stable/c/a47406c769f72c070386985488f1c4d057df86b2",
+      "https://git.kernel.org/stable/c/b3b027ef0cd322bfa839b9aaf5b27551eea54cf6",
+      "https://git.kernel.org/stable/c/e3f33b0a1d89d738e2b913dab519226eaf76e15b",
+      "http://www.openwall.com/lists/oss-security/2026/10/30/1",
+      "http://www.openwall.com/lists/oss-security/2026/10/30/6",
+      "http://www.openwall.com/lists/oss-security/2026/10/31/5",
+      "http://www.openwall.com/lists/oss-security/2026/11/03/1",
+      "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0020",
+      "https://cert-portal.siemens.com/productcert/html/ssa-427637.html"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 85.1,
+    "epss_percentile": 99.7,
+    "score_breakdown": {
+      "base_cvss": 49.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: edge_perimeter",
+          "points": 35
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        },
+        {
+          "signal": "High EPSS (85.1%)",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [
+      "edge_perimeter",
+      "pre_auth"
+    ],
+    "intel_score": 144.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "edge_perimeter+35",
+      "Pre-Auth Remote Execution (+25)",
+      "High EPSS exploit prob 85.1% (+25)"
     ]
   },
   {
@@ -9496,54 +9558,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-156010",
-    "published": "2026-12-20T21:16:33.627",
-    "last_modified": "2026-12-20T21:16:33.827",
-    "cvss_v3": 7.2,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Daptin before 0.13.76 contains an SQL injection vulnerability in the world remove_column action that allows administrative attackers to execute arbitrary SQL by supplying unvalidated identifiers. Attackers can inject crafted column_name values or stored world_schema_json table names into an unquoted alter table drop column statement to run arbitrary SQL against the backing database.",
-    "references": [
-      "https://github.com/daptin/daptin/blob/v0.13.75/server/actions/action_delete_column.go#L26-L92",
-      "https://github.com/daptin/daptin/commit/7e3dc85a2c4efc42833827bb1406c1c4f0ae4ae6",
-      "https://github.com/daptin/daptin/releases/tag/v0.13.76",
-      "https://github.com/daptin/daptin/security/advisories/GHSA-gw46-x89p-4f2m",
-      "https://www.vulncheck.com/advisories/daptin-before-0.13.76-sql-injection-via-world-remove-column-action"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": true,
-    "epss": 0.5,
-    "epss_percentile": 45.7,
-    "score_breakdown": {
-      "base_cvss": 36.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: sqli",
-          "points": 18
-        },
-        {
-          "signal": "Verified Weaponized Exploit",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [
-      "sqli",
-      "weaponized"
-    ],
-    "intel_score": 89.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "sqli+18",
-      "Weaponized Exploit / Public PoC verified (+25)"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-155716",
     "published": "2026-12-19T06:41:31.747",
     "last_modified": "2026-12-22T05:20:07.080",
@@ -9795,6 +9809,50 @@
     "reasons": [
       "recently modified (last 48h)",
       "priv_esc+25"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-66086",
+    "published": "2026-10-12T02:16:57.600",
+    "last_modified": "2026-12-23T05:20:00.173",
+    "cvss_v3": 8.3,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "In the modem OTA stack, there is a possible stack-based buffer overflow due to improper validation of scheduling information in SIB1 messages. This could lead to remote code execution or denial of service with no additional execution privileges needed.",
+    "references": [
+      "https://www.unisoc.com/en/support/product-security-bulletin/2109454821805424641"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 0.5,
+    "epss_percentile": 41.1,
+    "score_breakdown": {
+      "base_cvss": 41.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: rce",
+          "points": 30
+        },
+        {
+          "signal": "Tag: dos",
+          "points": 3
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:L",
+    "tags": [
+      "dos",
+      "rce"
+    ],
+    "intel_score": 84.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "rce+30",
+      "dos+3"
     ]
   },
   {
@@ -11274,51 +11332,6 @@
     "reasons": [
       "recently modified (last 48h)",
       "priv_esc+25"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-156015",
-    "published": "2026-12-20T21:16:34.687",
-    "last_modified": "2026-12-21T18:20:05.870",
-    "cvss_v3": 9.1,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "Wallos before 5.11.3 contains an information disclosure vulnerability that allows unauthenticated attackers to download the SQLite database stored at db/wallos.db inside the web root on Apache deployments. Attackers can request /db/wallos.db to obtain password hashes, plaintext API keys, TOTP secrets, SMTP and OAuth credentials, and notification tokens to take over accounts.",
-    "references": [
-      "https://github.com/ellite/Wallos/blob/v5.11.2/README.md#L100-L104",
-      "https://github.com/ellite/Wallos/blob/v5.11.2/README.md#L83",
-      "https://github.com/ellite/Wallos/blob/v5.11.2/includes/connect.php#L3",
-      "https://github.com/ellite/Wallos/blob/v5.11.2/nginx.conf#L40-L43",
-      "https://github.com/ellite/Wallos/commit/b42104177bdbecda84d31c2d4e4b5a0f54218a5f",
-      "https://github.com/ellite/Wallos/releases/tag/v5.11.3",
-      "https://github.com/ellite/Wallos/security/advisories/GHSA-845c-f6h3-w5mp",
-      "https://www.vulncheck.com/advisories/wallos-before-5.11.3-information-disclosure-via-directly-accessible-sqlite-database"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": true,
-    "epss": 0.8,
-    "epss_percentile": 58.2,
-    "score_breakdown": {
-      "base_cvss": 45.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Verified Weaponized Exploit",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
-    "tags": [
-      "weaponized"
-    ],
-    "intel_score": 80.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "Weaponized Exploit / Public PoC verified (+25)"
     ]
   },
   {
@@ -12827,92 +12840,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-156004",
-    "published": "2026-12-20T21:16:32.400",
-    "last_modified": "2026-12-22T13:19:14.730",
-    "cvss_v3": 8.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "PinePods before 0.9.3 contains an improper authentication vulnerability in the OIDC login callback in rust-api/src/handlers/auth.rs that matches accounts by unverified email without checking email_verified or the OIDC subject. Attackers with an identity provider account can set their email to any PinePods user's address, including the administrator, to obtain the victim's long-lived API key.",
-    "references": [
-      "https://github.com/madeofpendletonwool/PinePods/blob/0.9.2/rust-api/src/handlers/auth.rs#L1426-L1430",
-      "https://github.com/madeofpendletonwool/PinePods/blob/0.9.2/rust-api/src/handlers/auth.rs#L1490-L1491",
-      "https://github.com/madeofpendletonwool/PinePods/blob/0.9.2/rust-api/src/handlers/auth.rs#L1554-L1583",
-      "https://github.com/madeofpendletonwool/PinePods/commit/f3f95b6bc767c3f241bc8327d349610b58d6f103",
-      "https://github.com/madeofpendletonwool/PinePods/releases/tag/0.9.3",
-      "https://github.com/madeofpendletonwool/PinePods/security/advisories/GHSA-xwvx-x3qx-5c5v",
-      "https://www.vulncheck.com/advisories/pinepods-before-0.9.3-account-takeover-via-unverified-oidc-email-claim",
-      "https://github.com/madeofpendletonwool/PinePods/security/advisories/GHSA-xwvx-x3qx-5c5v"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": true,
-    "epss": 0.8,
-    "epss_percentile": 59.5,
-    "score_breakdown": {
-      "base_cvss": 44.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Verified Weaponized Exploit",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [
-      "weaponized"
-    ],
-    "intel_score": 79.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "Weaponized Exploit / Public PoC verified (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-156008",
-    "published": "2026-12-20T21:16:33.183",
-    "last_modified": "2026-12-22T14:19:57.797",
-    "cvss_v3": 8.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Dolibarr ERP CRM through 24.0.4 contains a code injection vulnerability in the updatesource and updatecontent actions of htdocs/website/index.php that allows authenticated users to bypass PHP code checks. Users with only website write permission can submit PAGE_CONTENT where head-section removal joins split fragments into a live PHP tag, executing PHP as the web server user when custom PHP is enabled.",
-    "references": [
-      "https://github.com/Dolibarr/dolibarr/blob/24.0.4/htdocs/website/index.php#L2470-L2493",
-      "https://github.com/Dolibarr/dolibarr/commit/aec83b2fa08818a5d5b105380282c7d4d0290f00",
-      "https://github.com/Dolibarr/dolibarr/pull/44580",
-      "https://www.vulncheck.com/advisories/dolibarr-erp-crm-through-24.0.4-code-injection-via-website-page-head-section-split"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": true,
-    "epss": 0.7,
-    "epss_percentile": 52.8,
-    "score_breakdown": {
-      "base_cvss": 44.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Verified Weaponized Exploit",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [
-      "weaponized"
-    ],
-    "intel_score": 79.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "Weaponized Exploit / Public PoC verified (+25)"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-142181",
     "published": "2026-12-02T17:17:38.643",
     "last_modified": "2026-12-21T09:34:36.420",
@@ -13866,48 +13793,6 @@
     "reasons": [
       "recently modified (last 48h)",
       "dos+3",
-      "Weaponized Exploit / Public PoC verified (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-156009",
-    "published": "2026-12-20T21:16:33.387",
-    "last_modified": "2026-12-21T15:37:03.967",
-    "cvss_v3": 8.1,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Dolibarr ERP CRM through 24.0.4 contains a missing authorization vulnerability in htdocs/dav/fileserver.php that lets internal users access ECM documents without ECM permissions. Authenticated users lacking ECM rights can send WebDAV requests to list, read, upload, overwrite and delete every document in the ECM directory.",
-    "references": [
-      "https://github.com/Dolibarr/dolibarr/blob/24.0.4/htdocs/dav/fileserver.php#L117-L180",
-      "https://github.com/Dolibarr/dolibarr/blob/24.0.4/htdocs/dav/fileserver.php#L203-L206",
-      "https://github.com/Dolibarr/dolibarr/commit/5fc49da82b886534159912d3aff4b90feb2f42f5",
-      "https://github.com/Dolibarr/dolibarr/pull/44581",
-      "https://www.vulncheck.com/advisories/dolibarr-erp-crm-through-24.0.4-missing-authorization-via-webdav-ecm-directory"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": true,
-    "epss": 0.5,
-    "epss_percentile": 41.1,
-    "score_breakdown": {
-      "base_cvss": 40.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Verified Weaponized Exploit",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
-    "tags": [
-      "weaponized"
-    ],
-    "intel_score": 75.5,
-    "reasons": [
-      "recently modified (last 48h)",
       "Weaponized Exploit / Public PoC verified (+25)"
     ]
   },
@@ -14999,48 +14884,6 @@
     "weaponized": true,
     "epss": 0.8,
     "epss_percentile": 57.6,
-    "score_breakdown": {
-      "base_cvss": 37.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Verified Weaponized Exploit",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-    "tags": [
-      "weaponized"
-    ],
-    "intel_score": 72.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "Weaponized Exploit / Public PoC verified (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-156006",
-    "published": "2026-12-20T21:16:32.793",
-    "last_modified": "2026-12-21T15:06:42.270",
-    "cvss_v3": 7.5,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "openGraphScraper through 6.14.1 contains an allocation of resources without limits vulnerability in requestAndResultsFormatter() in lib/request.ts that buffers entire fetched response bodies without size checks. Attackers controlling a URL passed to ogs() can serve a response of hundreds of megabytes, exhausting Node.js process memory and crashing the application.",
-    "references": [
-      "https://github.com/jshemas/openGraphScraper/blob/0d3816f6b9a9a6581aa89a000a0abee93a3bb20a/lib/openGraphScraper.ts#L28-L30",
-      "https://github.com/jshemas/openGraphScraper/blob/0d3816f6b9a9a6581aa89a000a0abee93a3bb20a/lib/request.ts#L186-L199",
-      "https://github.com/jshemas/openGraphScraper/commit/913a2eb55f2ac023eadb226552235cd881c8f7e7",
-      "https://github.com/jshemas/openGraphScraper/pull/275",
-      "https://www.vulncheck.com/advisories/opengraphscraper-through-6.14.1-denial-of-service-via-unbounded-response-buffering"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": true,
-    "epss": 0.6,
-    "epss_percentile": 51.1,
     "score_breakdown": {
       "base_cvss": 37.5,
       "freshness": 10,
@@ -24095,6 +23938,36 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-80335",
+    "published": "2026-11-04T04:17:37.623",
+    "last_modified": "2026-12-23T05:20:00.910",
+    "cvss_v3": 8.4,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Memory Corruption when processing firmware update data in Download mode due to a missing bounds check.",
+    "references": [
+      "https://www.unisoc.com/en/support/product-security-bulletin/2117823464494759937"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 0.2,
+    "epss_percentile": 11.1,
+    "score_breakdown": {
+      "base_cvss": 42.0,
+      "freshness": 10,
+      "components": []
+    },
+    "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H",
+    "tags": [],
+    "intel_score": 52.0,
+    "reasons": [
+      "recently modified (last 48h)"
+    ]
+  },
+  {
     "cve_id": "CVE-2026-132335",
     "published": "2026-12-14T22:18:22.287",
     "last_modified": "2026-12-22T21:18:05.633",
@@ -24762,40 +24635,6 @@
       "components": []
     },
     "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:H",
-    "tags": [],
-    "intel_score": 51.0,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-156001",
-    "published": "2026-12-20T21:16:32.270",
-    "last_modified": "2026-12-22T13:19:14.490",
-    "cvss_v3": 8.2,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Source review identified limited cross-namespace access and resource-integrity concerns in Secure Sign Operator. Tenant-controlled component references can copy trust and identity configuration from other namespaces into tenant-readable objects, or cause writes to shared Trillian databases. Additional paths can delete named cluster RBAC objects or create monitoring resources beyond the tenant's direct authority.",
-    "references": [
-      "https://access.redhat.com/errata/RHSA-2026:119279",
-      "https://access.redhat.com/security/cve/CVE-2026-133354",
-      "https://access.redhat.com/security/cve/CVE-2026-156001",
-      "https://access.redhat.com/security/vulnerabilities/RHSB-2026-022",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2596859"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.3,
-    "epss_percentile": 24.8,
-    "score_breakdown": {
-      "base_cvss": 41.0,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:N",
     "tags": [],
     "intel_score": 51.0,
     "reasons": [
@@ -26550,6 +26389,47 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-145195",
+    "published": "2026-12-14T05:19:27.687",
+    "last_modified": "2026-12-23T08:20:05.543",
+    "cvss_v3": 7.5,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "A flaw was found in GStreamer's RTSP authentication credential parsing. When an RTSP Digest challenge or Authorization header contains no parameters, a NULL parameter array can be returned and later dereferenced. A remote attacker could cause a denial of service by crashing an RTSP client or digest-authenticating RTSP server.",
+    "references": [
+      "https://access.redhat.com/security/cve/CVE-2026-145195",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2592395",
+      "https://gitlab.freedesktop.org/gstreamer/gstreamer/-/issues/5382",
+      "https://gstreamer.freedesktop.org/security/sa-2026-0111.html"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 1.0,
+    "epss_percentile": 64.8,
+    "score_breakdown": {
+      "base_cvss": 37.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: dos",
+          "points": 3
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+    "tags": [
+      "dos"
+    ],
+    "intel_score": 50.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "dos+3"
+    ]
+  },
+  {
     "cve_id": "CVE-2026-132404",
     "published": "2026-12-14T22:18:27.167",
     "last_modified": "2026-12-22T17:18:41.793",
@@ -27418,6 +27298,38 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-139082",
+    "published": "2026-11-30T14:18:15.883",
+    "last_modified": "2026-12-23T10:18:30.087",
+    "cvss_v3": 8.0,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nBluetooth: L2CAP: hold conn->lock for __l2cap_ecred_conn_rsp_defer\n\n__l2cap_ecred_conn_rsp_defer() > __l2cap_chan_list_id() accesses\nconn->chan_l which is guarded by conn->lock. The lock fails to be held\nwhen calling from l2cap_sock.c.\n\nFix by using l2cap_chan_conn_lock(), and taking the locks in required\norder l2cap_conn::lock > l2cap_chan::lock > sk.  Leave fast path with\nsk->sk_state precheck.  Move the L2CAP defer handling to\nl2cap_sock_defer().\n\nThe code should also take l2cap_chan_lock() for sibling channels, but\nthat needs separate fix due to lock nesting.",
+    "references": [
+      "https://git.kernel.org/stable/c/32d86e048d8efedb7aa6cbbd3c36c3c435401c92",
+      "https://git.kernel.org/stable/c/878dd63b28288fb36acc187e27b7d4f86ffdaac7",
+      "https://git.kernel.org/stable/c/920983ddbb607445e1b5730229f1ab66d9ec7c83"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 0.6,
+    "epss_percentile": 49.0,
+    "score_breakdown": {
+      "base_cvss": 40.0,
+      "freshness": 10,
+      "components": []
+    },
+    "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [],
+    "intel_score": 50.0,
+    "reasons": [
+      "recently modified (last 48h)"
+    ]
+  },
+  {
     "cve_id": "CVE-2026-122783",
     "published": "2026-12-08T18:19:36.310",
     "last_modified": "2026-12-21T19:15:07.500",
@@ -27841,6 +27753,38 @@
     "weaponized": false,
     "epss": 0.3,
     "epss_percentile": 28.3,
+    "score_breakdown": {
+      "base_cvss": 39.0,
+      "freshness": 10,
+      "components": []
+    },
+    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [],
+    "intel_score": 49.0,
+    "reasons": [
+      "recently modified (last 48h)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-139085",
+    "published": "2026-11-30T14:18:16.300",
+    "last_modified": "2026-12-23T10:18:30.503",
+    "cvss_v3": 7.8,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nBluetooth: L2CAP: fix race condition in l2cap_sock_shutdown()\n\nl2cap_sock_shutdown() has the race condition\n\n    [Task 1]                      [Task 2]\n    l2cap_sock_shutdown           l2cap_sock_connect\n      l2cap_chan_lock               l2cap_chan_connect\n      conn = ... /* == NULL*/\n      l2cap_chan_unlock ------------> l2cap_chan_lock\n      if (conn) /* false */\n                                      __l2cap_chan_add(conn, chan)\n      l2cap_chan_lock <-------------- l2cap_chan_unlock\n      l2cap_chan_close /* chan->conn->lock not held! */\n\nconn->lock protects conn->chan_l and is not properly held here.\n\nUse the l2cap_chan_close_unlocked() helper that ensures conn->lock is\nheld for l2cap_chan_close().",
+    "references": [
+      "https://git.kernel.org/stable/c/6dbe2ac00eb330be99898cd390be883221d6d156",
+      "https://git.kernel.org/stable/c/79ff49a72c06abdf76872dccc687e2a83c4f407f",
+      "https://git.kernel.org/stable/c/d087cfe0c3896c092dc88d95b6512f368dac8888"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 0.3,
+    "epss_percentile": 25.1,
     "score_breakdown": {
       "base_cvss": 39.0,
       "freshness": 10,
@@ -30035,7 +29979,7 @@
   {
     "cve_id": "CVE-2026-152760",
     "published": "2026-12-15T19:19:36.547",
-    "last_modified": "2026-12-22T15:18:29.710",
+    "last_modified": "2026-12-23T11:18:05.963",
     "cvss_v3": 7.7,
     "severity": "HIGH",
     "affected": [],
@@ -33794,44 +33738,6 @@
     "weaponized": false,
     "epss": 0.3,
     "epss_percentile": 29.8,
-    "score_breakdown": {
-      "base_cvss": 36.5,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
-    "tags": [],
-    "intel_score": 46.5,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-155996",
-    "published": "2026-12-20T21:16:31.350",
-    "last_modified": "2026-12-21T15:37:01.417",
-    "cvss_v3": 7.3,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "A vulnerability was found in ExpressLRS ExpressLRS-Configurator 1.8.3. Impacted is the function connectToSerialDevice of the file src/api/src/graphql/resolvers/SerialMonitor.resolver.ts of the component Serial Monitor API. The manipulation of the argument port results in missing authentication. The attack may be launched remotely. The exploit has been made public and could be used. Upgrading to version 1.8.4 is recommended to address this issue. The patch is identified as caad381869df74dff005cf8b933dce93e59d9c08. Upgrading the affected component is advised.",
-    "references": [
-      "https://github.com/ExpressLRS/ExpressLRS-Configurator/",
-      "https://github.com/ExpressLRS/ExpressLRS-Configurator/commit/caad381869df74dff005cf8b933dce93e59d9c08",
-      "https://github.com/ExpressLRS/ExpressLRS-Configurator/issues/820",
-      "https://github.com/ExpressLRS/ExpressLRS-Configurator/pull/827",
-      "https://github.com/ExpressLRS/ExpressLRS-Configurator/releases/tag/v1.8.4",
-      "https://vuldb.com/cve/CVE-2026-155996",
-      "https://vuldb.com/submit/1138356",
-      "https://vuldb.com/vuln/461665",
-      "https://vuldb.com/vuln/461665/cti"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.6,
-    "epss_percentile": 50.5,
     "score_breakdown": {
       "base_cvss": 36.5,
       "freshness": 10,
