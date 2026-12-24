@@ -753,7 +753,7 @@
   {
     "cve_id": "CVE-2026-125615",
     "published": "2026-12-01T08:17:13.447",
-    "last_modified": "2026-12-23T20:39:08.290",
+    "last_modified": "2026-12-24T05:18:56.207",
     "cvss_v3": 9.8,
     "severity": "CRITICAL",
     "affected": [],
@@ -1202,6 +1202,58 @@
       "edge_perimeter+35",
       "auth_bypass+25",
       "Pre-Auth Remote Execution (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-63089",
+    "published": "2026-07-16T20:16:47.800",
+    "last_modified": "2026-12-24T12:20:22.560",
+    "cvss_v3": 9.3,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "WireGuard Easy through 15.3.0, fixed in commit 66b292b, contains a cryptographically weak one-time link token generation vulnerability that allows unauthenticated network attackers to recover WireGuard peer credentials by brute-forcing a keyspace of at most 1000 candidate tokens per client ID, as the token is computed using CRC32 over a random value constrained to 0-999. Attackers can enumerate candidate tokens against the unauthenticated /cnf/:oneTimeLink route, which lacks rate limiting and does not validate token expiration, to obtain a peer's PrivateKey and PresharedKey and impersonate that peer on the VPN network.",
+    "references": [
+      "https://github.com/wg-easy/wg-easy/commit/66b292b11bde3664f05ffb016c8082665d261ded",
+      "https://github.com/wg-easy/wg-easy/pull/2661",
+      "https://www.vulncheck.com/advisories/wireguard-easy-weak-token-generation-information-disclosure-via-otl-route"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": true,
+    "epss": 0.2,
+    "epss_percentile": 15.5,
+    "score_breakdown": {
+      "base_cvss": 46.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: edge_perimeter",
+          "points": 35
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:L/A:N",
+    "tags": [
+      "edge_perimeter",
+      "pre_auth",
+      "weaponized"
+    ],
+    "intel_score": 141.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "edge_perimeter+35",
+      "Pre-Auth Remote Execution (+25)",
+      "Weaponized Exploit / Public PoC verified (+25)"
     ]
   },
   {
@@ -2122,6 +2174,53 @@
     ]
   },
   {
+    "cve_id": "CVE-2025-71325",
+    "published": "2026-06-17T17:16:41.247",
+    "last_modified": "2026-12-24T12:19:16.267",
+    "cvss_v3": 9.8,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "picklescan before 0.0.27 contains a parsing logic error in the _list_globals function when handling STACK_GLOBAL opcodes, failing to track arguments in the correct range and allowing malicious pickle files to bypass detection. Attackers can craft pickle files with arguments at position zero to trigger unexpected exceptions and evade security scanning.",
+    "references": [
+      "https://github.com/mmaitre314/picklescan/commit/2a8383cfeb4158567f9770d86597300c9e508d0f",
+      "https://github.com/mmaitre314/picklescan/security/advisories/GHSA-9gvj-pp9x-gcfr",
+      "https://www.vulncheck.com/advisories/picklescan-detection-bypass-via-stack-global-opcode-parsing-logic-flaw",
+      "https://github.com/mmaitre314/picklescan/security/advisories/GHSA-9gvj-pp9x-gcfr"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": true,
+    "epss": 0.6,
+    "epss_percentile": 50.5,
+    "score_breakdown": {
+      "base_cvss": 49.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: ai_infrastructure",
+          "points": 35
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [
+      "ai_infrastructure",
+      "weaponized"
+    ],
+    "intel_score": 119.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "ai_infrastructure+35",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
     "cve_id": "CVE-2026-86329",
     "published": "2026-12-09T09:18:19.270",
     "last_modified": "2026-12-22T06:19:40.407",
@@ -2541,57 +2640,6 @@
       "recently modified (last 48h)",
       "file_write+15",
       "CISA KEV active exploitation (+40)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-154329",
-    "published": "2026-12-16T21:22:25.847",
-    "last_modified": "2026-12-21T09:48:54.617",
-    "cvss_v3": 9.9,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "A privilege escalation flaw was found in the Red Hat OpenShift Logging Operator (Cluster Logging Operator). When a ClusterLogForwarder custom resource that declares only receiver-type inputs is created in a tenant namespace, the operator reconciles it using its own cluster-wide privileges without verifying that the creator is authorized: it binds the cluster-wide metadata-reader ClusterRole (get, list, and watch on all pods, namespaces, and nodes across the cluster) to a ServiceAccount named in the custom resource, grants that ServiceAccount use of the logging-scc Security Context Constraints (hostPath volumes, arbitrary UIDs), and deploys a collector DaemonSet on every node. On clusters where OLMv0 role aggregation is enabled, a user with namespace-scoped edit or admin permissions can create such a resource without any explicit grant. This can result in cluster-wide information disclosure, including pod specifications with inline environment variable values, and node-level code execution, potentially up to cluster-administrator access.",
-    "references": [
-      "https://access.redhat.com/errata/RHSA-2026:118845",
-      "https://access.redhat.com/errata/RHSA-2026:119024",
-      "https://access.redhat.com/errata/RHSA-2026:119025",
-      "https://access.redhat.com/errata/RHSA-2026:119352",
-      "https://access.redhat.com/security/cve/CVE-2026-133354",
-      "https://access.redhat.com/security/cve/CVE-2026-154329",
-      "https://access.redhat.com/security/vulnerabilities/RHSB-2026-022",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2596788"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 1.1,
-    "epss_percentile": 66.5,
-    "score_breakdown": {
-      "base_cvss": 49.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Tag: priv_esc",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-    "tags": [
-      "priv_esc",
-      "rce"
-    ],
-    "intel_score": 114.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30",
-      "priv_esc+25"
     ]
   },
   {
@@ -8734,7 +8782,7 @@
   {
     "cve_id": "CVE-2026-133146",
     "published": "2026-12-17T16:18:20.400",
-    "last_modified": "2026-12-23T16:19:44.013",
+    "last_modified": "2026-12-24T05:18:57.703",
     "cvss_v3": 9.8,
     "severity": "CRITICAL",
     "affected": [],
@@ -9146,28 +9194,29 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-156025",
-    "published": "2026-12-20T21:16:36.777",
-    "last_modified": "2026-12-21T15:37:08.740",
-    "cvss_v3": 7.2,
+    "cve_id": "CVE-2026-49134",
+    "published": "2026-06-01T21:16:46.353",
+    "last_modified": "2026-12-24T12:20:18.073",
+    "cvss_v3": 7.1,
     "severity": "HIGH",
     "affected": [],
-    "summary": "Portabase 1.33.0 before 1.38.0 contains a privilege escalation vulnerability in the enforceRoleHierarchy() guard that checks only the top-level role while persisting data.role. Authenticated administrators can send POST /api/auth/admin/update-user with a non-superadmin top-level role and data.role of superadmin to grant superadmin to any account.",
+    "summary": "CodexBar prior to 0.32.0 contains a privilege escalation vulnerability in the CLI installer that allows local attackers to execute arbitrary commands as root by exploiting a race condition in temporary file handling. The installer creates a temporary file with mktemp, writes a privileged shell payload into it, and executes it with administrator privileges via bash, allowing a same-user local process to rewrite the installer body before the administrator prompt is approved, causing attacker-controlled commands to run as root.",
     "references": [
-      "https://github.com/Portabase/portabase/blob/1.37.1/app/api/auth/%5B...all%5D/route.ts#L84-L87",
-      "https://github.com/Portabase/portabase/commit/84063d871eba4f601401a1c2e51c32ff780c5c07",
-      "https://github.com/Portabase/portabase/releases/tag/1.38.0",
-      "https://www.vulncheck.com/advisories/portabase-1.33.0-before-1.38.0-privilege-escalation-via-data-role-in-admin-update-user"
+      "https://github.com/steipete/CodexBar/commit/dbc944d46cd4cf7877d1ca47c44556fe573b46e8",
+      "https://github.com/steipete/CodexBar/pull/1222",
+      "https://github.com/steipete/CodexBar/releases/tag/v0.32.0",
+      "https://www.vulncheck.com/advisories/codexbar-privilege-escalation-via-cli-installer-temp-file",
+      "https://github.com/steipete/CodexBar/pull/1222"
     ],
     "source": "NVD",
     "cisa_kev": false,
     "ransomware_campaign": false,
     "pre_auth": false,
     "weaponized": true,
-    "epss": 0.7,
-    "epss_percentile": 56.7,
+    "epss": 0.3,
+    "epss_percentile": 20.0,
     "score_breakdown": {
-      "base_cvss": 36.0,
+      "base_cvss": 35.5,
       "freshness": 10,
       "components": [
         {
@@ -9180,12 +9229,12 @@
         }
       ]
     },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:H",
     "tags": [
       "priv_esc",
       "weaponized"
     ],
-    "intel_score": 96.0,
+    "intel_score": 95.5,
     "reasons": [
       "recently modified (last 48h)",
       "priv_esc+25",
@@ -10165,6 +10214,45 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-84480",
+    "published": "2026-09-01T23:17:22.220",
+    "last_modified": "2026-12-24T12:20:26.160",
+    "cvss_v3": 9.8,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "WWBN AVideo fails to validate password recovery token expiration in userRecoverPassSave.json.php, allowing attackers to use expired tokens to reset account passwords indefinitely. Attackers who obtain a recovery token can use it at any time to change the target account's password and gain full account access.",
+    "references": [
+      "https://github.com/WWBN/AVideo/security/advisories/GHSA-j9p7-hm85-9v77",
+      "https://www.vulncheck.com/advisories/wwbn-avideo-password-recovery-token-expiration-bypass"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": true,
+    "epss": 0.3,
+    "epss_percentile": 22.8,
+    "score_breakdown": {
+      "base_cvss": 49.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [
+      "weaponized"
+    ],
+    "intel_score": 84.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
     "cve_id": "CVE-2026-91838",
     "published": "2026-09-25T18:17:32.530",
     "last_modified": "2026-12-23T02:19:14.333",
@@ -11110,6 +11198,46 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-53776",
+    "published": "2026-06-16T17:16:42.620",
+    "last_modified": "2026-12-24T12:20:20.340",
+    "cvss_v3": 9.1,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "Perry before 0.5.1166 contains a JWT validation vulnerability that allows remote attackers to bypass token expiration by exploiting the unconditional setting of validate_exp = false in the verify_decode helper within the stdlib JWT verification path. Attackers in possession of a previously issued bearer token can present expired tokens to any jwt.verify() call and retain authenticated access indefinitely, bypassing force-expired sessions such as user logout or administrative revocation.",
+    "references": [
+      "https://github.com/PerryTS/perry/releases/v0.5.1166",
+      "https://github.com/PerryTS/perry/security/advisories/GHSA-5324-c68v-8w62",
+      "https://www.vulncheck.com/advisories/perry-jwt-expiration-bypass-via-verify-decode"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": true,
+    "epss": 0.4,
+    "epss_percentile": 31.2,
+    "score_breakdown": {
+      "base_cvss": 45.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+    "tags": [
+      "weaponized"
+    ],
+    "intel_score": 80.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
     "cve_id": "CVE-2026-151898",
     "published": "2026-12-14T22:19:23.417",
     "last_modified": "2026-12-21T15:36:07.873",
@@ -11190,51 +11318,6 @@
     "reasons": [
       "recently modified (last 48h)",
       "priv_esc+25"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-156015",
-    "published": "2026-12-20T21:16:34.687",
-    "last_modified": "2026-12-21T18:20:05.870",
-    "cvss_v3": 9.1,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "Wallos before 5.11.3 contains an information disclosure vulnerability that allows unauthenticated attackers to download the SQLite database stored at db/wallos.db inside the web root on Apache deployments. Attackers can request /db/wallos.db to obtain password hashes, plaintext API keys, TOTP secrets, SMTP and OAuth credentials, and notification tokens to take over accounts.",
-    "references": [
-      "https://github.com/ellite/Wallos/blob/v5.11.2/README.md#L100-L104",
-      "https://github.com/ellite/Wallos/blob/v5.11.2/README.md#L83",
-      "https://github.com/ellite/Wallos/blob/v5.11.2/includes/connect.php#L3",
-      "https://github.com/ellite/Wallos/blob/v5.11.2/nginx.conf#L40-L43",
-      "https://github.com/ellite/Wallos/commit/b42104177bdbecda84d31c2d4e4b5a0f54218a5f",
-      "https://github.com/ellite/Wallos/releases/tag/v5.11.3",
-      "https://github.com/ellite/Wallos/security/advisories/GHSA-845c-f6h3-w5mp",
-      "https://www.vulncheck.com/advisories/wallos-before-5.11.3-information-disclosure-via-directly-accessible-sqlite-database"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": true,
-    "epss": 0.8,
-    "epss_percentile": 58.3,
-    "score_breakdown": {
-      "base_cvss": 45.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Verified Weaponized Exploit",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
-    "tags": [
-      "weaponized"
-    ],
-    "intel_score": 80.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "Weaponized Exploit / Public PoC verified (+25)"
     ]
   },
   {
@@ -12563,183 +12646,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-156016",
-    "published": "2026-12-20T21:16:34.880",
-    "last_modified": "2026-12-22T13:19:15.147",
-    "cvss_v3": 8.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "rConfig Core 8.0.0 before 8.3.6 contains a missing authorization vulnerability in the PATCH /api/settings/email/{id} endpoint that allows any authenticated user to change the SMTP server. Attackers can redirect outgoing mail to a controlled SMTP server, then request an administrator password reset and capture the reset link to take over the administrator account.",
-    "references": [
-      "https://github.com/rconfig/rconfig/blob/core-8.3.5/app/Http/Requests/StoreSettingsEmailRequest.php#L15-L18",
-      "https://github.com/rconfig/rconfig/blob/core-8.3.5/routes/api_modules/settings.php#L8-L23",
-      "https://github.com/rconfig/rconfig/commit/fc6587f3e2d73eb57dd1f1e5e1ff185dd87d6a47",
-      "https://github.com/rconfig/rconfig/releases/tag/core-8.3.6",
-      "https://github.com/rconfig/rconfig/security/advisories/GHSA-8q5c-mr86-r3rc",
-      "https://www.rconfig.com/security-advisories",
-      "https://www.vulncheck.com/advisories/rconfig-core-8.0.0-before-8.3.6-missing-authorization-via-email-settings-api",
-      "https://github.com/rconfig/rconfig/security/advisories/GHSA-8q5c-mr86-r3rc"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": true,
-    "epss": 0.8,
-    "epss_percentile": 57.3,
-    "score_breakdown": {
-      "base_cvss": 44.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Verified Weaponized Exploit",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [
-      "weaponized"
-    ],
-    "intel_score": 79.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "Weaponized Exploit / Public PoC verified (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-156017",
-    "published": "2026-12-20T21:16:35.073",
-    "last_modified": "2026-12-21T15:37:06.283",
-    "cvss_v3": 8.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "rConfig Core 8.2.4 before 8.3.6 contains a CRLF injection vulnerability in the PUT /api/settings/timezone/{id} endpoint that lets any authenticated user write unvalidated values into the .env file. Attackers can inject line breaks to set variables like APP_PREVIOUS_KEYS and SESSION_DRIVER=cookie, forging an administrator session.",
-    "references": [
-      "https://github.com/rconfig/rconfig/blob/core-8.3.5/app/Console/Commands/EnvironmentSetCommand.php#L80-L100",
-      "https://github.com/rconfig/rconfig/blob/core-8.3.5/app/Http/Controllers/Api/SettingTimezoneController.php#L30-L45",
-      "https://github.com/rconfig/rconfig/blob/core-8.3.5/app/Http/Requests/StoreSettingsTimezoneRequest.php#L25-L41",
-      "https://github.com/rconfig/rconfig/commit/5fdbc759916c604cc5a35c828b6a783126f6368a",
-      "https://github.com/rconfig/rconfig/releases/tag/core-8.3.6",
-      "https://github.com/rconfig/rconfig/security/advisories/GHSA-x54v-x2cr-38gf",
-      "https://www.rconfig.com/security-advisories",
-      "https://www.vulncheck.com/advisories/rconfig-core-8.2.4-before-8.3.6-environment-file-injection-via-timezone-settings-api",
-      "https://github.com/rconfig/rconfig/security/advisories/GHSA-x54v-x2cr-38gf"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": true,
-    "epss": 1.0,
-    "epss_percentile": 65.3,
-    "score_breakdown": {
-      "base_cvss": 44.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Verified Weaponized Exploit",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [
-      "weaponized"
-    ],
-    "intel_score": 79.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "Weaponized Exploit / Public PoC verified (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-156018",
-    "published": "2026-12-20T21:16:35.283",
-    "last_modified": "2026-12-21T15:06:42.270",
-    "cvss_v3": 8.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "rConfig Core 8.0.0 before 8.3.6 and Pro 8.0.0 before 8.5.1 contain a password reset poisoning vulnerability because ForgotPasswordController builds reset links from the Host header with TrustHosts disabled. Unauthenticated attackers can request resets with an attacker-controlled Host header, capture the token when victims click the link, and take over accounts including administrators.",
-    "references": [
-      "https://github.com/rconfig/rconfig/blob/core-8.3.5/app/Http/Kernel.php#L42",
-      "https://github.com/rconfig/rconfig/blob/core-8.3.5/app/Providers/AppServiceProvider.php#L64-L72",
-      "https://github.com/rconfig/rconfig/commit/290575c949d8afb9b416e708e2ab7dc1324d2ed5",
-      "https://github.com/rconfig/rconfig/releases/tag/core-8.3.6",
-      "https://github.com/rconfig/rconfig/security/advisories/GHSA-wvw4-76j2-fh5c",
-      "https://www.rconfig.com/security-advisories",
-      "https://www.vulncheck.com/advisories/rconfig-core-before-8.3.6-and-pro-before-8.5.1-password-reset-poisoning-via-host-header"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": true,
-    "epss": 0.6,
-    "epss_percentile": 51.3,
-    "score_breakdown": {
-      "base_cvss": 44.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Verified Weaponized Exploit",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [
-      "weaponized"
-    ],
-    "intel_score": 79.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "Weaponized Exploit / Public PoC verified (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-142181",
-    "published": "2026-12-02T17:17:38.643",
-    "last_modified": "2026-12-21T09:34:36.420",
-    "cvss_v3": 8.6,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Dgraph 25.4.0 before 25.5.2 contains an information disclosure vulnerability that allows unauthenticated remote attackers to read the Zero admin token by querying unsanitized /debug/pprof/cmdline and /debug/vars handlers. Attackers can extract the --security token from the exposed command line and call protected endpoints such as /removeNode, /moveTablet, /assign, and /state to disrupt or reconfigure the cluster.",
-    "references": [
-      "https://github.com/dgraph-io/dgraph/blob/v25.5.1/dgraph/cmd/alpha/run.go#L609-L611",
-      "https://github.com/dgraph-io/dgraph/blob/v25.5.1/dgraph/cmd/zero/run.go#L320-L330",
-      "https://github.com/dgraph-io/dgraph/blob/v25.5.1/x/server.go#L98-L140",
-      "https://github.com/dgraph-io/dgraph/releases/tag/v25.5.2",
-      "https://www.vulncheck.com/advisories/dgraph-25.4.0-through-25.5.1-zero-admin-token-disclosure-via-debug-endpoints"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": true,
-    "epss": 0.8,
-    "epss_percentile": 58.3,
-    "score_breakdown": {
-      "base_cvss": 43.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Verified Weaponized Exploit",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:H",
-    "tags": [
-      "weaponized"
-    ],
-    "intel_score": 78.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "Weaponized Exploit / Public PoC verified (+25)"
-    ]
-  },
-  {
     "cve_id": "CVE-2023-36529",
     "published": "2023-11-03T17:15:08.830",
     "last_modified": "2026-12-21T20:18:19.723",
@@ -13071,6 +12977,46 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-54375",
+    "published": "2026-11-04T22:18:05.240",
+    "last_modified": "2026-12-24T12:20:21.460",
+    "cvss_v3": 8.4,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "VitaFit Android application (com.vt.vitafit) before 2.8.1.0 contains an insecure session management vulnerability that allows attackers to extract or intercept unencrypted m_session_id tokens stored in application backups, which remain valid for ten years. Attackers can use a stolen session token to read and modify the victim's account or delete the account's authentication record, preventing the legitimate owner from logging in again.",
+    "references": [
+      "https://github.com/je-lv/vitafit-security-research",
+      "https://play.google.com/store/apps/details?id=com.vt.vitafit",
+      "https://www.vulncheck.com/advisories/vitafit-android-long-lived-session-token-exposure"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": true,
+    "epss": 0.2,
+    "epss_percentile": 8.5,
+    "score_breakdown": {
+      "base_cvss": 42.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [
+      "weaponized"
+    ],
+    "intel_score": 77.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
     "cve_id": "CVE-2026-155255",
     "published": "2026-12-17T20:18:36.773",
     "last_modified": "2026-12-21T18:51:13.167",
@@ -13147,48 +13093,6 @@
     "reasons": [
       "recently modified (last 48h)",
       "rce+30"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-156020",
-    "published": "2026-12-20T21:16:35.707",
-    "last_modified": "2026-12-22T14:19:57.957",
-    "cvss_v3": 8.3,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Birkly CMS before 0.0.3 contains an incorrect authorization vulnerability in the MCP cms_admin_action tool that lets read-only connections perform write and administrative actions. Attackers holding a read-only viewer MCP API key can edit content, install or delete plugins, change Git remotes, run pull and push, and modify site settings.",
-    "references": [
-      "https://github.com/Raaakete/Birkly/blob/v0.0.2/core/cms_mcp_admin.php#L325-L360",
-      "https://github.com/Raaakete/Birkly/blob/v0.0.2/core/cms_mcp_admin.php#L367-L382",
-      "https://github.com/Raaakete/Birkly/commit/4a8c2cb11e8f60d214cc8a2d09b909c70d93173e",
-      "https://github.com/Raaakete/Birkly/security/advisories/GHSA-6jv4-4g2c-9m49",
-      "https://www.vulncheck.com/advisories/birkly-cms-before-0.0.3-incorrect-authorization-via-mcp-cms-admin-action"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": true,
-    "epss": 0.4,
-    "epss_percentile": 39.4,
-    "score_breakdown": {
-      "base_cvss": 41.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Verified Weaponized Exploit",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:H/A:H",
-    "tags": [
-      "weaponized"
-    ],
-    "intel_score": 76.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "Weaponized Exploit / Public PoC verified (+25)"
     ]
   },
   {
@@ -13304,45 +13208,6 @@
     "reasons": [
       "recently modified (last 48h)",
       "rce+30"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-156038",
-    "published": "2026-12-20T21:16:48.020",
-    "last_modified": "2026-12-21T16:18:34.307",
-    "cvss_v3": 8.2,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "The TSMF dynamic virtual channel in the FreeRDP client before 3.34.0 has a use-after-free because tsmf_on_close stops only the stream matching callback->stream_id, then frees the channel callback while another stream's ack thread still references it. A malicious RDP server can send SET_CHANNEL_PARAMS, then ADD_STREAM and ON_SAMPLE or ON_END_OF_STREAM with a different stream id, and close the channel, causing memory corruption or a client crash.",
-    "references": [
-      "https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-9vf8-9p84-28m7",
-      "https://www.vulncheck.com/advisories/freerdp-before-3.34.0-use-after-free-in-tsmf-channel-close"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": true,
-    "epss": 0.5,
-    "epss_percentile": 46.8,
-    "score_breakdown": {
-      "base_cvss": 41.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Verified Weaponized Exploit",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:L",
-    "tags": [
-      "weaponized"
-    ],
-    "intel_score": 76.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "Weaponized Exploit / Public PoC verified (+25)"
     ]
   },
   {
@@ -13563,57 +13428,9 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-156024",
-    "published": "2026-12-20T21:16:36.463",
-    "last_modified": "2026-12-22T13:19:15.337",
-    "cvss_v3": 7.5,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "svgpath before 2.7.3 contains a regular expression denial of service vulnerability in the CMD_SPLIT_RE pattern of lib/transform_parse.js, reached through SvgPath.prototype.transform(). Attackers can supply a transform string with a command name and long whitespace run lacking a closing parenthesis to block the Node.js event loop for seconds.",
-    "references": [
-      "https://github.com/fontello/svgpath/blob/2.7.2/lib/transform_parse.js#L14-L22",
-      "https://github.com/fontello/svgpath/commit/1ed1da63739bae584c02681fdf0ee7e19fca2d42",
-      "https://github.com/fontello/svgpath/security/advisories/GHSA-hh9m-842q-rfwq",
-      "https://www.vulncheck.com/advisories/svgpath-before-2.7.3-redos-via-transform-string-parser",
-      "https://github.com/fontello/svgpath/security/advisories/GHSA-hh9m-842q-rfwq"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": true,
-    "epss": 0.6,
-    "epss_percentile": 50.8,
-    "score_breakdown": {
-      "base_cvss": 37.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: dos",
-          "points": 3
-        },
-        {
-          "signal": "Verified Weaponized Exploit",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-    "tags": [
-      "dos",
-      "weaponized"
-    ],
-    "intel_score": 75.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "dos+3",
-      "Weaponized Exploit / Public PoC verified (+25)"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-149759",
     "published": "2026-12-11T03:20:23.703",
-    "last_modified": "2026-12-21T23:18:58.770",
+    "last_modified": "2026-12-24T12:19:55.677",
     "cvss_v3": 7.0,
     "severity": "HIGH",
     "affected": [],
@@ -13689,44 +13506,6 @@
     "reasons": [
       "recently modified (last 48h)",
       "rce+30"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-152407",
-    "published": "2026-12-20T21:13:57.477",
-    "last_modified": "2026-12-21T09:47:39.823",
-    "cvss_v3": 9.3,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in 8theme.com XStore xstore allows Blind SQL Injection.This issue affects XStore: from n/a before 9.7.12.",
-    "references": [
-      "https://patchstack.com/database/wordpress/theme/xstore/vulnerability/wordpress-xstore-theme-9-7-12-sql-injection-vulnerability?_s_id=cve"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.5,
-    "epss_percentile": 45.1,
-    "score_breakdown": {
-      "base_cvss": 46.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: sqli",
-          "points": 18
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:L",
-    "tags": [
-      "sqli"
-    ],
-    "intel_score": 74.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "sqli+18"
     ]
   },
   {
@@ -14058,44 +13837,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-152457",
-    "published": "2026-12-20T21:14:02.347",
-    "last_modified": "2026-12-21T09:47:43.923",
-    "cvss_v3": 8.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Deserialization of Untrusted Data vulnerability in WebberZone WZ Followed Posts - Display what visitors are reading where-did-they-go-from-here allows Object Injection.This issue affects WZ Followed Posts - Display what visitors are reading: from n/a before 3.4.6.",
-    "references": [
-      "https://patchstack.com/database/wordpress/plugin/where-did-they-go-from-here/vulnerability/wordpress-wz-followed-posts-display-what-visitors-are-reading-plugin-3-4-6-php-object-injection-vulnerability?_s_id=cve"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.7,
-    "epss_percentile": 53.9,
-    "score_breakdown": {
-      "base_cvss": 44.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: deserialization",
-          "points": 20
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [
-      "deserialization"
-    ],
-    "intel_score": 74.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "deserialization+20"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-155966",
     "published": "2026-12-20T21:16:23.367",
     "last_modified": "2026-12-21T15:36:47.050",
@@ -14349,6 +14090,129 @@
     "reasons": [
       "recently modified (last 48h)",
       "deserialization+20"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-140389",
+    "published": "2026-12-01T15:18:03.780",
+    "last_modified": "2026-12-24T12:19:47.610",
+    "cvss_v3": 7.5,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "phpMyFAQ 4.1.11 does not invalidate a user's previously issued pmf-remember-me cookie when the password is changed via self-service change, administrator change, or forgot-password reset. Attackers holding a stolen pre-change remember-me cookie can continue to log in as the victim for up to the cookie's two-week lifetime.",
+    "references": [
+      "https://github.com/thorsten/phpMyFAQ/security/advisories/GHSA-c6jj-w8jm-w235",
+      "https://www.vulncheck.com/advisories/phpmyfaq-4.1.11-remember-me-cookie-not-invalidated-after-password-change",
+      "https://github.com/thorsten/phpMyFAQ/security/advisories/GHSA-c6jj-w8jm-w235"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": true,
+    "epss": 0.7,
+    "epss_percentile": 53.5,
+    "score_breakdown": {
+      "base_cvss": 37.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+    "tags": [
+      "weaponized"
+    ],
+    "intel_score": 72.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-145657",
+    "published": "2026-12-06T01:18:28.493",
+    "last_modified": "2026-12-24T12:19:54.560",
+    "cvss_v3": 7.5,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Trigger.dev before 4.7.4 contains an improper token revocation vulnerability in CLI sign-in that allows revoked CLI personal access tokens to be reactivated when the user signs in again. Attackers who already possess a copy of a revoked token can reuse it after reactivation to regain authenticated access to the victim's account.",
+    "references": [
+      "https://github.com/triggerdotdev/trigger.dev/commit/014a19c7b41c2ce5cbf6d3dcbdd5ccd492b386b1",
+      "https://github.com/triggerdotdev/trigger.dev/security/advisories/GHSA-65rr-73jq-6qhf",
+      "https://www.vulncheck.com/advisories/trigger-dev-before-4.7.4-improper-token-revocation-in-cli-sign-in"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": true,
+    "epss": 0.4,
+    "epss_percentile": 37.5,
+    "score_breakdown": {
+      "base_cvss": 37.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+    "tags": [
+      "weaponized"
+    ],
+    "intel_score": 72.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-149978",
+    "published": "2026-12-11T00:17:19.410",
+    "last_modified": "2026-12-24T12:19:56.820",
+    "cvss_v3": 7.5,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Bastillion before 6.0.5 contains an insufficient session expiration vulnerability in the /admin/terms.ws terminal WebSocket because SecureShellWS checks authentication only in onOpen(). Users with an already open WebSocket can keep sending commands to cached SSH sessions after account deletion, session expiry, or logout.",
+    "references": [
+      "https://github.com/Loophole-LLC/Bastillion/blob/v6.0.4/src/main/java/io/bastillion/manage/socket/SecureShellWS.java#L100-L130",
+      "https://github.com/Loophole-LLC/Bastillion/blob/v6.0.4/src/main/java/io/bastillion/manage/socket/SecureShellWS.java#L41-L82",
+      "https://github.com/Loophole-LLC/Bastillion/commit/f3859a6b36726458be98b1701155c994a108460b",
+      "https://github.com/Loophole-LLC/Bastillion/releases/tag/v6.0.5",
+      "https://github.com/Loophole-LLC/Bastillion/security/advisories/GHSA-29q2-xwmm-rg2c",
+      "https://www.vulncheck.com/advisories/bastillion-before-6.0.5-insufficient-session-expiration-via-terminal-websocket"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": true,
+    "epss": 0.8,
+    "epss_percentile": 58.1,
+    "score_breakdown": {
+      "base_cvss": 37.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [
+      "weaponized"
+    ],
+    "intel_score": 72.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "Weaponized Exploit / Public PoC verified (+25)"
     ]
   },
   {
@@ -14648,6 +14512,44 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-89035",
+    "published": "2026-10-21T18:17:30.277",
+    "last_modified": "2026-12-24T12:20:27.270",
+    "cvss_v3": 7.4,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "MikroTik RouterOS through 7.24.5 contains a session token replay vulnerability in the WebFig interface that allows attackers to bypass authentication by replaying captured session tokens across new ECDH sessions. The makeSessionKey function in libucrypto.so generates tokens using fixed salts without incorporating channel-specific or session-specific input, and the user service validates tokens against the login store without verifying channel context, enabling stolen tokens to grant persistent administrative access until the token store is explicitly cleared. This vulnerability extends the impact of CVE-2025-61481, which identified the underlying transport-layer exposure without a corresponding fix.",
+    "references": [
+      "https://www.vulncheck.com/advisories/mikrotik-routeros-webfig-session-token-replay-authentication-bypass"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": true,
+    "epss": 0.4,
+    "epss_percentile": 36.6,
+    "score_breakdown": {
+      "base_cvss": 37.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+    "tags": [
+      "weaponized"
+    ],
+    "intel_score": 72.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
     "cve_id": "CVE-2026-134081",
     "published": "2026-12-08T18:22:16.307",
     "last_modified": "2026-12-23T01:21:42.630",
@@ -14816,6 +14718,46 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-137538",
+    "published": "2026-11-26T16:18:06.743",
+    "last_modified": "2026-12-24T12:19:44.150",
+    "cvss_v3": 7.3,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "ToolJet before 3.21.96-LTS contains an insufficient session expiration vulnerability that allows attackers to reuse expired JWTs because the passport-jwt strategy sets ignoreExpiration to true. Attackers holding a leaked tj_auth_token can keep sessions alive through auto-extended expiry and two-year cookies to persistently access victim accounts.",
+    "references": [
+      "https://github.com/ToolJet/ToolJet/security/advisories/GHSA-9w67-hfxr-j8x9",
+      "https://www.vulncheck.com/advisories/tooljet-before-3.21.96-lts-jwt-expiration-bypass-via-jwt-strategy-ts",
+      "https://github.com/ToolJet/ToolJet/security/advisories/GHSA-9w67-hfxr-j8x9"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": true,
+    "epss": 0.6,
+    "epss_percentile": 48.0,
+    "score_breakdown": {
+      "base_cvss": 36.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+    "tags": [
+      "weaponized"
+    ],
+    "intel_score": 71.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
     "cve_id": "CVE-2026-27541",
     "published": "2026-03-05T06:16:29.953",
     "last_modified": "2026-12-21T20:18:54.027",
@@ -14932,6 +14874,50 @@
     "reasons": [
       "recently modified (last 48h)",
       "ssrf+18"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-155357",
+    "published": "2026-12-17T23:21:11.693",
+    "last_modified": "2026-12-24T12:20:04.070",
+    "cvss_v3": 7.2,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Shelfmark 1.1.0 before 1.7.1 contains an insufficient session expiration vulnerability that allows demoted administrators to retain admin access through a cached is_admin session flag. Demoted users can reuse pre-demotion sessions to call PUT /api/admin/users/<id> on their own account and restore the admin role.",
+    "references": [
+      "https://github.com/calibrain/shelfmark/blob/v1.7.0/shelfmark/core/admin_routes.py#L173-L195",
+      "https://github.com/calibrain/shelfmark/blob/v1.7.0/shelfmark/core/admin_routes.py#L289-L412",
+      "https://github.com/calibrain/shelfmark/blob/v1.7.0/shelfmark/core/auth_routes.py#L266",
+      "https://github.com/calibrain/shelfmark/commit/eed85042d221dea30f8e1624a24058996f84b74e",
+      "https://github.com/calibrain/shelfmark/releases/tag/v1.7.1",
+      "https://github.com/calibrain/shelfmark/security/advisories/GHSA-9gqw-mmp2-pjm8",
+      "https://www.vulncheck.com/advisories/shelfmark-1.1.0-before-1.7.1-insufficient-session-expiration-via-cached-admin-flag"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": true,
+    "epss": 0.4,
+    "epss_percentile": 39.9,
+    "score_breakdown": {
+      "base_cvss": 36.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [
+      "weaponized"
+    ],
+    "intel_score": 71.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "Weaponized Exploit / Public PoC verified (+25)"
     ]
   },
   {
@@ -15479,6 +15465,48 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-49135",
+    "published": "2026-06-01T21:16:46.497",
+    "last_modified": "2026-12-24T12:20:19.217",
+    "cvss_v3": 7.1,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "CodexBar prior to 0.32.0 contains an insecure temporary file handling vulnerability that allows local attackers to access sensitive credentials or tamper with build artifacts by exploiting predictable file paths in the release notarization workflow. Attackers with access to the same host can read the App Store Connect API key written to a fixed path, pre-create files or symbolic links at predictable locations to redirect writes to attacker-controlled destinations, or tamper with notarization archives before submission.",
+    "references": [
+      "https://github.com/steipete/CodexBar/commit/e7d932616508cee43ea9bcc63c269b14698de655",
+      "https://github.com/steipete/CodexBar/pull/1228",
+      "https://github.com/steipete/CodexBar/releases/tag/v0.32.0",
+      "https://www.vulncheck.com/advisories/codexbar-insecure-temporary-file-handling-in-notarization-workflow",
+      "https://github.com/steipete/CodexBar/pull/1228"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": true,
+    "epss": 0.1,
+    "epss_percentile": 2.6,
+    "score_breakdown": {
+      "base_cvss": 35.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+    "tags": [
+      "weaponized"
+    ],
+    "intel_score": 70.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
     "cve_id": "CVE-2026-32858",
     "published": "2026-12-18T20:19:17.663",
     "last_modified": "2026-12-21T18:20:29.403",
@@ -15518,44 +15546,6 @@
     "reasons": [
       "recently modified (last 48h)",
       "Weaponized Exploit / Public PoC verified (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-152498",
-    "published": "2026-12-20T21:14:04.567",
-    "last_modified": "2026-12-21T09:47:45.563",
-    "cvss_v3": 8.5,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in PublishPress PublishPress Revisions revisionary allows Blind SQL Injection.This issue affects PublishPress Revisions: from n/a before 4.4.2.",
-    "references": [
-      "https://patchstack.com/database/wordpress/plugin/revisionary/vulnerability/wordpress-publishpress-revisions-plugin-4-4-2-sql-injection-vulnerability?_s_id=cve"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.5,
-    "epss_percentile": 41.1,
-    "score_breakdown": {
-      "base_cvss": 42.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: sqli",
-          "points": 18
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:L",
-    "tags": [
-      "sqli"
-    ],
-    "intel_score": 70.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "sqli+18"
     ]
   },
   {
@@ -15628,6 +15618,48 @@
       ]
     },
     "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:H",
+    "tags": [
+      "weaponized"
+    ],
+    "intel_score": 70.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-155156",
+    "published": "2026-12-17T18:18:36.650",
+    "last_modified": "2026-12-24T12:20:03.887",
+    "cvss_v3": 7.0,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "chrome-php/chrome before 1.17.1 contains an insecure temporary file vulnerability in BrowserProcess::createTempDir() that allows local attackers to supply the browser profile directory by exploiting a tempnam()/unlink()/mkdir() race. Attackers who can write to the shared temporary directory can pre-create the --user-data-dir path to read session cookies or run programs via a planted extension with a native messaging host.",
+    "references": [
+      "https://github.com/chrome-php/chrome/blob/v1.17.0/src/Browser/BrowserProcess.php#L492-L500",
+      "https://github.com/chrome-php/chrome/commit/804a7606b05b8398608c59a30b7684fc6abeed6d",
+      "https://github.com/chrome-php/chrome/releases/tag/v1.17.1",
+      "https://github.com/chrome-php/chrome/security/advisories/GHSA-4685-2jw3-3x6c",
+      "https://www.vulncheck.com/advisories/chrome-php-chrome-before-1.17.1-insecure-temporary-file-via-browserprocess-createtempdir"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": true,
+    "epss": 0.2,
+    "epss_percentile": 13.9,
+    "score_breakdown": {
+      "base_cvss": 35.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
     "tags": [
       "weaponized"
     ],
@@ -17767,7 +17799,7 @@
   {
     "cve_id": "CVE-2026-128884",
     "published": "2026-11-19T16:19:45.853",
-    "last_modified": "2026-12-23T17:18:03.730",
+    "last_modified": "2026-12-24T06:18:05.380",
     "cvss_v3": 9.9,
     "severity": "CRITICAL",
     "affected": [],
@@ -17781,6 +17813,7 @@
       "https://access.redhat.com/errata/RHSA-2026:120201",
       "https://access.redhat.com/errata/RHSA-2026:120202",
       "https://access.redhat.com/errata/RHSA-2026:120204",
+      "https://access.redhat.com/errata/RHSA-2026:122500",
       "https://access.redhat.com/security/cve/CVE-2026-128884",
       "https://access.redhat.com/security/cve/CVE-2026-133354",
       "https://access.redhat.com/security/vulnerabilities/RHSB-2026-022",
@@ -17793,39 +17826,6 @@
     "weaponized": false,
     "epss": 0.6,
     "epss_percentile": 49.4,
-    "score_breakdown": {
-      "base_cvss": 49.5,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-    "tags": [],
-    "intel_score": 59.5,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-132151",
-    "published": "2026-11-19T16:20:13.570",
-    "last_modified": "2026-12-21T09:21:05.920",
-    "cvss_v3": 9.9,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "A flaw was found in Cluster Observability Operator. An authenticated low-privileged user can configure customized observability resources to force the operator to read sensitive secrets from other namespaces using its high-level permissions. This credential data can then be sent to an external, attacker-controlled location. As a result, an attacker can leverage this unauthorized access to escalate privileges to cluster administrator.",
-    "references": [
-      "https://access.redhat.com/errata/RHSA-2026:119600",
-      "https://access.redhat.com/security/cve/CVE-2026-132151",
-      "https://access.redhat.com/security/vulnerabilities/RHSB-2026-022",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2584926"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.5,
-    "epss_percentile": 42.4,
     "score_breakdown": {
       "base_cvss": 49.5,
       "freshness": 10,
@@ -22048,36 +22048,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-150906",
-    "published": "2026-12-20T21:12:42.730",
-    "last_modified": "2026-12-21T09:46:22.273",
-    "cvss_v3": 8.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Cross-Site Request Forgery (CSRF) vulnerability in Vidish Category Discount Woocommerce woo-product-category-discount allows Cross Site Request Forgery.This issue affects Category Discount Woocommerce: from n/a before 5.20.",
-    "references": [
-      "https://patchstack.com/database/wordpress/plugin/woo-product-category-discount/vulnerability/wordpress-category-discount-woocommerce-plugin-5-20-cross-site-request-forgery-csrf-vulnerability?_s_id=cve"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.3,
-    "epss_percentile": 18.6,
-    "score_breakdown": {
-      "base_cvss": 44.0,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [],
-    "intel_score": 54.0,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-152127",
     "published": "2026-12-20T21:13:46.140",
     "last_modified": "2026-12-21T15:36:08.407",
@@ -22105,216 +22075,6 @@
       "components": []
     },
     "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [],
-    "intel_score": 54.0,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-152368",
-    "published": "2026-12-20T21:13:54.773",
-    "last_modified": "2026-12-21T09:47:37.277",
-    "cvss_v3": 8.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Cross-Site Request Forgery (CSRF) vulnerability in Sajid Javed Easy Social Feed easy-facebook-likebox allows Cross Site Request Forgery.This issue affects Easy Social Feed: from n/a before 7.0.1.",
-    "references": [
-      "https://patchstack.com/database/wordpress/plugin/easy-facebook-likebox/vulnerability/wordpress-easy-social-feed-plugin-7-0-1-cross-site-request-forgery-csrf-vulnerability?_s_id=cve"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.3,
-    "epss_percentile": 22.9,
-    "score_breakdown": {
-      "base_cvss": 44.0,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [],
-    "intel_score": 54.0,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-152377",
-    "published": "2026-12-20T21:13:55.360",
-    "last_modified": "2026-12-21T09:47:37.847",
-    "cvss_v3": 8.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Cross-Site Request Forgery (CSRF) vulnerability in WPCreatix VidShop vidshop-for-woocommerce allows Cross Site Request Forgery.This issue affects VidShop: from n/a before 1.11.0.",
-    "references": [
-      "https://patchstack.com/database/wordpress/plugin/vidshop-for-woocommerce/vulnerability/wordpress-vidshop-plugin-1-11-0-cross-site-request-forgery-csrf-vulnerability?_s_id=cve"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.3,
-    "epss_percentile": 23.7,
-    "score_breakdown": {
-      "base_cvss": 44.0,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [],
-    "intel_score": 54.0,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-152378",
-    "published": "2026-12-20T21:13:55.527",
-    "last_modified": "2026-12-21T09:47:38.007",
-    "cvss_v3": 8.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Cross-Site Request Forgery (CSRF) vulnerability in WPManageNinja Fluent Connect &#8211; Connect ThriveCart with your WordPress and FluentCRM fluent-connect allows Cross Site Request Forgery.This issue affects Fluent Connect &#8211; Connect ThriveCart with your WordPress and FluentCRM: from n/a before 0.4.1.",
-    "references": [
-      "https://patchstack.com/database/wordpress/plugin/fluent-connect/vulnerability/wordpress-fluent-connect-connect-thrivecart-with-your-wordpress-and-fluentcrm-plugin-0-4-1-cross-site-request-forgery-csrf-vulnerability?_s_id=cve"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.3,
-    "epss_percentile": 23.7,
-    "score_breakdown": {
-      "base_cvss": 44.0,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [],
-    "intel_score": 54.0,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-152395",
-    "published": "2026-12-20T21:13:56.810",
-    "last_modified": "2026-12-21T09:47:39.240",
-    "cvss_v3": 8.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Cross-Site Request Forgery (CSRF) vulnerability in ThemeGrill Magazine Blocks magazine-blocks allows Cross Site Request Forgery.This issue affects Magazine Blocks: from n/a before 1.8.13.",
-    "references": [
-      "https://patchstack.com/database/wordpress/plugin/magazine-blocks/vulnerability/wordpress-magazine-blocks-plugin-1-8-13-cross-site-request-forgery-csrf-vulnerability?_s_id=cve"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.2,
-    "epss_percentile": 7.6,
-    "score_breakdown": {
-      "base_cvss": 44.0,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [],
-    "intel_score": 54.0,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-152427",
-    "published": "2026-12-20T21:13:59.600",
-    "last_modified": "2026-12-21T09:47:41.473",
-    "cvss_v3": 8.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Cross-Site Request Forgery (CSRF) vulnerability in WPManageNinja Best Payments Plugin for WP wp-payment-form allows Cross Site Request Forgery.This issue affects Best Payments Plugin for WP: from n/a before 4.6.30.",
-    "references": [
-      "https://patchstack.com/database/wordpress/plugin/wp-payment-form/vulnerability/wordpress-best-payments-plugin-for-wp-plugin-4-6-30-cross-site-request-forgery-csrf-vulnerability?_s_id=cve"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.2,
-    "epss_percentile": 7.2,
-    "score_breakdown": {
-      "base_cvss": 44.0,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [],
-    "intel_score": 54.0,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-152428",
-    "published": "2026-12-20T21:13:59.803",
-    "last_modified": "2026-12-21T09:47:41.617",
-    "cvss_v3": 8.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Cross-Site Request Forgery (CSRF) vulnerability in MailerPress Team MailerPress mailerpress allows Cross Site Request Forgery.This issue affects MailerPress: from n/a before 2.2.4.",
-    "references": [
-      "https://patchstack.com/database/wordpress/plugin/mailerpress/vulnerability/wordpress-mailerpress-plugin-2-2-4-cross-site-request-forgery-csrf-vulnerability?_s_id=cve"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.3,
-    "epss_percentile": 22.9,
-    "score_breakdown": {
-      "base_cvss": 44.0,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [],
-    "intel_score": 54.0,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-152464",
-    "published": "2026-12-20T21:14:03.363",
-    "last_modified": "2026-12-21T09:47:44.730",
-    "cvss_v3": 8.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Cross-Site Request Forgery (CSRF) vulnerability in Iqonic Design KiviCare kivicare-clinic-management-system allows Cross Site Request Forgery.This issue affects KiviCare: from n/a before 4.5.7.",
-    "references": [
-      "https://patchstack.com/database/wordpress/plugin/kivicare-clinic-management-system/vulnerability/wordpress-kivicare-plugin-4-5-7-cross-site-request-forgery-csrf-vulnerability?_s_id=cve"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.3,
-    "epss_percentile": 22.9,
-    "score_breakdown": {
-      "base_cvss": 44.0,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
     "tags": [],
     "intel_score": 54.0,
     "reasons": [
@@ -22706,234 +22466,6 @@
     "weaponized": false,
     "epss": 0.2,
     "epss_percentile": 12.0,
-    "score_breakdown": {
-      "base_cvss": 35.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: xss",
-          "points": 8
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-    "tags": [
-      "xss"
-    ],
-    "intel_score": 53.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "xss+8"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-152399",
-    "published": "2026-12-20T21:13:57.000",
-    "last_modified": "2026-12-21T09:47:39.387",
-    "cvss_v3": 7.1,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in ThemeGrill BlockArt Blocks blockart-blocks allows Stored XSS.This issue affects BlockArt Blocks: from n/a before 2.4.7.",
-    "references": [
-      "https://patchstack.com/database/wordpress/plugin/blockart-blocks/vulnerability/wordpress-blockart-blocks-plugin-2-4-7-cross-site-scripting-xss-vulnerability-2?_s_id=cve"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.2,
-    "epss_percentile": 8.7,
-    "score_breakdown": {
-      "base_cvss": 35.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: xss",
-          "points": 8
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-    "tags": [
-      "xss"
-    ],
-    "intel_score": 53.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "xss+8"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-152426",
-    "published": "2026-12-20T21:13:59.390",
-    "last_modified": "2026-12-21T09:47:41.327",
-    "cvss_v3": 7.1,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in bPlugins Lottie Player block - Implement Lottie animations. embed-lottie-player allows Stored XSS.This issue affects Lottie Player block - Implement Lottie animations.: from n/a before 1.5.0.",
-    "references": [
-      "https://patchstack.com/database/wordpress/plugin/embed-lottie-player/vulnerability/wordpress-lottie-player-block-implement-lottie-animations-plugin-1-5-0-cross-site-scripting-xss-vulnerability-2?_s_id=cve"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.2,
-    "epss_percentile": 9.1,
-    "score_breakdown": {
-      "base_cvss": 35.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: xss",
-          "points": 8
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-    "tags": [
-      "xss"
-    ],
-    "intel_score": 53.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "xss+8"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-152429",
-    "published": "2026-12-20T21:13:59.997",
-    "last_modified": "2026-12-21T09:47:41.767",
-    "cvss_v3": 7.1,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Liquid Web, LLC Orderable orderable allows Stored XSS.This issue affects Orderable: from n/a before 1.21.3.",
-    "references": [
-      "https://patchstack.com/database/wordpress/plugin/orderable/vulnerability/wordpress-orderable-plugin-1-21-3-cross-site-scripting-xss-vulnerability?_s_id=cve"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.3,
-    "epss_percentile": 28.4,
-    "score_breakdown": {
-      "base_cvss": 35.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: xss",
-          "points": 8
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-    "tags": [
-      "xss"
-    ],
-    "intel_score": 53.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "xss+8"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-152430",
-    "published": "2026-12-20T21:14:00.180",
-    "last_modified": "2026-12-21T09:47:41.913",
-    "cvss_v3": 7.1,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in mihdan Mihdan: No External Links mihdan-no-external-links allows Stored XSS.This issue affects Mihdan: No External Links: from n/a before 6.0.0.",
-    "references": [
-      "https://patchstack.com/database/wordpress/plugin/mihdan-no-external-links/vulnerability/wordpress-mihdan-no-external-links-plugin-6-0-0-cross-site-scripting-xss-vulnerability?_s_id=cve"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.3,
-    "epss_percentile": 28.4,
-    "score_breakdown": {
-      "base_cvss": 35.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: xss",
-          "points": 8
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-    "tags": [
-      "xss"
-    ],
-    "intel_score": 53.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "xss+8"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-152454",
-    "published": "2026-12-20T21:14:02.060",
-    "last_modified": "2026-12-21T09:47:43.653",
-    "cvss_v3": 7.1,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in 10Web Form Maker by 10Web form-maker allows Reflected XSS.This issue affects Form Maker by 10Web: from n/a before 1.15.54.",
-    "references": [
-      "https://patchstack.com/database/wordpress/plugin/form-maker/vulnerability/wordpress-form-maker-by-10web-plugin-1-15-54-cross-site-scripting-xss-vulnerability?_s_id=cve"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.3,
-    "epss_percentile": 28.4,
-    "score_breakdown": {
-      "base_cvss": 35.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: xss",
-          "points": 8
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-    "tags": [
-      "xss"
-    ],
-    "intel_score": 53.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "xss+8"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-152460",
-    "published": "2026-12-20T21:14:02.713",
-    "last_modified": "2026-12-21T09:47:44.283",
-    "cvss_v3": 7.1,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Jeff Starr User Submitted Posts user-submitted-posts allows Stored XSS.This issue affects User Submitted Posts: from n/a before 20261217.",
-    "references": [
-      "https://patchstack.com/database/wordpress/plugin/user-submitted-posts/vulnerability/wordpress-user-submitted-posts-plugin-20261217-cross-site-scripting-xss-vulnerability?_s_id=cve"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.3,
-    "epss_percentile": 28.4,
     "score_breakdown": {
       "base_cvss": 35.5,
       "freshness": 10,
@@ -29279,7 +28811,7 @@
   {
     "cve_id": "CVE-2026-151718",
     "published": "2026-12-15T12:20:20.770",
-    "last_modified": "2026-12-21T23:18:59.590",
+    "last_modified": "2026-12-24T12:20:02.190",
     "cvss_v3": 7.8,
     "severity": "HIGH",
     "affected": [],
