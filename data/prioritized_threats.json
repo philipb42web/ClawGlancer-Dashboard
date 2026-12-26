@@ -2291,61 +2291,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-137584",
-    "published": "2026-11-26T14:17:27.067",
-    "last_modified": "2026-12-23T01:18:04.013",
-    "cvss_v3": 7.4,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Twenty before 2.50.0 in multi-workspace mode contains an authentication bypass vulnerability in the signUp GraphQL mutation that leaks plaintext personalInviteToken values for pending invitations. Unauthenticated attackers can register a known invitee's email, take the leaked token, and submit it to signUpInWorkspace to join workspaces with the invited role, including Admin.",
-    "references": [
-      "https://github.com/twentyhq/twenty/blob/5d39928bbfdca0f14b369c6a1db33118151b1074/packages/twenty-server/src/engine/core-modules/auth/auth.resolver.ts#L511-L575",
-      "https://github.com/twentyhq/twenty/blob/5d39928bbfdca0f14b369c6a1db33118151b1074/packages/twenty-server/src/engine/core-modules/user-workspace/user-workspace.service.ts#L437-L463",
-      "https://github.com/twentyhq/twenty/commit/2ec0a84dfe83d73885eb915a2585b409346974d5",
-      "https://github.com/twentyhq/twenty/releases/tag/twenty/v2.50.0",
-      "https://github.com/twentyhq/twenty/security/advisories/GHSA-m4vm-35cw-44rq",
-      "https://www.vulncheck.com/advisories/twenty-through-2.63.0-invitation-takeover-via-unauthenticated-signup-mutation"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": true,
-    "epss": 0.8,
-    "epss_percentile": 60.1,
-    "score_breakdown": {
-      "base_cvss": 37.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: auth_bypass",
-          "points": 25
-        },
-        {
-          "signal": "Pre-Auth Remote Execution",
-          "points": 25
-        },
-        {
-          "signal": "Verified Weaponized Exploit",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
-    "tags": [
-      "auth_bypass",
-      "pre_auth",
-      "weaponized"
-    ],
-    "intel_score": 122.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "auth_bypass+25",
-      "Pre-Auth Remote Execution (+25)",
-      "Weaponized Exploit / Public PoC verified (+25)"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-158716",
     "published": "2026-12-23T13:18:24.540",
     "last_modified": "2026-12-23T19:18:25.643",
@@ -2850,6 +2795,96 @@
       "recently modified (last 48h)",
       "rce+30",
       "CISA KEV active exploitation (+40)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-159562",
+    "published": "2026-12-24T21:18:05.800",
+    "last_modified": "2026-12-24T21:18:05.800",
+    "cvss_v3": 9.9,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "Argo CD 1.8.0 before 3.4.19, 3.5.0 before 3.5.13, and 3.6.0 before 3.6.7 lets the repo-server, and the commit-server when the Source Hydrator is enabled, follow committed symbolic links into their clone's .git directory because the symlink check does not reject links into .git. An attacker who can push to a tracked repository can symlink kustomization.yaml, the Helm dependency marker, or hydrated output files into .git to overwrite HEAD, so a committed Git configuration runs arbitrary commands as the server user on the next fetch.",
+    "references": [
+      "https://github.com/argoproj/argo-cd/security/advisories/GHSA-32j2-vqvw-hj3m",
+      "https://www.vulncheck.com/advisories/argo-cd-1.8.0-before-3.4.19-3.5.0-before-3.5.13-and-3.6.0-before-3.6.7-rce-via-symlinks-into-git"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": true,
+    "epss": 0.6,
+    "epss_percentile": 49.3,
+    "score_breakdown": {
+      "base_cvss": 49.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: rce",
+          "points": 30
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+    "tags": [
+      "rce",
+      "weaponized"
+    ],
+    "intel_score": 114.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "rce+30",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-159564",
+    "published": "2026-12-24T21:18:05.987",
+    "last_modified": "2026-12-25T12:19:40.137",
+    "cvss_v3": 9.9,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "Argo CD 2.1.0 before 3.4.19, 3.5.0 before 3.5.13, and 3.6.0 before 3.6.7 contains an argument injection vulnerability that allows authenticated users with applications,get permission to execute commands in repo-server via a Kustomize helmCharts releaseName. Attackers can upload a Kustomization through GetManifestsWithFiles setting releaseName to --post-renderer=/bin/sh, piping attacker-controlled rendered YAML to the shell to expose repository contents and credentials.",
+    "references": [
+      "https://github.com/argoproj/argo-cd/security/advisories/GHSA-43vj-mr2c-f2gw",
+      "https://www.vulncheck.com/advisories/argo-cd-2.1.0-before-3.4.19-3.5.0-before-3.5.13-and-3.6.0-before-3.6.7-rce-via-kustomize-helm-releasename"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": true,
+    "epss": 0.7,
+    "epss_percentile": 55.3,
+    "score_breakdown": {
+      "base_cvss": 49.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: rce",
+          "points": 30
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+    "tags": [
+      "rce",
+      "weaponized"
+    ],
+    "intel_score": 114.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "rce+30",
+      "Weaponized Exploit / Public PoC verified (+25)"
     ]
   },
   {
@@ -4473,60 +4508,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-147424",
-    "published": "2026-12-15T18:17:56.647",
-    "last_modified": "2026-12-23T01:18:05.567",
-    "cvss_v3": 7.5,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "`UnpooledDirectByteBuf` and `UnpooledHeapByteBuf` in `netty-buffer` override the typed numeric accessors `setShort`, `setMedium`, `setInt` and `setLong`, their little-endian variants, and the matching getters. These overrides call only `ensureAccessible()`, which checks that the buffer has not been released, and skip the `checkIndex(index, size)` bounds check. An index outside the buffer's capacity is therefore not rejected with an `IndexOutOfBoundsException`.  On `UnpooledUnsafeDirectByteBuf`, the big-endian `_setXxx`/`_getXxx` helpers use unchecked native memory access, while the public little-endian accessors are inherited from `UnpooledDirectByteBuf`. Those inherited methods therefore dispatch to unchecked native reads and writes. An out-of-range index reads or writes past the buffer's native allocation. On heap buffers the JVM's array-bounds check still raises an exception, so the missing check there is a defense-in-depth gap rather than an exploitable condition.  The impact is out-of-bounds native memory read and write, which can corrupt adjacent memory. A JVM crash (SIGABRT) was observed, so denial of service is confirmed. Further exploitation, such as code execution, was not investigated. An application is exposed if it passes an index derived from untrusted input to any of the affected setters or getters on a non-pooled direct buffer.  Affected are users of `netty-buffer` who use non-pooled direct buffers, such as those from `Unpooled.directBuffer()` or `UnpooledByteBufAllocator`. The affected classes are `UnpooledDirectByteBuf` and `UnpooledUnsafeDirectByteBuf`. Pooled buffers, including those from the default `PooledByteBufAllocator`, use the checked `AbstractByteBuf` implementations and are not affected. The missing checks are present in the 4.1 and 4.2 branches. Native memory access was confirmed on 4.2. According to the advisory, the 4.1 code delegates to underlying accessors that perform their own bounds checks.  ---",
-    "references": [
-      "https://access.redhat.com/errata/RHSA-2026:120604",
-      "https://access.redhat.com/security/cve/CVE-2026-147424",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2593165",
-      "https://github.com/netty/netty/security/advisories/GHSA-qhw9-p586-v948",
-      "https://github.com/netty/netty/security/advisories/GHSA-qhw9-p586-v948"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 1.3,
-    "epss_percentile": 73.1,
-    "score_breakdown": {
-      "base_cvss": 37.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Tag: dos",
-          "points": 3
-        },
-        {
-          "signal": "Pre-Auth Remote Execution",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
-    "tags": [
-      "dos",
-      "pre_auth",
-      "rce"
-    ],
-    "intel_score": 105.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30",
-      "dos+3",
-      "Pre-Auth Remote Execution (+25)"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-158945",
     "published": "2026-12-23T17:18:23.013",
     "last_modified": "2026-12-23T17:18:23.180",
@@ -4704,59 +4685,6 @@
       "recently modified (last 48h)",
       "rce+30",
       "path_traversal+15"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-144576",
-    "published": "2026-12-04T02:17:00.120",
-    "last_modified": "2026-12-22T23:18:23.740",
-    "cvss_v3": 7.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "PDM before 2.30.0 contains a code execution vulnerability that allows attackers to run commands by supplying a project-controlled interpreter path in .pdm-python or legacy .pdm.toml files. Attackers can publish a repository whose interpreter path points to a bundled script, which resolve_interpreter() executes when a user runs read-only commands like pdm list or pdm info.",
-    "references": [
-      "https://github.com/pdm-project/pdm/blob/2.29.8/src/pdm/models/python.py#L24-L32",
-      "https://github.com/pdm-project/pdm/blob/2.29.8/src/pdm/project/core.py#L264-L272",
-      "https://github.com/pdm-project/pdm/blob/2.29.8/src/pdm/project/core.py#L297-L311",
-      "https://github.com/pdm-project/pdm/blob/2.29.8/src/pdm/project/core.py#L342-L345",
-      "https://github.com/pdm-project/pdm/commit/6a4fc0d47233d659a324cd1135c7d58288ed9fd8",
-      "https://github.com/pdm-project/pdm/commit/a340882460d1f38a35a3cdf57ce279b90286e1ca",
-      "https://github.com/pdm-project/pdm/releases/tag/2.30.0",
-      "https://github.com/pdm-project/pdm/security/advisories/GHSA-5cwc-6mr9-96wr",
-      "https://github.com/pdm-project/pdm/security/advisories/GHSA-m5f8-qvqh-fw7v",
-      "https://www.vulncheck.com/advisories/pdm-through-2.29.8-code-execution-via-project-controlled-pdm-python-file"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": true,
-    "epss": 0.5,
-    "epss_percentile": 46.3,
-    "score_breakdown": {
-      "base_cvss": 39.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Verified Weaponized Exploit",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [
-      "rce",
-      "weaponized"
-    ],
-    "intel_score": 104.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30",
-      "Weaponized Exploit / Public PoC verified (+25)"
     ]
   },
   {
@@ -5018,6 +4946,50 @@
     "weaponized": false,
     "epss": 3.0,
     "epss_percentile": 88.0,
+    "score_breakdown": {
+      "base_cvss": 50.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: command_injection",
+          "points": 18
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+    "tags": [
+      "command_injection",
+      "pre_auth"
+    ],
+    "intel_score": 103.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "command_injection+18",
+      "Pre-Auth Remote Execution (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-158912",
+    "published": "2026-12-23T16:19:50.097",
+    "last_modified": "2026-12-24T05:19:01.397",
+    "cvss_v3": 10.0,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "A command injection vulnerability, MTLVULN-1631, has been identified in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab which, if successfully exploited, could allow an unauthenticated attacker to conduct a command injection attack due to insufficient parameter sanitization. A successful exploit of this vulnerability could allow an attacker to execute arbitrary commands within the context of the system.",
+    "references": [
+      "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0005"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 5.6,
+    "epss_percentile": 93.3,
     "score_breakdown": {
       "base_cvss": 50.0,
       "freshness": 10,
