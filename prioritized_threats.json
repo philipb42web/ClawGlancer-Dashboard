@@ -62,55 +62,64 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-138442",
-    "published": "2026-12-17T20:18:10.357",
-    "last_modified": "2026-12-23T05:19:46.783",
-    "cvss_v3": 10.0,
-    "severity": "CRITICAL",
+    "cve_id": "CVE-2026-159631",
+    "published": "2026-12-25T03:18:12.923",
+    "last_modified": "2026-12-25T03:18:12.923",
+    "cvss_v3": 7.8,
+    "severity": "HIGH",
     "affected": [],
-    "summary": "ServiceNow has remediated a sandbox escape security issue that was identified in the ServiceNow AI Platform. This issue could enable an unauthenticated user to bypass script sandbox restrictions and execute arbitrary code on the affected instance. \n \nServiceNow deployed an update to hosted instances, and provided the update to our partners and self-hosted customers. ServiceNow detected limited exploitation of this vulnerability prior to remediation, and customers identified as affected were notified directly. We recommend customers promptly apply appropriate updates or upgrade to a patched release if they have not already done so.",
+    "summary": "Robbyant lingbot-map from commit f9b3ae4 through commit 238d9d7 contains an insecure deserialization vulnerability that allows attackers to execute code via crafted checkpoint files. demo.py, demo_render/demo.py and benchmark/methods/lingbot_map.py call torch.load() with weights_only=False on the --model_path checkpoint, so a crafted pickle file runs code with the user's privileges.",
     "references": [
-      "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765",
-      "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-138442"
+      "https://github.com/Robbyant/lingbot-map/blob/238d9d73725a60b38de36b305494a8464f73dbb6/benchmark/methods/lingbot_map.py#L130",
+      "https://github.com/Robbyant/lingbot-map/blob/238d9d73725a60b38de36b305494a8464f73dbb6/demo.py#L152-L154",
+      "https://github.com/Robbyant/lingbot-map/blob/238d9d73725a60b38de36b305494a8464f73dbb6/demo_render/demo.py#L115-L117",
+      "https://github.com/Robbyant/lingbot-map/issues/22",
+      "https://www.aeon.fun/security/advisories/lingbot-map-unsafe-checkpoint-loading",
+      "https://www.vulncheck.com/advisories/robbyant-lingbot-map-through-commit-238d9d7-insecure-deserialization-via-torch-load"
     ],
     "source": "NVD",
-    "cisa_kev": true,
+    "cisa_kev": false,
     "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 3.1,
-    "epss_percentile": 88.6,
+    "pre_auth": false,
+    "weaponized": true,
+    "epss": 0.4,
+    "epss_percentile": 36.1,
     "score_breakdown": {
-      "base_cvss": 50.0,
+      "base_cvss": 39.0,
       "freshness": 10,
       "components": [
         {
-          "signal": "Tag: rce",
-          "points": 30
+          "signal": "Tag: ai_infrastructure",
+          "points": 35
         },
         {
-          "signal": "Pre-Auth Remote Execution",
+          "signal": "Tag: edge_perimeter",
+          "points": 35
+        },
+        {
+          "signal": "Tag: deserialization",
+          "points": 20
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
           "points": 25
-        },
-        {
-          "signal": "CISA KEV Active Exploit",
-          "points": 40
         }
       ]
     },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
     "tags": [
-      "cisa_kev",
-      "in_the_wild",
-      "pre_auth",
-      "rce"
+      "ai_infrastructure",
+      "deserialization",
+      "edge_perimeter",
+      "weaponized"
     ],
-    "intel_score": 155.0,
+    "intel_score": 164.0,
     "reasons": [
       "recently modified (last 48h)",
-      "rce+30",
-      "Pre-Auth Remote Execution (+25)",
-      "CISA KEV active exploitation (+40)"
+      "ai_infrastructure+35",
+      "edge_perimeter+35",
+      "deserialization+20",
+      "Weaponized Exploit / Public PoC verified (+25)"
     ]
   },
   {
@@ -301,68 +310,6 @@
       "poc+20",
       "Pre-Auth Remote Execution (+25)",
       "Weaponized Exploit / Public PoC verified (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-98432",
-    "published": "2026-10-15T13:17:13.987",
-    "last_modified": "2026-12-23T05:20:02.433",
-    "cvss_v3": 9.8,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nipv4: free inet_opt and ireq_opt after an RCU grace period\n\ntcp_v4_syn_recv_sock() transfers ownership of ireq->ireq_opt to the\nchild socket (newinet->inet_opt) without copying it.\n\nAnother cpu can concurrently process a retransmitted SYN for the same\nrequest socket, and send a SYNACK from tcp_check_req().\ntcp_v4_send_synack() and inet_csk_route_req() read ireq->ireq_opt\nunder rcu_read_lock() only, and ip_build_and_send_pkt() and\nip_options_build() then read opt->optlen twice.\n\nNote that the SYNACK timer itself is not an issue: it holds a\nreference on its request socket, and inet_csk_reqsk_queue_drop()\ncalls timer_delete_sync() before the child can be freed.\n\nSince commit 079096f103fa (\"tcp/dccp: install syn_recv requests\ninto ehash table\"), request sockets are processed without holding\nthe listener lock, so nothing prevents the child socket from being\nfreed while the SYNACK is still being built. TCP child sockets do\nnot have SOCK_RCU_FREE, and inet_sock_destruct() frees inet_opt\nwith a plain kfree(), leading to a use-after-free in\nip_options_build().\n\nA similar issue exists with request socket migration\n(net.ipv4.tcp_migrate_req=1, or a BPF_SK_REUSEPORT_SELECT_OR_MIGRATE\nprogram). reqsk_timer_handler() clones the request socket with\ninet_reqsk_clone(), so that the old request socket and its clone\nshare the same ireq_opt, then reqsk_migrate_reset() clears the\npointer in the old one. Another cpu holding a reference on the old\nrequest socket can still be using these options (sending a SYNACK,\nor creating a child in tcp_v4_syn_recv_sock()) when the clone is\nfreed, and tcp_v4_reqsk_destructor() also uses a plain kfree().\n\nReaders already use RCU, and other paths replacing inet_opt\n(do_ip_setsockopt(), cipso_v4_sock_setattr()...) already use\nkfree_rcu(). Use kfree_rcu() in inet_sock_destruct() and\ntcp_v4_reqsk_destructor() as well.\n\nIPv6 is not affected by the first issue, because tcp_v6_syn_recv_sock()\nduplicates the options. tcp_v6_reqsk_destructor() has the same\nmigration issue with ipv6_opt, which is only set by CALIPSO. This\nwill be addressed in a separate patch.",
-    "references": [
-      "https://git.kernel.org/stable/c/11a03ce3c4a62d84c10ccdfe47f8075006498568",
-      "https://git.kernel.org/stable/c/26d4c36d318cffbbd160884a0e4cec0da4da4936",
-      "https://git.kernel.org/stable/c/742f73df544e03744f2981c467d6542fe8172a2a",
-      "https://git.kernel.org/stable/c/89b5b1eb7d633c33832b7ff2c02e19a144705036",
-      "https://git.kernel.org/stable/c/95a8c8fa9f27dce64c40c41c062de7728bf34ab5",
-      "https://git.kernel.org/stable/c/a47406c769f72c070386985488f1c4d057df86b2",
-      "https://git.kernel.org/stable/c/b3b027ef0cd322bfa839b9aaf5b27551eea54cf6",
-      "https://git.kernel.org/stable/c/e3f33b0a1d89d738e2b913dab519226eaf76e15b",
-      "http://www.openwall.com/lists/oss-security/2026/10/30/1",
-      "http://www.openwall.com/lists/oss-security/2026/10/30/6",
-      "http://www.openwall.com/lists/oss-security/2026/10/31/5",
-      "http://www.openwall.com/lists/oss-security/2026/11/03/1",
-      "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0020",
-      "https://cert-portal.siemens.com/productcert/html/ssa-427637.html"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 85.1,
-    "epss_percentile": 99.7,
-    "score_breakdown": {
-      "base_cvss": 49.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: edge_perimeter",
-          "points": 35
-        },
-        {
-          "signal": "Pre-Auth Remote Execution",
-          "points": 25
-        },
-        {
-          "signal": "High EPSS (85.1%)",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [
-      "edge_perimeter",
-      "pre_auth"
-    ],
-    "intel_score": 144.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "edge_perimeter+35",
-      "Pre-Auth Remote Execution (+25)",
-      "High EPSS exploit prob 85.1% (+25)"
     ]
   },
   {
@@ -2030,6 +1977,61 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-159632",
+    "published": "2026-12-25T03:18:13.103",
+    "last_modified": "2026-12-25T03:18:13.103",
+    "cvss_v3": 7.4,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "@yawlabs/fetch-mcp 0.3.0 before 0.7.1 contains a server-side request forgery vulnerability in httpRequest() and sendHop() that skips validation for literal-IP redirect hops. Attackers using prompt injection can redirect fetches to loopback, private, or cloud metadata addresses, exposing instance credentials and internal HTTP services.",
+    "references": [
+      "https://github.com/YawLabs/fetch-mcp/blob/v0.7.0/src/http.ts#L286-L303",
+      "https://github.com/YawLabs/fetch-mcp/blob/v0.7.0/src/http.ts#L389-L445",
+      "https://github.com/YawLabs/fetch-mcp/commit/12363b49dd874f0feeb9716ae310e46ed2e1c5f6",
+      "https://github.com/YawLabs/fetch-mcp/releases/tag/v0.7.1",
+      "https://github.com/YawLabs/fetch-mcp/security/advisories/GHSA-5rr2-84x3-mw4g",
+      "https://www.vulncheck.com/advisories/yawlabs-fetch-mcp-0.3.0-before-0.7.1-ssrf-via-literal-ip-redirect-targets"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": true,
+    "epss": 0.5,
+    "epss_percentile": 42.6,
+    "score_breakdown": {
+      "base_cvss": 37.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: ai_infrastructure",
+          "points": 35
+        },
+        {
+          "signal": "Tag: ssrf",
+          "points": 18
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:N/A:N",
+    "tags": [
+      "ai_infrastructure",
+      "ssrf",
+      "weaponized"
+    ],
+    "intel_score": 125.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "ai_infrastructure+35",
+      "ssrf+18",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
     "cve_id": "CVE-2026-13123",
     "published": "2026-12-23T14:19:27.673",
     "last_modified": "2026-12-23T17:18:05.013",
@@ -2235,6 +2237,58 @@
       "recently modified (last 48h)",
       "auth_bypass+25",
       "Pre-Auth Remote Execution (+25)",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-159572",
+    "published": "2026-12-24T21:18:07.510",
+    "last_modified": "2026-12-24T21:18:07.510",
+    "cvss_v3": 8.5,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Argo CD 2.4.0 and later 2.x releases, 3.x before 3.3.16, 3.4.x before 3.4.11, 3.5.x before 3.5.5, and 3.6.0-rc1 and 3.6.0-rc2 contain a path traversal in tar extraction because entry paths are checked textually without resolving symlinks created by earlier entries. Authenticated users with Application view access, including role:readonly, can send archives with chained symlinks through the GetManifestsWithFiles API to write files outside the extraction directory, tampering with repo-server checkouts or replacing CMP sidecar plugin executables for code execution.",
+    "references": [
+      "https://github.com/argoproj/argo-cd/commit/484181673835e1edede6b8652bdd4fc4fd84a917",
+      "https://github.com/argoproj/argo-cd/security/advisories/GHSA-rq7v-q562-vwcq",
+      "https://www.vulncheck.com/advisories/argo-cd-2.4.0-before-3.3.16-3.4.0-before-3.4.11-3.5.0-before-3.5.5-and-3.6.0-rc1-before-3.6.0-rc3-path-traversal-via-symlinks-in-tar-extraction"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": true,
+    "epss": 0.6,
+    "epss_percentile": 49.4,
+    "score_breakdown": {
+      "base_cvss": 42.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: rce",
+          "points": 30
+        },
+        {
+          "signal": "Tag: path_traversal",
+          "points": 15
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:N/I:H/A:L",
+    "tags": [
+      "path_traversal",
+      "rce",
+      "weaponized"
+    ],
+    "intel_score": 122.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "rce+30",
+      "path_traversal+15",
       "Weaponized Exploit / Public PoC verified (+25)"
     ]
   },
@@ -2752,49 +2806,59 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-145459",
-    "published": "2026-12-21T21:18:02.827",
-    "last_modified": "2026-12-23T05:19:51.723",
-    "cvss_v3": 7.0,
-    "severity": "HIGH",
+    "cve_id": "CVE-2026-159640",
+    "published": "2026-12-25T03:18:14.733",
+    "last_modified": "2026-12-25T03:18:14.900",
+    "cvss_v3": 9.9,
+    "severity": "CRITICAL",
     "affected": [],
-    "summary": "The issue was addressed by restricting folders where SQLite databases are processed during backup. This issue is fixed in iOS 27.3.1 and iPadOS 27.3.1. Processing a maliciously crafted SQLite database may lead to arbitrary code execution. Apple is aware of a report that this issue may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions of iOS before iOS 27.3.",
+    "summary": "Dokploy 0.28.0 before 0.31.0 contains an OS command injection and path traversal vulnerability in generateApplyPatchesCommand() that allows authenticated users to inject shell commands via an unsanitized patch filePath. Attackers with service create permission can store a patch via patch.create or patch.saveFileAsPatch containing command substitution or ../ sequences to execute commands or modify files outside the code directory during deployment.",
     "references": [
-      "https://support.apple.com/en-us/150281",
-      "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-145459"
+      "https://github.com/Dokploy/dokploy/blob/v0.30.6/packages/server/src/db/schema/patch.ts#L56-L63",
+      "https://github.com/Dokploy/dokploy/blob/v0.30.6/packages/server/src/services/patch.ts#L136-L176",
+      "https://github.com/Dokploy/dokploy/commit/0c424ec35de5570cce692a25cd08dd3cab7dec29",
+      "https://github.com/Dokploy/dokploy/releases/tag/v0.31.0",
+      "https://github.com/Dokploy/dokploy/security/advisories/GHSA-6hx3-6r7f-pw6w",
+      "https://github.com/Dokploy/dokploy/security/advisories/GHSA-phrr-h3mm-9vp6",
+      "https://www.vulncheck.com/advisories/dokploy-0.28.0-before-0.31.0-os-command-injection-via-patch-filepath"
     ],
     "source": "NVD",
-    "cisa_kev": true,
+    "cisa_kev": false,
     "ransomware_campaign": false,
     "pre_auth": false,
-    "weaponized": false,
-    "epss": 1.8,
-    "epss_percentile": 80.2,
+    "weaponized": true,
+    "epss": 3.1,
+    "epss_percentile": 88.4,
     "score_breakdown": {
-      "base_cvss": 35.0,
+      "base_cvss": 49.5,
       "freshness": 10,
       "components": [
         {
-          "signal": "Tag: rce",
-          "points": 30
+          "signal": "Tag: command_injection",
+          "points": 18
         },
         {
-          "signal": "CISA KEV Active Exploit",
-          "points": 40
+          "signal": "Tag: path_traversal",
+          "points": 15
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
         }
       ]
     },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
     "tags": [
-      "cisa_kev",
-      "in_the_wild",
-      "rce"
+      "command_injection",
+      "path_traversal",
+      "weaponized"
     ],
-    "intel_score": 115.0,
+    "intel_score": 117.5,
     "reasons": [
       "recently modified (last 48h)",
-      "rce+30",
-      "CISA KEV active exploitation (+40)"
+      "command_injection+18",
+      "path_traversal+15",
+      "Weaponized Exploit / Public PoC verified (+25)"
     ]
   },
   {
@@ -3248,54 +3312,6 @@
       "recently modified (last 48h)",
       "rce+30",
       "Pre-Auth Remote Execution (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-158145",
-    "published": "2026-12-23T05:19:59.060",
-    "last_modified": "2026-12-23T05:19:59.387",
-    "cvss_v3": 9.9,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "A vulnerability was identified in Panabit Smart Application Gateway TANGr7p10. Affected by this vulnerability is an unknown functionality of the file admin/cgi-bin/system/ajax_terminal. The manipulation of the argument cmd leads to os command injection. Remote exploitation of the attack is possible. The exploit is publicly available and might be used. The vendor was contacted early about this disclosure but did not respond in any way.",
-    "references": [
-      "https://github.com/nenghun/IoT/blob/main/Panabit/WRITE/Panabit_ajax_terminal_runcmd_rce.md",
-      "https://vuldb.com/cve/CVE-2026-158145",
-      "https://vuldb.com/submit/1122157",
-      "https://vuldb.com/vuln/463926",
-      "https://vuldb.com/vuln/463926/cti"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 2.3,
-    "epss_percentile": 84.6,
-    "score_breakdown": {
-      "base_cvss": 49.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: edge_perimeter",
-          "points": 35
-        },
-        {
-          "signal": "Tag: command_injection",
-          "points": 18
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-    "tags": [
-      "command_injection",
-      "edge_perimeter"
-    ],
-    "intel_score": 112.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "edge_perimeter+35",
-      "command_injection+18"
     ]
   },
   {
@@ -4148,50 +4164,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-143896",
-    "published": "2026-12-22T17:18:46.663",
-    "last_modified": "2026-12-23T05:19:49.227",
-    "cvss_v3": 7.4,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Dell Secure Connect Gateway (SCG) 5.0 Application versions prior to 5.38.00.00 and Appliance versions prior to 5.38.00.14, contains an Improper Restriction of Excessive Authentication Attempts vulnerability. An unauthenticated attacker with remote access could potentially exploit this vulnerability, leading to Elevation of privileges.",
-    "references": [
-      "https://www.dell.com/support/kbdoc/en-in/000540868/dsa-2026-531-security-update-for-dell-secure-connect-gateway-application-and-appliance-multiple-vulnerabilities"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.6,
-    "epss_percentile": 52.6,
-    "score_breakdown": {
-      "base_cvss": 37.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: edge_perimeter",
-          "points": 35
-        },
-        {
-          "signal": "Pre-Auth Remote Execution",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
-    "tags": [
-      "edge_perimeter",
-      "pre_auth"
-    ],
-    "intel_score": 107.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "edge_perimeter+35",
-      "Pre-Auth Remote Execution (+25)"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-128882",
     "published": "2026-12-23T20:19:34.063",
     "last_modified": "2026-12-23T20:19:34.207",
@@ -4644,50 +4616,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-121278",
-    "published": "2026-12-22T18:19:26.053",
-    "last_modified": "2026-12-23T05:19:44.647",
-    "cvss_v3": 9.9,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "Adobe Experience Manager is affected by an Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability that could result in arbitrary code execution in the context of the current user. A low-privileged attacker could exploit this vulnerability to execute arbitrary code. Exploitation of this issue does not require user interaction. Scope is changed.",
-    "references": [
-      "https://www.adobe.com/trust/security/products/experience-manager/apsb26-199.html"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 1.5,
-    "epss_percentile": 75.9,
-    "score_breakdown": {
-      "base_cvss": 49.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Tag: path_traversal",
-          "points": 15
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-    "tags": [
-      "path_traversal",
-      "rce"
-    ],
-    "intel_score": 104.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30",
-      "path_traversal+15"
-    ]
-  },
-  {
     "cve_id": "CVE-2025-71499",
     "published": "2026-12-17T15:21:16.027",
     "last_modified": "2026-12-25T04:18:02.880",
@@ -4990,6 +4918,94 @@
     "weaponized": false,
     "epss": 5.6,
     "epss_percentile": 93.3,
+    "score_breakdown": {
+      "base_cvss": 50.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: command_injection",
+          "points": 18
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+    "tags": [
+      "command_injection",
+      "pre_auth"
+    ],
+    "intel_score": 103.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "command_injection+18",
+      "Pre-Auth Remote Execution (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-158921",
+    "published": "2026-12-23T16:19:50.277",
+    "last_modified": "2026-12-24T05:19:01.640",
+    "cvss_v3": 10.0,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "A command injection vulnerability, MTLVULN-1666, has been identified in the Feedback Module of the MiCollab Client Service component of Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) which, if successfully exploited, could allow an unauthenticated attacker to conduct a command injection attack due to insufficient parameter sanitization. A successful exploit of this vulnerability could allow an attacker to execute arbitrary commands within the context of the system.",
+    "references": [
+      "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0005"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 5.7,
+    "epss_percentile": 93.4,
+    "score_breakdown": {
+      "base_cvss": 50.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: command_injection",
+          "points": 18
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+    "tags": [
+      "command_injection",
+      "pre_auth"
+    ],
+    "intel_score": 103.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "command_injection+18",
+      "Pre-Auth Remote Execution (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-158923",
+    "published": "2026-12-23T16:19:50.450",
+    "last_modified": "2026-12-24T05:19:01.820",
+    "cvss_v3": 10.0,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "A command injection vulnerability, MTLVULN-1667, has been identified in the MiCollab Client Service component of Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) which, if successfully exploited, could allow an unauthenticated attacker to conduct a command injection attack due to improper certificate validation. A successful exploit of this vulnerability could allow an attacker to execute arbitrary commands within the context of the system.",
+    "references": [
+      "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0005"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 3.3,
+    "epss_percentile": 89.4,
     "score_breakdown": {
       "base_cvss": 50.0,
       "freshness": 10,

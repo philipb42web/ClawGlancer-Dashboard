@@ -62,55 +62,64 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-138442",
-    "published": "2026-12-17T20:18:10.357",
-    "last_modified": "2026-12-23T05:19:46.783",
-    "cvss_v3": 10.0,
-    "severity": "CRITICAL",
+    "cve_id": "CVE-2026-159631",
+    "published": "2026-12-25T03:18:12.923",
+    "last_modified": "2026-12-25T03:18:12.923",
+    "cvss_v3": 7.8,
+    "severity": "HIGH",
     "affected": [],
-    "summary": "ServiceNow has remediated a sandbox escape security issue that was identified in the ServiceNow AI Platform. This issue could enable an unauthenticated user to bypass script sandbox restrictions and execute arbitrary code on the affected instance. \n \nServiceNow deployed an update to hosted instances, and provided the update to our partners and self-hosted customers. ServiceNow detected limited exploitation of this vulnerability prior to remediation, and customers identified as affected were notified directly. We recommend customers promptly apply appropriate updates or upgrade to a patched release if they have not already done so.",
+    "summary": "Robbyant lingbot-map from commit f9b3ae4 through commit 238d9d7 contains an insecure deserialization vulnerability that allows attackers to execute code via crafted checkpoint files. demo.py, demo_render/demo.py and benchmark/methods/lingbot_map.py call torch.load() with weights_only=False on the --model_path checkpoint, so a crafted pickle file runs code with the user's privileges.",
     "references": [
-      "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765",
-      "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-138442"
+      "https://github.com/Robbyant/lingbot-map/blob/238d9d73725a60b38de36b305494a8464f73dbb6/benchmark/methods/lingbot_map.py#L130",
+      "https://github.com/Robbyant/lingbot-map/blob/238d9d73725a60b38de36b305494a8464f73dbb6/demo.py#L152-L154",
+      "https://github.com/Robbyant/lingbot-map/blob/238d9d73725a60b38de36b305494a8464f73dbb6/demo_render/demo.py#L115-L117",
+      "https://github.com/Robbyant/lingbot-map/issues/22",
+      "https://www.aeon.fun/security/advisories/lingbot-map-unsafe-checkpoint-loading",
+      "https://www.vulncheck.com/advisories/robbyant-lingbot-map-through-commit-238d9d7-insecure-deserialization-via-torch-load"
     ],
     "source": "NVD",
-    "cisa_kev": true,
+    "cisa_kev": false,
     "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 3.1,
-    "epss_percentile": 88.6,
+    "pre_auth": false,
+    "weaponized": true,
+    "epss": 0.4,
+    "epss_percentile": 36.1,
     "score_breakdown": {
-      "base_cvss": 50.0,
+      "base_cvss": 39.0,
       "freshness": 10,
       "components": [
         {
-          "signal": "Tag: rce",
-          "points": 30
+          "signal": "Tag: ai_infrastructure",
+          "points": 35
         },
         {
-          "signal": "Pre-Auth Remote Execution",
+          "signal": "Tag: edge_perimeter",
+          "points": 35
+        },
+        {
+          "signal": "Tag: deserialization",
+          "points": 20
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
           "points": 25
-        },
-        {
-          "signal": "CISA KEV Active Exploit",
-          "points": 40
         }
       ]
     },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
     "tags": [
-      "cisa_kev",
-      "in_the_wild",
-      "pre_auth",
-      "rce"
+      "ai_infrastructure",
+      "deserialization",
+      "edge_perimeter",
+      "weaponized"
     ],
-    "intel_score": 155.0,
+    "intel_score": 164.0,
     "reasons": [
       "recently modified (last 48h)",
-      "rce+30",
-      "Pre-Auth Remote Execution (+25)",
-      "CISA KEV active exploitation (+40)"
+      "ai_infrastructure+35",
+      "edge_perimeter+35",
+      "deserialization+20",
+      "Weaponized Exploit / Public PoC verified (+25)"
     ]
   },
   {
@@ -301,68 +310,6 @@
       "poc+20",
       "Pre-Auth Remote Execution (+25)",
       "Weaponized Exploit / Public PoC verified (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-98432",
-    "published": "2026-10-15T13:17:13.987",
-    "last_modified": "2026-12-23T05:20:02.433",
-    "cvss_v3": 9.8,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nipv4: free inet_opt and ireq_opt after an RCU grace period\n\ntcp_v4_syn_recv_sock() transfers ownership of ireq->ireq_opt to the\nchild socket (newinet->inet_opt) without copying it.\n\nAnother cpu can concurrently process a retransmitted SYN for the same\nrequest socket, and send a SYNACK from tcp_check_req().\ntcp_v4_send_synack() and inet_csk_route_req() read ireq->ireq_opt\nunder rcu_read_lock() only, and ip_build_and_send_pkt() and\nip_options_build() then read opt->optlen twice.\n\nNote that the SYNACK timer itself is not an issue: it holds a\nreference on its request socket, and inet_csk_reqsk_queue_drop()\ncalls timer_delete_sync() before the child can be freed.\n\nSince commit 079096f103fa (\"tcp/dccp: install syn_recv requests\ninto ehash table\"), request sockets are processed without holding\nthe listener lock, so nothing prevents the child socket from being\nfreed while the SYNACK is still being built. TCP child sockets do\nnot have SOCK_RCU_FREE, and inet_sock_destruct() frees inet_opt\nwith a plain kfree(), leading to a use-after-free in\nip_options_build().\n\nA similar issue exists with request socket migration\n(net.ipv4.tcp_migrate_req=1, or a BPF_SK_REUSEPORT_SELECT_OR_MIGRATE\nprogram). reqsk_timer_handler() clones the request socket with\ninet_reqsk_clone(), so that the old request socket and its clone\nshare the same ireq_opt, then reqsk_migrate_reset() clears the\npointer in the old one. Another cpu holding a reference on the old\nrequest socket can still be using these options (sending a SYNACK,\nor creating a child in tcp_v4_syn_recv_sock()) when the clone is\nfreed, and tcp_v4_reqsk_destructor() also uses a plain kfree().\n\nReaders already use RCU, and other paths replacing inet_opt\n(do_ip_setsockopt(), cipso_v4_sock_setattr()...) already use\nkfree_rcu(). Use kfree_rcu() in inet_sock_destruct() and\ntcp_v4_reqsk_destructor() as well.\n\nIPv6 is not affected by the first issue, because tcp_v6_syn_recv_sock()\nduplicates the options. tcp_v6_reqsk_destructor() has the same\nmigration issue with ipv6_opt, which is only set by CALIPSO. This\nwill be addressed in a separate patch.",
-    "references": [
-      "https://git.kernel.org/stable/c/11a03ce3c4a62d84c10ccdfe47f8075006498568",
-      "https://git.kernel.org/stable/c/26d4c36d318cffbbd160884a0e4cec0da4da4936",
-      "https://git.kernel.org/stable/c/742f73df544e03744f2981c467d6542fe8172a2a",
-      "https://git.kernel.org/stable/c/89b5b1eb7d633c33832b7ff2c02e19a144705036",
-      "https://git.kernel.org/stable/c/95a8c8fa9f27dce64c40c41c062de7728bf34ab5",
-      "https://git.kernel.org/stable/c/a47406c769f72c070386985488f1c4d057df86b2",
-      "https://git.kernel.org/stable/c/b3b027ef0cd322bfa839b9aaf5b27551eea54cf6",
-      "https://git.kernel.org/stable/c/e3f33b0a1d89d738e2b913dab519226eaf76e15b",
-      "http://www.openwall.com/lists/oss-security/2026/10/30/1",
-      "http://www.openwall.com/lists/oss-security/2026/10/30/6",
-      "http://www.openwall.com/lists/oss-security/2026/10/31/5",
-      "http://www.openwall.com/lists/oss-security/2026/11/03/1",
-      "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0020",
-      "https://cert-portal.siemens.com/productcert/html/ssa-427637.html"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 85.1,
-    "epss_percentile": 99.7,
-    "score_breakdown": {
-      "base_cvss": 49.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: edge_perimeter",
-          "points": 35
-        },
-        {
-          "signal": "Pre-Auth Remote Execution",
-          "points": 25
-        },
-        {
-          "signal": "High EPSS (85.1%)",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [
-      "edge_perimeter",
-      "pre_auth"
-    ],
-    "intel_score": 144.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "edge_perimeter+35",
-      "Pre-Auth Remote Execution (+25)",
-      "High EPSS exploit prob 85.1% (+25)"
     ]
   },
   {
@@ -2030,6 +1977,61 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-159632",
+    "published": "2026-12-25T03:18:13.103",
+    "last_modified": "2026-12-25T03:18:13.103",
+    "cvss_v3": 7.4,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "@yawlabs/fetch-mcp 0.3.0 before 0.7.1 contains a server-side request forgery vulnerability in httpRequest() and sendHop() that skips validation for literal-IP redirect hops. Attackers using prompt injection can redirect fetches to loopback, private, or cloud metadata addresses, exposing instance credentials and internal HTTP services.",
+    "references": [
+      "https://github.com/YawLabs/fetch-mcp/blob/v0.7.0/src/http.ts#L286-L303",
+      "https://github.com/YawLabs/fetch-mcp/blob/v0.7.0/src/http.ts#L389-L445",
+      "https://github.com/YawLabs/fetch-mcp/commit/12363b49dd874f0feeb9716ae310e46ed2e1c5f6",
+      "https://github.com/YawLabs/fetch-mcp/releases/tag/v0.7.1",
+      "https://github.com/YawLabs/fetch-mcp/security/advisories/GHSA-5rr2-84x3-mw4g",
+      "https://www.vulncheck.com/advisories/yawlabs-fetch-mcp-0.3.0-before-0.7.1-ssrf-via-literal-ip-redirect-targets"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": true,
+    "epss": 0.5,
+    "epss_percentile": 42.6,
+    "score_breakdown": {
+      "base_cvss": 37.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: ai_infrastructure",
+          "points": 35
+        },
+        {
+          "signal": "Tag: ssrf",
+          "points": 18
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:N/A:N",
+    "tags": [
+      "ai_infrastructure",
+      "ssrf",
+      "weaponized"
+    ],
+    "intel_score": 125.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "ai_infrastructure+35",
+      "ssrf+18",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
     "cve_id": "CVE-2026-13123",
     "published": "2026-12-23T14:19:27.673",
     "last_modified": "2026-12-23T17:18:05.013",
@@ -2235,6 +2237,58 @@
       "recently modified (last 48h)",
       "auth_bypass+25",
       "Pre-Auth Remote Execution (+25)",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-159572",
+    "published": "2026-12-24T21:18:07.510",
+    "last_modified": "2026-12-24T21:18:07.510",
+    "cvss_v3": 8.5,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Argo CD 2.4.0 and later 2.x releases, 3.x before 3.3.16, 3.4.x before 3.4.11, 3.5.x before 3.5.5, and 3.6.0-rc1 and 3.6.0-rc2 contain a path traversal in tar extraction because entry paths are checked textually without resolving symlinks created by earlier entries. Authenticated users with Application view access, including role:readonly, can send archives with chained symlinks through the GetManifestsWithFiles API to write files outside the extraction directory, tampering with repo-server checkouts or replacing CMP sidecar plugin executables for code execution.",
+    "references": [
+      "https://github.com/argoproj/argo-cd/commit/484181673835e1edede6b8652bdd4fc4fd84a917",
+      "https://github.com/argoproj/argo-cd/security/advisories/GHSA-rq7v-q562-vwcq",
+      "https://www.vulncheck.com/advisories/argo-cd-2.4.0-before-3.3.16-3.4.0-before-3.4.11-3.5.0-before-3.5.5-and-3.6.0-rc1-before-3.6.0-rc3-path-traversal-via-symlinks-in-tar-extraction"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": true,
+    "epss": 0.6,
+    "epss_percentile": 49.4,
+    "score_breakdown": {
+      "base_cvss": 42.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: rce",
+          "points": 30
+        },
+        {
+          "signal": "Tag: path_traversal",
+          "points": 15
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:N/I:H/A:L",
+    "tags": [
+      "path_traversal",
+      "rce",
+      "weaponized"
+    ],
+    "intel_score": 122.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "rce+30",
+      "path_traversal+15",
       "Weaponized Exploit / Public PoC verified (+25)"
     ]
   },
@@ -2752,49 +2806,59 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-145459",
-    "published": "2026-12-21T21:18:02.827",
-    "last_modified": "2026-12-23T05:19:51.723",
-    "cvss_v3": 7.0,
-    "severity": "HIGH",
+    "cve_id": "CVE-2026-159640",
+    "published": "2026-12-25T03:18:14.733",
+    "last_modified": "2026-12-25T03:18:14.900",
+    "cvss_v3": 9.9,
+    "severity": "CRITICAL",
     "affected": [],
-    "summary": "The issue was addressed by restricting folders where SQLite databases are processed during backup. This issue is fixed in iOS 27.3.1 and iPadOS 27.3.1. Processing a maliciously crafted SQLite database may lead to arbitrary code execution. Apple is aware of a report that this issue may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions of iOS before iOS 27.3.",
+    "summary": "Dokploy 0.28.0 before 0.31.0 contains an OS command injection and path traversal vulnerability in generateApplyPatchesCommand() that allows authenticated users to inject shell commands via an unsanitized patch filePath. Attackers with service create permission can store a patch via patch.create or patch.saveFileAsPatch containing command substitution or ../ sequences to execute commands or modify files outside the code directory during deployment.",
     "references": [
-      "https://support.apple.com/en-us/150281",
-      "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-145459"
+      "https://github.com/Dokploy/dokploy/blob/v0.30.6/packages/server/src/db/schema/patch.ts#L56-L63",
+      "https://github.com/Dokploy/dokploy/blob/v0.30.6/packages/server/src/services/patch.ts#L136-L176",
+      "https://github.com/Dokploy/dokploy/commit/0c424ec35de5570cce692a25cd08dd3cab7dec29",
+      "https://github.com/Dokploy/dokploy/releases/tag/v0.31.0",
+      "https://github.com/Dokploy/dokploy/security/advisories/GHSA-6hx3-6r7f-pw6w",
+      "https://github.com/Dokploy/dokploy/security/advisories/GHSA-phrr-h3mm-9vp6",
+      "https://www.vulncheck.com/advisories/dokploy-0.28.0-before-0.31.0-os-command-injection-via-patch-filepath"
     ],
     "source": "NVD",
-    "cisa_kev": true,
+    "cisa_kev": false,
     "ransomware_campaign": false,
     "pre_auth": false,
-    "weaponized": false,
-    "epss": 1.8,
-    "epss_percentile": 80.2,
+    "weaponized": true,
+    "epss": 3.1,
+    "epss_percentile": 88.4,
     "score_breakdown": {
-      "base_cvss": 35.0,
+      "base_cvss": 49.5,
       "freshness": 10,
       "components": [
         {
-          "signal": "Tag: rce",
-          "points": 30
+          "signal": "Tag: command_injection",
+          "points": 18
         },
         {
-          "signal": "CISA KEV Active Exploit",
-          "points": 40
+          "signal": "Tag: path_traversal",
+          "points": 15
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
         }
       ]
     },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
     "tags": [
-      "cisa_kev",
-      "in_the_wild",
-      "rce"
+      "command_injection",
+      "path_traversal",
+      "weaponized"
     ],
-    "intel_score": 115.0,
+    "intel_score": 117.5,
     "reasons": [
       "recently modified (last 48h)",
-      "rce+30",
-      "CISA KEV active exploitation (+40)"
+      "command_injection+18",
+      "path_traversal+15",
+      "Weaponized Exploit / Public PoC verified (+25)"
     ]
   },
   {
@@ -3248,54 +3312,6 @@
       "recently modified (last 48h)",
       "rce+30",
       "Pre-Auth Remote Execution (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-158145",
-    "published": "2026-12-23T05:19:59.060",
-    "last_modified": "2026-12-23T05:19:59.387",
-    "cvss_v3": 9.9,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "A vulnerability was identified in Panabit Smart Application Gateway TANGr7p10. Affected by this vulnerability is an unknown functionality of the file admin/cgi-bin/system/ajax_terminal. The manipulation of the argument cmd leads to os command injection. Remote exploitation of the attack is possible. The exploit is publicly available and might be used. The vendor was contacted early about this disclosure but did not respond in any way.",
-    "references": [
-      "https://github.com/nenghun/IoT/blob/main/Panabit/WRITE/Panabit_ajax_terminal_runcmd_rce.md",
-      "https://vuldb.com/cve/CVE-2026-158145",
-      "https://vuldb.com/submit/1122157",
-      "https://vuldb.com/vuln/463926",
-      "https://vuldb.com/vuln/463926/cti"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 2.3,
-    "epss_percentile": 84.6,
-    "score_breakdown": {
-      "base_cvss": 49.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: edge_perimeter",
-          "points": 35
-        },
-        {
-          "signal": "Tag: command_injection",
-          "points": 18
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-    "tags": [
-      "command_injection",
-      "edge_perimeter"
-    ],
-    "intel_score": 112.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "edge_perimeter+35",
-      "command_injection+18"
     ]
   },
   {
@@ -4148,50 +4164,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-143896",
-    "published": "2026-12-22T17:18:46.663",
-    "last_modified": "2026-12-23T05:19:49.227",
-    "cvss_v3": 7.4,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Dell Secure Connect Gateway (SCG) 5.0 Application versions prior to 5.38.00.00 and Appliance versions prior to 5.38.00.14, contains an Improper Restriction of Excessive Authentication Attempts vulnerability. An unauthenticated attacker with remote access could potentially exploit this vulnerability, leading to Elevation of privileges.",
-    "references": [
-      "https://www.dell.com/support/kbdoc/en-in/000540868/dsa-2026-531-security-update-for-dell-secure-connect-gateway-application-and-appliance-multiple-vulnerabilities"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.6,
-    "epss_percentile": 52.6,
-    "score_breakdown": {
-      "base_cvss": 37.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: edge_perimeter",
-          "points": 35
-        },
-        {
-          "signal": "Pre-Auth Remote Execution",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
-    "tags": [
-      "edge_perimeter",
-      "pre_auth"
-    ],
-    "intel_score": 107.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "edge_perimeter+35",
-      "Pre-Auth Remote Execution (+25)"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-128882",
     "published": "2026-12-23T20:19:34.063",
     "last_modified": "2026-12-23T20:19:34.207",
@@ -4641,50 +4613,6 @@
       "recently modified (last 48h)",
       "rce+30",
       "Pre-Auth Remote Execution (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-121278",
-    "published": "2026-12-22T18:19:26.053",
-    "last_modified": "2026-12-23T05:19:44.647",
-    "cvss_v3": 9.9,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "Adobe Experience Manager is affected by an Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability that could result in arbitrary code execution in the context of the current user. A low-privileged attacker could exploit this vulnerability to execute arbitrary code. Exploitation of this issue does not require user interaction. Scope is changed.",
-    "references": [
-      "https://www.adobe.com/trust/security/products/experience-manager/apsb26-199.html"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 1.5,
-    "epss_percentile": 75.9,
-    "score_breakdown": {
-      "base_cvss": 49.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Tag: path_traversal",
-          "points": 15
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-    "tags": [
-      "path_traversal",
-      "rce"
-    ],
-    "intel_score": 104.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30",
-      "path_traversal+15"
     ]
   },
   {
@@ -6157,6 +6085,54 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-159635",
+    "published": "2026-12-25T03:18:13.677",
+    "last_modified": "2026-12-25T03:18:13.677",
+    "cvss_v3": 8.8,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "PGYER CodeFever before commit 2c86ec4 contains an OS command injection vulnerability in GitCommand::showTagCommit() that allows authenticated users with push permission to execute commands via unquoted tag names. Attackers can push a tag containing shell metacharacters and request the tagList API to run commands with the CodeFever application process privileges.",
+    "references": [
+      "https://github.com/PGYER/codefever/blob/8002c4a63428b9af3fd75fde3a0f30b46089d932/application/libraries/service/Git/Command.php#L34-L50",
+      "https://github.com/PGYER/codefever/blob/8002c4a63428b9af3fd75fde3a0f30b46089d932/application/models/repository_model.php#L1774-L1804",
+      "https://github.com/PGYER/codefever/commit/4afeffddf7bf11612380ad560f349f5c5aa5e9ea",
+      "https://github.com/PGYER/codefever/pull/232",
+      "https://www.vulncheck.com/advisories/pgyer-codefever-before-commit-2c86ec4-os-command-injection-via-pushed-tag-name"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": true,
+    "epss": 2.8,
+    "epss_percentile": 87.3,
+    "score_breakdown": {
+      "base_cvss": 44.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: command_injection",
+          "points": 18
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [
+      "command_injection",
+      "weaponized"
+    ],
+    "intel_score": 97.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "command_injection+18",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
     "cve_id": "CVE-2026-32857",
     "published": "2026-03-26T18:16:28.953",
     "last_modified": "2026-12-25T13:18:12.080",
@@ -6578,6 +6554,147 @@
       "recently modified (last 48h)",
       "rce+30",
       "deserialization+20"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-159576",
+    "published": "2026-12-24T21:18:08.280",
+    "last_modified": "2026-12-24T21:18:08.280",
+    "cvss_v3": 7.1,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Argo CD 2.8.0 before 3.4.15, 3.5.x before 3.5.9, and 3.6.x before 3.6.3 contains an authorization bypass because the API server's ApplicationSet delete endpoint skips the allowed-namespace check that the other ApplicationSet endpoints enforce. Authenticated users with applicationsets delete RBAC for a project can delete ApplicationSets in namespaces the instance should not manage, such as those owned by another Argo CD instance, cascading deletion of generated Applications and their deployed resources.",
+    "references": [
+      "https://github.com/argoproj/argo-cd/security/advisories/GHSA-rvmf-gjc9-wjgq",
+      "https://www.vulncheck.com/advisories/argo-cd-2.8.0-before-3.4.15-3.5.0-before-3.5.9-and-3.6.0-before-3.6.3-applicationset-delete-api-namespace-restriction-bypass"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": true,
+    "epss": 0.3,
+    "epss_percentile": 25.8,
+    "score_breakdown": {
+      "base_cvss": 35.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: auth_bypass",
+          "points": 25
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:N/I:L/A:H",
+    "tags": [
+      "auth_bypass",
+      "weaponized"
+    ],
+    "intel_score": 95.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "auth_bypass+25",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-159629",
+    "published": "2026-12-25T03:18:12.523",
+    "last_modified": "2026-12-25T03:18:12.523",
+    "cvss_v3": 9.1,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "The ccsds CFDP module 0.4.0 through 1.0.8 contains a path traversal vulnerability in FilesystemBasedFilestore.constructTarget() that allows unauthenticated remote CFDP entities to escape the filestore root. Attackers can send Metadata PDUs or filestore requests with '../' or '..\\' file names to create, overwrite, rename, or delete files outside the configured root directory.",
+    "references": [
+      "https://github.com/dariol83/ccsds/blob/v1.0.8/eu.dariolucia.ccsds.cfdp/src/main/java/eu/dariolucia/ccsds/cfdp/entity/internal/IncomingCfdpTransaction.java#L1319-L1320",
+      "https://github.com/dariol83/ccsds/blob/v1.0.8/eu.dariolucia.ccsds.cfdp/src/main/java/eu/dariolucia/ccsds/cfdp/filestore/impl/FilesystemBasedFilestore.java#L296-L303",
+      "https://github.com/dariol83/ccsds/commit/e88167191707724b2a59c9fdf41d12734d2a1324",
+      "https://www.vulncheck.com/advisories/ccsds-cfdp-module-0.4.0-through-1.0.8-path-traversal-via-filesystembasedfilestore-constructtarget"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": true,
+    "epss": 0.7,
+    "epss_percentile": 53.4,
+    "score_breakdown": {
+      "base_cvss": 45.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: path_traversal",
+          "points": 15
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H",
+    "tags": [
+      "path_traversal",
+      "weaponized"
+    ],
+    "intel_score": 95.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "path_traversal+15",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-159646",
+    "published": "2026-12-25T03:18:15.917",
+    "last_modified": "2026-12-25T03:18:16.083",
+    "cvss_v3": 7.1,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Huginn before 2026.12.25 contains an authorization bypass vulnerability in LiquidInterpolatable#valid? that treats Agents as valid when a Liquid error interrupts ownership validation. Authenticated users can trigger a Liquid error in callbacks like PushbulletAgent#create_device to link other users' Agents or Scenarios, reading their events and controlling their Agents.",
+    "references": [
+      "https://github.com/huginn/huginn/blob/v2026.12.21/app/concerns/liquid_interpolatable.rb#L6-L10",
+      "https://github.com/huginn/huginn/blob/v2026.12.21/app/models/agents/pushbullet_agent.rb#L9",
+      "https://github.com/huginn/huginn/commit/f7d45c714366dfe7524d4a9ace21b329b702e31c",
+      "https://github.com/huginn/huginn/releases/tag/v2026.12.25",
+      "https://github.com/huginn/huginn/security/advisories/GHSA-9x8w-m65m-wjr7",
+      "https://www.vulncheck.com/advisories/huginn-before-2026.12.25-agent-ownership-check-bypass-via-liquid-error"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": true,
+    "epss": 0.4,
+    "epss_percentile": 36.4,
+    "score_breakdown": {
+      "base_cvss": 35.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: auth_bypass",
+          "points": 25
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N",
+    "tags": [
+      "auth_bypass",
+      "weaponized"
+    ],
+    "intel_score": 95.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "auth_bypass+25",
+      "Weaponized Exploit / Public PoC verified (+25)"
     ]
   },
   {
@@ -7349,44 +7466,6 @@
     "weaponized": false,
     "epss": 0.7,
     "epss_percentile": 55.5,
-    "score_breakdown": {
-      "base_cvss": 49.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-    "tags": [
-      "rce"
-    ],
-    "intel_score": 89.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-119015",
-    "published": "2026-12-22T19:18:07.930",
-    "last_modified": "2026-12-23T05:19:43.623",
-    "cvss_v3": 9.9,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "Adobe Experience Manager Forms is affected by an Improper Control of Generation of Code ('Code Injection') vulnerability that could result in arbitrary code execution in the context of the current user. A low-privileged attacker could exploit this vulnerability to execute arbitrary code. Exploitation of this issue does not require user interaction. Scope is changed.",
-    "references": [
-      "https://www.adobe.com/trust/security/products/aem-forms/apsb26-240.html"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 1.1,
-    "epss_percentile": 68.5,
     "score_breakdown": {
       "base_cvss": 49.5,
       "freshness": 10,
@@ -8313,44 +8392,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-138779",
-    "published": "2026-12-22T15:18:23.940",
-    "last_modified": "2026-12-23T05:19:47.187",
-    "cvss_v3": 8.4,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Dell Secure Connect Gateway Virtual Edition prior to 5.38.00.14, contains a Stack-based Buffer Overflow vulnerability in mod MFT service. A low privileged local attacker could potentially exploit this vulnerability, leading to Command execution and Remote execution.",
-    "references": [
-      "https://www.dell.com/support/kbdoc/en-in/000540846/dsa-2026-530-security-update-for-dell-secure-connect-gateway-virtual-edition-multiple-vulnerabilities"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.4,
-    "epss_percentile": 36.9,
-    "score_breakdown": {
-      "base_cvss": 42.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: edge_perimeter",
-          "points": 35
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [
-      "edge_perimeter"
-    ],
-    "intel_score": 87.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "edge_perimeter+35"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-158891",
     "published": "2026-12-23T15:18:57.010",
     "last_modified": "2026-12-23T15:31:57.433",
@@ -8532,6 +8573,51 @@
     "weaponized": true,
     "epss": 0.8,
     "epss_percentile": 56.9,
+    "score_breakdown": {
+      "base_cvss": 43.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: xss",
+          "points": 8
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:N",
+    "tags": [
+      "weaponized",
+      "xss"
+    ],
+    "intel_score": 86.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "xss+8",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-159568",
+    "published": "2026-12-24T21:18:06.773",
+    "last_modified": "2026-12-24T21:18:06.773",
+    "cvss_v3": 8.7,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Argo CD from 1.2.0 before 3.4.19, 3.5.x before 3.5.13, and 3.6.x before 3.6.7 contains a stored cross-site scripting vulnerability in the unauthenticated /api/badge endpoint, which inserts Application health status, sync status, and revision fields into the badge SVG without escaping. A user permitted to create Applications can plant script markup in these fields that executes on the Argo CD origin with the session of any logged-in user who opens the badge URL.",
+    "references": [
+      "https://github.com/argoproj/argo-cd/security/advisories/GHSA-88wr-8qw5-5gwv",
+      "https://www.vulncheck.com/advisories/argo-cd-1.2.0-before-3.4.19-3.5.0-before-3.5.13-and-3.6.0-before-3.6.7-stored-xss-via-api-badge"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": true,
+    "epss": 0.4,
+    "epss_percentile": 32.2,
     "score_breakdown": {
       "base_cvss": 43.5,
       "freshness": 10,
@@ -8858,50 +8944,6 @@
     "reasons": [
       "recently modified (last 48h)",
       "Weaponized Exploit / Public PoC verified (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-66086",
-    "published": "2026-10-12T02:16:57.600",
-    "last_modified": "2026-12-23T05:20:00.173",
-    "cvss_v3": 8.3,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "In the modem OTA stack, there is a possible stack-based buffer overflow due to improper validation of scheduling information in SIB1 messages. This could lead to remote code execution or denial of service with no additional execution privileges needed.",
-    "references": [
-      "https://www.unisoc.com/en/support/product-security-bulletin/2109454821805424641"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.4,
-    "epss_percentile": 34.5,
-    "score_breakdown": {
-      "base_cvss": 41.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Tag: dos",
-          "points": 3
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:L",
-    "tags": [
-      "dos",
-      "rce"
-    ],
-    "intel_score": 84.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30",
-      "dos+3"
     ]
   },
   {
@@ -9303,44 +9345,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-144297",
-    "published": "2026-12-22T17:18:47.650",
-    "last_modified": "2026-12-23T05:19:50.297",
-    "cvss_v3": 8.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "CWE-470: Use of Externally-Controlled Input to Select Classes or Code ('Unsafe Reflection') in Progress Sitefinity versions 4.0 and later prior to 14.4, 14.4.x through 14.4.8154, 15.0.x through 15.0.8236, 15.1.x through 15.1.8337, 15.2.x through 15.2.8444, 15.3.x through 15.3.8533, and 15.4.x through 15.4.8643 allows a remote authenticated attacker with low privileges to execute arbitrary code on the server, resulting in full compromise of confidentiality, integrity, and availability of affected installations.",
-    "references": [
-      "https://community.progress.com/s/article/Sitefinity-Critical-Security-Advisory-for-Addressing-Security-Vulnerabilities-December-2026"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 1.0,
-    "epss_percentile": 65.4,
-    "score_breakdown": {
-      "base_cvss": 44.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [
-      "rce"
-    ],
-    "intel_score": 84.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-104482",
     "published": "2026-12-23T04:17:50.007",
     "last_modified": "2026-12-23T18:19:15.377",
@@ -9559,124 +9563,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-146285",
-    "published": "2026-12-22T14:19:34.820",
-    "last_modified": "2026-12-23T06:18:11.060",
-    "cvss_v3": 7.5,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: reclaim forward memory after coalescing skbs\n\nIf MPTCP sockets receive many small segments whose data stays queued,\nTCP can stall on the whole host, and an MPTCP server can be OOM killed\nin its memory cgroup, although almost no memory is in use.\n\nWhen the MPTCP socket (msk) takes over an skb from a subflow,\nmptcp_borrow_fwdmem() adds skb->truesize to the sk_forward_alloc of the\nmsk, and the subflow reserves new memory for the next skb. Both\nsk_forward_alloc and sk_rmem_alloc count against tcp_mem and the memory\ncgroup, but only sk_rmem_alloc has a limit, sk_rcvbuf, so what queueing\nthe skb does not move to sk_rmem_alloc has to be released. But\nmptcp_try_coalesce() moves only the increase in truesize of the skb that\nreceives the data, and skb_condense() in mptcp_data_queue_ofo() can\nlower skb->truesize, so the rest piles up in sk_forward_alloc.\n\nThe fix used here is to return every whole page of sk_forward_alloc with\nsk_mem_reclaim(), in mptcp_try_coalesce() once the merged skb is freed,\nand in mptcp_data_queue_ofo() once the skb is queued.\n\nThis issue has been found with the help of an LLM, and reproduced in a\nVM, with the reproducer shared with the original version of this patch:\na remote peer sends 33000 segments of one byte after a hole in the data\nsequence, which are merged in the out-of-order queue. Without this\npatch, the memory forward-allocated by the MPTCP socket -- msk_f -- grew\nwith each merged segment, above 29 MB, versus 3200 bytes with it:\n\n  SNAP label=stage1-1-connections tcp_mem_pages=7168 [...] msk_f=29445248 [...]\n  [...] OFOQueue=33000 OFOMerge=32862 [...]\n\nWith more connections, the original version of this patch reported that\nthe TCP memory went above tcp_mem[2], stalling the other TCP\nconnections, or that the memory cgroup went above its limit.\n\n[ Shorter comment. Commit message: the rest of the borrowed amount has\n  to be released + how the issue was found, and its symptoms. ]",
-    "references": [
-      "https://git.kernel.org/stable/c/a3d758b6791d1cb4d955fb7ac814860831d42b30",
-      "https://git.kernel.org/stable/c/b59b9d8d190a5cc36495071d774657e6e33238ad",
-      "https://git.kernel.org/stable/c/f66e0822dbf347ae5801cbc01b73200230ce97cf"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.5,
-    "epss_percentile": 45.7,
-    "score_breakdown": {
-      "base_cvss": 37.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: ai_infrastructure",
-          "points": 35
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-    "tags": [
-      "ai_infrastructure"
-    ],
-    "intel_score": 82.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "ai_infrastructure+35"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-146286",
-    "published": "2026-12-22T14:19:34.947",
-    "last_modified": "2026-12-23T06:18:11.240",
-    "cvss_v3": 7.5,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: don't charge the backlog twice at accept()\n\naccept() can permanently overcharge the memory cgroup of an MPTCP\nserver, so the server can be OOM killed, if the new connection received\ndata while its MPTCP socket was locked.\n\nThe sockets of an MPTCP connection have no memory cgroup before\naccept(), which then charges the sk_forward_alloc and the sk_rmem_alloc\nof the MPTCP socket (msk) and of each subflow. mptcp_graft_subflows()\nalso charges msk->backlog_unaccounted: the truesize of the skbs that\n__mptcp_add_backlog() queued while the socket lock of the msk was held\nand their subflow had no memory cgroup. But the first charge already\ncovers each of these skbs that has not been freed, in the sk_rmem_alloc\nof its subflow or of the msk, so no later uncharge matches the extra\ncharge.\n\nThe fix used here is to remove msk->backlog_unaccounted, its charge in\nmptcp_graft_subflows() and the warning that tests it in\nmptcp_can_spool_backlog(). An RFC patch [1] removes the same lines, as\npart of another approach.\n\nThis issue has been found with the help of an LLM, and reproduced in a\nVM, with the reproducer shared with the original version of this patch,\non a kernel with the previous patch: 100,000 connections to an MPTCP\nserver in a memory cgroup. Without this patch, about 63 MB stayed\ncharged to this memory cgroup once all the connections were closed, and\nto its parent after its removal:\n\n  SNAP label=after-100000 rounds=100000 sockets_left_in_srv=0 tcp_mem_pages=0 [...] c_sock=63295488 [...]\n  [...]\n  SNAP label=c-removed rounds=100000 sockets_left_in_srv=0 tcp_mem_pages=0 c=removed [...] p_sock=63295488 [...]\n\nAnd about 12 MB with only 50 connections, each getting 20,000 one-byte\nsegments before accept(), new for TCP but with the same data sequence\nnumber, so the msk drops them as duplicates. Bare ACKs with RM_ADDR,\nsent at the same time, make the MPTCP worker take the socket lock, so\nthat some of these segments go through the backlog:\n\n  SNAP label=after-50 rounds=50 sockets_left_in_srv=0 tcp_mem_pages=256 [...] c_sock=12881920 [...]\n\n[ No comment change: the commit message explains why the backlog is\n  covered. Commit message: refer to the RFC [1] removing the same lines\n  + how the issue was found, and its symptoms. ]",
-    "references": [
-      "https://git.kernel.org/stable/c/29062f1e5fc65f6f73bebc759dd62d313ef1f3cf",
-      "https://git.kernel.org/stable/c/ac49ac8c1114e4a06ff8de7d9ce4c44c93e2fe4b"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.4,
-    "epss_percentile": 38.0,
-    "score_breakdown": {
-      "base_cvss": 37.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: ai_infrastructure",
-          "points": 35
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-    "tags": [
-      "ai_infrastructure"
-    ],
-    "intel_score": 82.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "ai_infrastructure+35"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-146287",
-    "published": "2026-12-22T14:19:35.057",
-    "last_modified": "2026-12-23T06:18:11.433",
-    "cvss_v3": 7.5,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: don't charge a shared page twice at accept()\n\naccept() of an MPTCP connection that has already received data can leak\none page of memory cgroup charge, and the leaked charges can get the\nserver OOM killed.\n\nAt accept(), __inet_accept() charges the MPTCP socket (msk) for the\nmemory that it holds, rounded up to whole pages, and\nmptcp_graft_subflows() does the same for each subflow. A page is\nuncharged only once, when the socket that holds it releases it, so\nrounding up each socket on its own is only correct while each page\nbelongs to one socket. But for each skb that the msk takes over from a\nsubflow, it borrows skb->truesize bytes from the pages that the subflow\nreserved, so the two can share a page:\n\n    reserved by the subflow      4096 bytes  1 page\n      now held by the msk         896 bytes  charged for 1 page\n      still held by the subflow  3200 bytes  charged for 1 page\n\nThe fix used here is to keep a running sum of what the msk and its\nsubflows hold, and to let the new mptcp_charge_subflow() charge each\nsubflow only for the pages that it adds to the rounded-up sum.\n\nThis issue has been found with the help of an LLM, and reproduced in a\nVM, with the reproducer shared with the original version of this patch:\nan MPTCP server in a memory cgroup, the first byte of the client\narriving before accept(). Without this patch, 4096 bytes stayed charged\nto the memory cgroup for each connection, after its end:\n\n  SNAP label=after-1000 rounds=1000 sockets_left_in_srv=0 [...] c_sock=4096000 [...]\n  SNAP label=after-5000 rounds=5000 sockets_left_in_srv=0 [...] c_sock=20480000 [...]\n\nWith a memory limit, the original version of this patch reported that\nthe server was killed by the OOM killer after about 14,400 connections.\n\n[ Shorter comment. Commit message: how the issue was found, and its\n  symptoms. ]",
-    "references": [
-      "https://git.kernel.org/stable/c/224b448247370fd0c58401d3bd758d1cb9702be0",
-      "https://git.kernel.org/stable/c/dd4e312c6eff458b995e469e804fcff0273bdded"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.4,
-    "epss_percentile": 38.0,
-    "score_breakdown": {
-      "base_cvss": 37.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: ai_infrastructure",
-          "points": 35
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-    "tags": [
-      "ai_infrastructure"
-    ],
-    "intel_score": 82.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "ai_infrastructure+35"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-130559",
     "published": "2026-12-23T20:19:34.640",
     "last_modified": "2026-12-23T20:19:34.767",
@@ -9831,45 +9717,6 @@
     "reasons": [
       "recently modified (last 48h)",
       "edge_perimeter+35"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-144413",
-    "published": "2026-12-23T07:18:06.143",
-    "last_modified": "2026-12-23T07:18:06.533",
-    "cvss_v3": 9.1,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "The WooCommerce Multiple Email Recipients plugin for WordPress is vulnerable to Privilege Escalation via Account Takeover in all versions up to, and including, 1.2.16 This is due to the `add_multiple_email_recipients()` function falling back to reading the `_wmep_email_2` parameter directly from `$_REQUEST` — without any capability check or ownership verification — when the target user has no stored `_wmep_email_*` user meta, allowing the attacker-controlled address to be appended to the `$to` recipient string passed to `wp_mail()`. The only protective gate is a WooCommerce lost-password nonce printed on the public unauthenticated form, which is not bound to any specific user and can therefore be scraped and replayed in a single request without any victim interaction. This makes it possible for unauthenticated attackers to inject their own email address into the `customer_reset_password` email flow — which has additional recipients enabled by default — receive the password-reset message containing the reset key, user ID, and login for any targeted account including administrators, and use it to reset that account's password and achieve full account takeover. Successful exploitation gives the attacker control of a distinct, already-privileged Administrator account; it does not promote the attacker's original account.",
-    "references": [
-      "https://www.dropbox.com/scl/fi/8hx62xpxlmqukdcrq5l7e/woocommerce-multiple-email-recipients.zip?rlkey=m4h3qd5yopj3ahu13s44g8o2m&dl=0",
-      "https://www.wordfence.com/threat-intel/vulnerabilities/id/d8f6237d-8542-48c1-9ba7-cdaf68d051f0?source=cve"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.6,
-    "epss_percentile": 52.0,
-    "score_breakdown": {
-      "base_cvss": 45.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: priv_esc",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
-    "tags": [
-      "priv_esc"
-    ],
-    "intel_score": 80.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "priv_esc+25"
     ]
   },
   {
@@ -10197,82 +10044,6 @@
     "reasons": [
       "recently modified (last 48h)",
       "Weaponized Exploit / Public PoC verified (+25)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-140227",
-    "published": "2026-12-22T18:19:32.887",
-    "last_modified": "2026-12-23T05:19:47.347",
-    "cvss_v3": 7.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Photoshop Desktop is affected by an out-of-bounds write vulnerability that could result in arbitrary code execution in the context of the current user. Exploitation of this issue requires user interaction in that a victim must open a malicious file.",
-    "references": [
-      "https://www.adobe.com/trust/security/products/photoshop/apsb26-200.html"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.2,
-    "epss_percentile": 7.9,
-    "score_breakdown": {
-      "base_cvss": 39.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [
-      "rce"
-    ],
-    "intel_score": 79.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-140228",
-    "published": "2026-12-22T18:19:33.040",
-    "last_modified": "2026-12-23T05:19:47.547",
-    "cvss_v3": 7.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Photoshop Desktop is affected by a Stack-based Buffer Overflow vulnerability that could result in arbitrary code execution in the context of the current user. Exploitation of this issue requires user interaction in that a victim must open a malicious file.",
-    "references": [
-      "https://www.adobe.com/trust/security/products/photoshop/apsb26-200.html"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.2,
-    "epss_percentile": 13.6,
-    "score_breakdown": {
-      "base_cvss": 39.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [
-      "rce"
-    ],
-    "intel_score": 79.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30"
     ]
   },
   {
@@ -11236,6 +11007,47 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-159580",
+    "published": "2026-12-24T21:18:09.010",
+    "last_modified": "2026-12-24T21:18:09.010",
+    "cvss_v3": 8.5,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Argo CD from 2.8.0 before 2.10.0 fails to enforce the --allowed-scm-providers allowlist for Bitbucket Cloud and Azure DevOps pull request generators. Non-admin users who can manage ApplicationSets can point generators at attacker-controlled hosts with a tokenRef to leak secrets like argocd-secret and mint admin tokens.",
+    "references": [
+      "https://github.com/argoproj/argo-cd/commit/43fe01a113c35db31c3110c03d5f3be344a43ecb",
+      "https://github.com/argoproj/argo-cd/commit/a25378f1efcc09dc25a4169927e57bf2e15accca",
+      "https://github.com/argoproj/argo-cd/security/advisories/GHSA-8f76-vwjj-hxgq",
+      "https://www.vulncheck.com/advisories/argo-cd-2.8.0-before-2.10.0-secret-exfiltration-via-applicationset-pull-request-generator"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": true,
+    "epss": 0.4,
+    "epss_percentile": 40.0,
+    "score_breakdown": {
+      "base_cvss": 42.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+    "tags": [
+      "weaponized"
+    ],
+    "intel_score": 77.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
     "cve_id": "CVE-2026-54375",
     "published": "2026-11-04T22:18:05.240",
     "last_modified": "2026-12-24T12:20:21.460",
@@ -11709,6 +11521,130 @@
       ]
     },
     "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:N",
+    "tags": [
+      "weaponized"
+    ],
+    "intel_score": 76.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-159571",
+    "published": "2026-12-24T21:18:07.323",
+    "last_modified": "2026-12-24T21:18:07.323",
+    "cvss_v3": 8.2,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Argo CD from 2.9.0 before 3.4.19, 3.5.13, and 3.6.7 forwards client-supplied identity and target cluster headers to proxy extension backends when it lacks its own values. Authenticated users, including local accounts without groups, can forge Argocd-User-Groups or Argocd-Target-Cluster-URL headers to gain unauthorized roles or redirect backends to attacker-controlled clusters.",
+    "references": [
+      "https://github.com/argoproj/argo-cd/security/advisories/GHSA-fjhc-m6c2-3224",
+      "https://www.vulncheck.com/advisories/argo-cd-2.9.0-before-3.4.19-3.5.0-before-3.5.13-and-3.6.0-before-3.6.7-header-spoofing-via-proxy-extensions"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": true,
+    "epss": 0.4,
+    "epss_percentile": 32.4,
+    "score_breakdown": {
+      "base_cvss": 41.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:N",
+    "tags": [
+      "weaponized"
+    ],
+    "intel_score": 76.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-159625",
+    "published": "2026-12-25T03:18:11.727",
+    "last_modified": "2026-12-25T03:18:11.727",
+    "cvss_v3": 8.2,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Kamailio through 6.1.6 contains a stack-based buffer overflow vulnerability in imc_inv_callback() of the imc module that copies room URIs into 256-byte buffers without length checks. Remote attackers can send SIP MESSAGE requests to create a room with an overlong name via #create, then trigger a failed #invite to crash the SIP worker process.",
+    "references": [
+      "https://github.com/kamailio/kamailio/blob/6.1.6/src/modules/imc/imc_cmd.c#L1695-L1760",
+      "https://github.com/kamailio/kamailio/commit/39a9837e0e9063dd4f68415c4a798a6bef9597c8",
+      "https://github.com/kamailio/kamailio/commit/81243a5b7c7c0c431a6aed62f24149653a19b70f",
+      "https://github.com/kamailio/kamailio/pull/5257",
+      "https://www.vulncheck.com/advisories/kamailio-through-6.1.6-stack-buffer-overflow-via-imc-inv-callback-room-name"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": true,
+    "epss": 0.7,
+    "epss_percentile": 56.1,
+    "score_breakdown": {
+      "base_cvss": 41.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H",
+    "tags": [
+      "weaponized"
+    ],
+    "intel_score": 76.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-159626",
+    "published": "2026-12-25T03:18:11.910",
+    "last_modified": "2026-12-25T03:18:11.910",
+    "cvss_v3": 8.2,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "HAProxy 3.5.0 before 3.5.2 contains a heap-based buffer overflow in ssl_ocsp_create_request_details() that serializes OCSP requests into a fixed-size buffer without length checks. Remote attackers can present a client certificate with an oversized serialNumber to a TLS frontend running do-ocsp-request, overflowing the heap and crashing the worker process.",
+    "references": [
+      "https://git.haproxy.org/?p=haproxy-3.5.git;a=commit;h=b30387d149004b430ff329ce7162037f1ee07c7c",
+      "https://github.com/haproxy/haproxy/blob/v3.5.0/src/ssl_ocsp.c#L1830-L1881",
+      "https://github.com/haproxy/haproxy/blob/v3.5.0/src/ssl_ocsp.c#L840-L870",
+      "https://github.com/haproxy/haproxy/commit/c4bf9a7856769fd600b707468ef8ffdfb1059df8",
+      "https://www.haproxy.org/download/3.5/src/CHANGELOG",
+      "https://www.vulncheck.com/advisories/haproxy-3.5.0-before-3.5.2-heap-buffer-overflow-via-ssl-ocsp-create-request-details"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": true,
+    "epss": 0.7,
+    "epss_percentile": 56.0,
+    "score_breakdown": {
+      "base_cvss": 41.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H",
     "tags": [
       "weaponized"
     ],
@@ -12600,6 +12536,93 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-159577",
+    "published": "2026-12-24T21:18:08.470",
+    "last_modified": "2026-12-24T21:18:08.470",
+    "cvss_v3": 7.5,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Argo CD from 0.4.0 before 3.1.0 contains an improper array index validation in getURLRegex in util/webhook, which indexes past the end of an empty string when a webhook push event's repository URL has no path. Unauthenticated attackers can send a single unsigned push event to /api/webhook, triggering an unrecovered panic in a webhook worker goroutine that crashes argocd-server.",
+    "references": [
+      "https://github.com/argoproj/argo-cd/commit/3e7625a255807d0207d8ac50cba5d94c975b84a4",
+      "https://github.com/argoproj/argo-cd/security/advisories/GHSA-h67h-99w8-xf8r",
+      "https://www.vulncheck.com/advisories/argo-cd-0.4.0-before-3.1.0-unauthenticated-dos-via-api-webhook"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": true,
+    "epss": 0.6,
+    "epss_percentile": 51.3,
+    "score_breakdown": {
+      "base_cvss": 37.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: dos",
+          "points": 3
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+    "tags": [
+      "dos",
+      "weaponized"
+    ],
+    "intel_score": 75.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "dos+3",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-159691",
+    "published": "2026-12-25T03:18:17.127",
+    "last_modified": "2026-12-25T03:18:17.127",
+    "cvss_v3": 8.1,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Pages CMS through 2.1.8 contains an incorrect authorization vulnerability in the files route settings branch that only checks for a linked GitHub username via assertGithubIdentity(). Invited collaborators who link any GitHub account can read and write the .pages.yml configuration using the installation token to widen their content, media and action permissions.",
+    "references": [
+      "https://github.com/hunvreus/pagescms/blob/2.1.8/app/api/%5Bowner%5D/%5Brepo%5D/%5Bbranch%5D/files/%5Bpath%5D/route.ts#L183-L190",
+      "https://github.com/hunvreus/pagescms/blob/2.1.8/lib/authz-shared.ts#L7-L14",
+      "https://github.com/hunvreus/pagescms/releases/tag/3.0.0",
+      "https://www.vulncheck.com/advisories/pages-cms-through-2.1.8-incorrect-authorization-via-pages-yml-settings-file-access"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": true,
+    "epss": 0.4,
+    "epss_percentile": 38.6,
+    "score_breakdown": {
+      "base_cvss": 40.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+    "tags": [
+      "weaponized"
+    ],
+    "intel_score": 75.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
     "cve_id": "CVE-2026-149759",
     "published": "2026-12-11T03:20:23.703",
     "last_modified": "2026-12-24T12:19:55.677",
@@ -12835,6 +12858,48 @@
     "reasons": [
       "recently modified (last 48h)",
       "rce+30"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-159645",
+    "published": "2026-12-25T03:18:15.717",
+    "last_modified": "2026-12-25T03:18:15.880",
+    "cvss_v3": 8.0,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Huginn before 2026.12.25 contains an improper removal of sensitive information vulnerability in WebhookAgent#receive_web_request that copies Cookie and Authorization headers into event payloads. Authenticated attackers can create a GET-accepting WebhookAgent recording the Cookie header and lure an administrator to its URL, capturing their session cookie for account takeover.",
+    "references": [
+      "https://github.com/huginn/huginn/blob/v2026.12.21/app/models/agents/webhook_agent.rb#L72-L77",
+      "https://github.com/huginn/huginn/commit/04888d34a3325e28eaab4bfbc69a2165ceb90844",
+      "https://github.com/huginn/huginn/releases/tag/v2026.12.25",
+      "https://github.com/huginn/huginn/security/advisories/GHSA-4p82-qhhj-6f7p",
+      "https://www.vulncheck.com/advisories/huginn-before-2026.12.25-session-cookie-exposure-via-webhookagent-event-headers"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": true,
+    "epss": 0.5,
+    "epss_percentile": 43.0,
+    "score_breakdown": {
+      "base_cvss": 40.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H",
+    "tags": [
+      "weaponized"
+    ],
+    "intel_score": 75.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "Weaponized Exploit / Public PoC verified (+25)"
     ]
   },
   {
@@ -13582,6 +13647,85 @@
     "weaponized": true,
     "epss": 0.5,
     "epss_percentile": 43.5,
+    "score_breakdown": {
+      "base_cvss": 38.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N",
+    "tags": [
+      "weaponized"
+    ],
+    "intel_score": 73.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-159570",
+    "published": "2026-12-24T21:18:07.140",
+    "last_modified": "2026-12-24T21:18:07.140",
+    "cvss_v3": 7.7,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Argo CD 2.x from 2.14.0, 3.x before 3.4.15, 3.5.x before 3.5.9, and 3.6.x before 3.6.3 contain an authorization flaw where a repository or write repository create request with the upsert option overwrites an existing repository while checking only the create permission, not update. Authenticated users holding repositories or write-repositories create permission can replace an existing repository's credentials, proxy, and insecure settings to serve malicious manifests that applications deploy, or break manifest generation and source hydrator pushes.",
+    "references": [
+      "https://github.com/argoproj/argo-cd/security/advisories/GHSA-mfgm-4p7x-3ccr",
+      "https://www.vulncheck.com/advisories/argo-cd-2.14.0-before-3.4.15-3.5.0-before-3.5.9-and-3.6.0-before-3.6.3-authorization-bypass-via-repository-create-upsert"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": true,
+    "epss": 0.3,
+    "epss_percentile": 25.4,
+    "score_breakdown": {
+      "base_cvss": 38.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:N/I:H/A:N",
+    "tags": [
+      "weaponized"
+    ],
+    "intel_score": 73.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-159579",
+    "published": "2026-12-24T21:18:08.827",
+    "last_modified": "2026-12-24T21:18:08.827",
+    "cvss_v3": 7.7,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Argo CD 2.4.0 and later 2.x versions, 3.x before 3.3.19, 3.4.x before 3.4.13, 3.5.x before 3.5.7, and 3.6.0 pre-releases expose cluster credentials because the ApplicationSet cluster generator passes the kubectl.kubernetes.io/last-applied-configuration annotation of cluster Secrets to templates as a parameter. A user who can create or update ApplicationSets and read the generated Applications can copy this annotation into a field such as spec.info to obtain registered clusters' credentials.",
+    "references": [
+      "https://github.com/argoproj/argo-cd/commit/bc7becfbfdf0e8c166d9de826eb956751c0a717c",
+      "https://github.com/argoproj/argo-cd/security/advisories/GHSA-hr74-g9pw-j38m",
+      "https://www.vulncheck.com/advisories/argo-cd-2.4.0-before-3.3.19-3.4.0-before-3.4.13-3.5.0-before-3.5.7-and-3.6.0-pre-releases-credential-exposure-via-applicationset-cluster-generator"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": true,
+    "epss": 0.4,
+    "epss_percentile": 39.6,
     "score_breakdown": {
       "base_cvss": 38.5,
       "freshness": 10,
@@ -14733,6 +14877,91 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-159624",
+    "published": "2026-12-25T03:18:11.533",
+    "last_modified": "2026-12-25T03:18:11.533",
+    "cvss_v3": 7.5,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Kamailio 6.1.0 through 6.1.6 contains a stack-based buffer overflow in the auth module that allows unauthenticated remote attackers to corrupt stack memory via SHA-512 digest responses. Attackers can send a SIP request with a Digest Authorization header carrying a 128-character response, overflowing 65-byte buffers in auth_check_response() and post_auth() to crash SIP worker processes.",
+    "references": [
+      "https://github.com/kamailio/kamailio/blob/6.1.6/src/modules/auth/api.c#L199-L204",
+      "https://github.com/kamailio/kamailio/blob/6.1.6/src/modules/auth/api.c#L271-L292",
+      "https://github.com/kamailio/kamailio/blob/6.1.6/src/modules/auth/auth_mod.c#L408-L412",
+      "https://github.com/kamailio/kamailio/commit/fac3c41652e6db9a4027554119c621c3bab27825",
+      "https://www.vulncheck.com/advisories/kamailio-6.1.0-through-6.1.6-stack-buffer-overflow-via-sha-512-digest-auth"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": true,
+    "epss": 0.9,
+    "epss_percentile": 60.4,
+    "score_breakdown": {
+      "base_cvss": 37.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+    "tags": [
+      "weaponized"
+    ],
+    "intel_score": 72.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-159630",
+    "published": "2026-12-25T03:18:12.710",
+    "last_modified": "2026-12-25T03:18:12.710",
+    "cvss_v3": 7.5,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "@libp2p/kad-dht before 16.4.16 contains an allocation of resources without limits vulnerability that allows unauthenticated remote peers to exhaust memory by sending unbounded repeated protobuf fields. Attackers can send 4 MiB /ipfs/kad/1.0.0 messages packed with empty closer entries over several DHT streams to block the event loop and crash DHT server nodes.",
+    "references": [
+      "https://github.com/libp2p/js-libp2p/blob/kad-dht-v16.4.15/packages/kad-dht/src/message/dht.ts#L455-L485",
+      "https://github.com/libp2p/js-libp2p/blob/kad-dht-v16.4.15/packages/kad-dht/src/rpc/index.ts#L105-L135",
+      "https://github.com/libp2p/js-libp2p/commit/26ec841513a9bde716c08dd36996d5ffb4e81f7d",
+      "https://github.com/libp2p/js-libp2p/pull/3800",
+      "https://github.com/libp2p/js-libp2p/releases/tag/kad-dht-v16.4.16",
+      "https://www.vulncheck.com/advisories/libp2p-kad-dht-before-16.4.16-denial-of-service-via-unbounded-dht-rpc-message-fields"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": true,
+    "epss": 0.7,
+    "epss_percentile": 54.4,
+    "score_breakdown": {
+      "base_cvss": 37.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+    "tags": [
+      "weaponized"
+    ],
+    "intel_score": 72.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
     "cve_id": "CVE-2026-89035",
     "published": "2026-10-21T18:17:30.277",
     "last_modified": "2026-12-24T12:20:27.270",
@@ -15653,54 +15882,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-149718",
-    "published": "2026-12-23T05:19:55.737",
-    "last_modified": "2026-12-23T05:19:55.920",
-    "cvss_v3": 8.1,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "The Activity Logs, User Activity Tracking, Multisite Activity Log from PublishPress plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 3.3.15 via deserialization of untrusted input . This makes it possible for unauthenticated attackers to inject a PHP Object. No known POP chain is present in the vulnerable software, which means this vulnerability has no impact unless another plugin or theme containing a POP chain is installed on the site. If a POP chain is present via an additional plugin or theme installed on the target system, it may allow the attacker to perform actions like delete arbitrary files, retrieve sensitive data, or execute code depending on the POP chain present. The comment_post hook fires unconditionally after comment insertion regardless of moderation status, and the core comment logger is active by default, meaning any site with at least one post open to public comments is reachable without authentication.",
-    "references": [
-      "https://plugins.trac.wordpress.org/browser/logtivity/tags/3.3.14/Core/Services/Logtivity_Logger.php#L179",
-      "https://plugins.trac.wordpress.org/browser/logtivity/tags/3.3.14/Loggers/Core/Logtivity_Comment.php#L151",
-      "https://plugins.trac.wordpress.org/browser/logtivity/tags/3.3.14/Loggers/Core/Logtivity_Comment.php#L55",
-      "https://plugins.trac.wordpress.org/browser/logtivity/tags/3.3.14/Loggers/Core/Logtivity_Comment.php#L78",
-      "https://plugins.trac.wordpress.org/browser/logtivity/tags/3.3.14/functions/functions.php#L241",
-      "https://plugins.trac.wordpress.org/browser/logtivity/tags/3.3.15/Core/Services/Logtivity_Logger.php#L179",
-      "https://plugins.trac.wordpress.org/browser/logtivity/tags/3.3.15/Loggers/Core/Logtivity_Comment.php#L55",
-      "https://plugins.trac.wordpress.org/browser/logtivity/tags/3.3.15/Loggers/Core/Logtivity_Comment.php#L72",
-      "https://plugins.trac.wordpress.org/browser/logtivity/tags/3.3.15/functions/functions.php#L244",
-      "https://plugins.trac.wordpress.org/changeset/3873850/logtivity/trunk/functions/functions.php",
-      "https://www.wordfence.com/threat-intel/vulnerabilities/id/708292d4-658e-4909-970f-62967dfc3e1e?source=cve"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 1.4,
-    "epss_percentile": 74.6,
-    "score_breakdown": {
-      "base_cvss": 40.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: deserialization",
-          "points": 20
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [
-      "deserialization"
-    ],
-    "intel_score": 70.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "deserialization+20"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-158806",
     "published": "2026-12-23T15:18:48.360",
     "last_modified": "2026-12-23T17:18:17.353",
@@ -15954,6 +16135,46 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-159689",
+    "published": "2026-12-25T03:18:16.743",
+    "last_modified": "2026-12-25T03:18:16.743",
+    "cvss_v3": 7.1,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "Pages CMS through 2.1.8 contains an incorrect authorization vulnerability in the actions route POST handler that allows authenticated editors to dispatch arbitrary GitHub Actions workflows. Attackers can supply any workflow name, ref and inputs, which are passed to createWorkflowDispatch with the GitHub App installation token, bypassing the .pages.yml action restrictions.",
+    "references": [
+      "https://github.com/hunvreus/pagescms/blob/2.1.8/app/api/%5Bowner%5D/%5Brepo%5D/%5Bbranch%5D/actions/route.ts#L344-L432",
+      "https://github.com/hunvreus/pagescms/releases/tag/3.0.0",
+      "https://www.vulncheck.com/advisories/pages-cms-through-2.1.8-incorrect-authorization-via-actions-workflow-dispatch-route"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": true,
+    "epss": 0.4,
+    "epss_percentile": 32.5,
+    "score_breakdown": {
+      "base_cvss": 35.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:H/A:N",
+    "tags": [
+      "weaponized"
+    ],
+    "intel_score": 70.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
     "cve_id": "CVE-2026-155156",
     "published": "2026-12-17T18:18:36.650",
     "last_modified": "2026-12-25T04:18:05.877",
@@ -16154,6 +16375,44 @@
     "reasons": [
       "recently modified (last 48h)",
       "deserialization+20"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-84726",
+    "published": "2026-12-25T03:18:18.047",
+    "last_modified": "2026-12-25T03:18:18.047",
+    "cvss_v3": 7.8,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "OS Command Injection Vulnerability in HA Monitor Option.\n\nThis issue affects HA Monitor Option: before 4.2.6.",
+    "references": [
+      "https://www.hitachi.co.jp/products/it/server/security/info/vulnerable/hitachi_sec_2026_213_en.html"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 0.8,
+    "epss_percentile": 59.9,
+    "score_breakdown": {
+      "base_cvss": 39.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: command_injection",
+          "points": 18
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [
+      "command_injection"
+    ],
+    "intel_score": 67.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "command_injection+18"
     ]
   },
   {
@@ -16774,6 +17033,224 @@
     "reasons": [
       "recently modified (last 48h)",
       "sqli+18"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-159341",
+    "published": "2026-12-25T02:19:17.400",
+    "last_modified": "2026-12-25T02:19:17.633",
+    "cvss_v3": 7.3,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "A security flaw has been discovered in PENTAMIS MIS-Final-Project up to 700fdefad283a7778efce8ee5d40ada43cf7543a. Affected by this vulnerability is an unknown functionality of the file project_file.php. The manipulation of the argument ID results in sql injection. It is possible to launch the attack remotely. The exploit has been released to the public and may be used for attacks. The project was informed of the problem early through an issue report but has not responded yet.",
+    "references": [
+      "https://github.com/PENTAMIS/MIS-Final-Project/",
+      "https://github.com/PENTAMIS/MIS-Final-Project/issues/1",
+      "https://vuldb.com/cve/CVE-2026-159341",
+      "https://vuldb.com/submit/1160066",
+      "https://vuldb.com/vuln/464971",
+      "https://vuldb.com/vuln/464971/cti"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 0.4,
+    "epss_percentile": 39.0,
+    "score_breakdown": {
+      "base_cvss": 36.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: sqli",
+          "points": 18
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+    "tags": [
+      "sqli"
+    ],
+    "intel_score": 64.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "sqli+18"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-159345",
+    "published": "2026-12-25T03:18:09.950",
+    "last_modified": "2026-12-25T03:18:10.190",
+    "cvss_v3": 7.3,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "A flaw has been found in PENTAMIS MIS-Final-Project up to 700fdefad283a7778efce8ee5d40ada43cf7543a. This issue affects the function addEvent of the file calender_functions.php. Executing a manipulation of the argument title/date/from/id can lead to sql injection. The attack may be launched remotely. The exploit has been published and may be used. This product operates on a rolling release basis, ensuring continuous delivery. Consequently, there are no version details for either affected or updated releases. The project was informed of the problem early through an issue report but has not responded yet.",
+    "references": [
+      "https://github.com/PENTAMIS/MIS-Final-Project/",
+      "https://github.com/PENTAMIS/MIS-Final-Project/issues/3",
+      "https://vuldb.com/cve/CVE-2026-159345",
+      "https://vuldb.com/submit/1160075",
+      "https://vuldb.com/vuln/464975",
+      "https://vuldb.com/vuln/464975/cti"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 0.4,
+    "epss_percentile": 39.0,
+    "score_breakdown": {
+      "base_cvss": 36.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: sqli",
+          "points": 18
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+    "tags": [
+      "sqli"
+    ],
+    "intel_score": 64.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "sqli+18"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-159353",
+    "published": "2026-12-25T05:19:34.603",
+    "last_modified": "2026-12-25T05:19:34.910",
+    "cvss_v3": 7.3,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "A security vulnerability has been detected in ngzxing IntellectKindergarten_Managamenet_System up to e01c2d383d08e78a4b96a923d6e7952f16829210. Affected by this vulnerability is an unknown functionality of the file profileStudentProcess.php. The manipulation of the argument stdName leads to sql injection. The attack can be initiated remotely. The exploit has been disclosed publicly and may be used. Continious delivery with rolling releases is used by this product. Therefore, no version details of affected nor updated releases are available. The project was informed of the problem early through an issue report but has not responded yet.",
+    "references": [
+      "https://github.com/ngzxing/IntellectKindergarten_Managamenet_System/",
+      "https://github.com/ngzxing/IntellectKindergarten_Managamenet_System/issues/8",
+      "https://vuldb.com/cve/CVE-2026-159353",
+      "https://vuldb.com/submit/1161588",
+      "https://vuldb.com/vuln/464982",
+      "https://vuldb.com/vuln/464982/cti"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 0.4,
+    "epss_percentile": 37.3,
+    "score_breakdown": {
+      "base_cvss": 36.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: sqli",
+          "points": 18
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+    "tags": [
+      "sqli"
+    ],
+    "intel_score": 64.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "sqli+18"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-159358",
+    "published": "2026-12-25T06:18:22.713",
+    "last_modified": "2026-12-25T06:18:22.920",
+    "cvss_v3": 7.3,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "A vulnerability was determined in ExpressLRS ExpressLRS-Configurator up to 1.8.3. Impacted is an unknown function of the file src/api/src/library/AmazonS3/index.ts of the component AmazonS3 Handler. Executing a manipulation can lead to server-side request forgery. The attack can be executed remotely. The exploit has been publicly disclosed and may be utilized. Upgrading to version 1.8.4 is recommended to address this issue. This patch is called caad381869df74dff005cf8b933dce93e59d9c08. It is suggested to upgrade the affected component.",
+    "references": [
+      "https://github.com/ExpressLRS/ExpressLRS-Configurator/",
+      "https://github.com/ExpressLRS/ExpressLRS-Configurator/commit/caad381869df74dff005cf8b933dce93e59d9c08",
+      "https://github.com/ExpressLRS/ExpressLRS-Configurator/issues/824",
+      "https://github.com/ExpressLRS/ExpressLRS-Configurator/pull/827",
+      "https://github.com/ExpressLRS/ExpressLRS-Configurator/releases/tag/v1.8.4",
+      "https://vuldb.com/cve/CVE-2026-159358",
+      "https://vuldb.com/submit/1161746",
+      "https://vuldb.com/vuln/464987",
+      "https://vuldb.com/vuln/464987/cti"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 0.6,
+    "epss_percentile": 50.5,
+    "score_breakdown": {
+      "base_cvss": 36.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: ssrf",
+          "points": 18
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+    "tags": [
+      "ssrf"
+    ],
+    "intel_score": 64.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "ssrf+18"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-159359",
+    "published": "2026-12-25T06:18:22.960",
+    "last_modified": "2026-12-25T06:18:23.237",
+    "cvss_v3": 7.3,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "A vulnerability was identified in GuMengYu music-you up to 3.0.1. The affected element is an unknown function of the file /api of the component Local API Server. The manipulation leads to server-side request forgery. The attack is possible to be carried out remotely. This vulnerability only affects products that are no longer supported by the maintainer.",
+    "references": [
+      "https://github.com/GuMengYu/music-you/",
+      "https://github.com/GuMengYu/music-you/issues/66",
+      "https://vuldb.com/cve/CVE-2026-159359",
+      "https://vuldb.com/submit/1161753",
+      "https://vuldb.com/vuln/464988",
+      "https://vuldb.com/vuln/464988/cti"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 0.5,
+    "epss_percentile": 44.0,
+    "score_breakdown": {
+      "base_cvss": 36.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: ssrf",
+          "points": 18
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+    "tags": [
+      "ssrf"
+    ],
+    "intel_score": 64.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "ssrf+18"
     ]
   },
   {
@@ -18264,37 +18741,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-146269",
-    "published": "2026-12-22T14:19:32.770",
-    "last_modified": "2026-12-23T06:18:10.163",
-    "cvss_v3": 9.8,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: client: don't use server->smbd_conn without a reference or lock\n\nsmbd_get_parameters(), smbd_register_mr() and smbd_debug_proc_show()\nused server->smbd_conn without any locking, while\ncifs_abort_connection() can destroy it via smbd_destroy() at any\ntime, which frees the smbd_connection and releases the smbdirect\nsocket.\n\nsmbd_register_mr() now uses the new smbd_get_socket() and\nsmbd_put_socket(), which take and drop a reference on the socket of\nserver->smbd_conn under server->srv_lock via smbdirect_socket_get()\nand smbdirect_socket_put(). Once the connection is destroyed, the\nsocket is no longer connected, so\nsmbdirect_connection_register_mr_io() fails gracefully. A registered\nmr has its own reference counting.\n\nsmbd_debug_proc_show() is called with cifs_tcp_ses_lock held, so it\nholds server->srv_lock instead, which prevents server->smbd_conn from\nbeing destroyed.\n\nsmbd_get_parameters() returned a pointer into the socket, which can't\nbe kept valid for the callers. Now it copies the parameters into a\ncaller-provided struct under server->srv_lock, so each caller gets its\nown stable snapshot. If there's no connection (anymore), the snapshot\nis filled with zeros. This also fixes a possible NULL pointer\ndereference in smb2_negotiate_wsize() and smb2_negotiate_rsize(),\nwhich called smbd_get_parameters(server->smbd_conn) without checking\nserver->smbd_conn, e.g. during a reconnect. The per-caller snapshot\nalso avoids a torn read, where a concurrent connection drop could zero\nthe parameters mid-use, e.g. underflowing a zero\nmax_fragmented_send_size in those functions or reading max_frmr_depth\nas 0.\n\nsmbd_send() is called under cifs_server_lock(), so it uses\nsmbdirect_socket_get_current_parameters() directly.",
-    "references": [
-      "https://git.kernel.org/stable/c/34e616231b295ba71371d4dfcf47f677639e7597",
-      "https://git.kernel.org/stable/c/715fc832e42553716b16b8564f9128cf50a797cf"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.8,
-    "epss_percentile": 59.0,
-    "score_breakdown": {
-      "base_cvss": 49.0,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [],
-    "intel_score": 59.0,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-155101",
     "published": "2026-12-22T18:19:39.103",
     "last_modified": "2026-12-24T00:19:15.820",
@@ -18503,6 +18949,37 @@
       "components": []
     },
     "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
+    "tags": [],
+    "intel_score": 58.0,
+    "reasons": [
+      "recently modified (last 48h)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-159612",
+    "published": "2026-12-25T00:21:07.753",
+    "last_modified": "2026-12-25T00:21:07.753",
+    "cvss_v3": 9.6,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "An information exposure weakness in the Ops Manager public administrative backup API may cause backing-store connection credentials to be returned in API responses. This affects users who hold a global read-only role. In those responses, stored database usernames and passwords may be returned in cleartext rather than masked, which may result in unintended disclosure of backup database credentials.",
+    "references": [
+      "https://www.mongodb.com/docs/ops-manager/current/release-notes/application/#ops-manager-server-900",
+      "https://www.mongodb.com/docs/ops-manager/v8.0/release-notes/application/#ops-manager-server-8027"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 0.4,
+    "epss_percentile": 37.5,
+    "score_breakdown": {
+      "base_cvss": 48.0,
+      "freshness": 10,
+      "components": []
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N",
     "tags": [],
     "intel_score": 58.0,
     "reasons": [
@@ -19926,199 +20403,6 @@
     "weaponized": false,
     "epss": 0.5,
     "epss_percentile": 46.7,
-    "score_breakdown": {
-      "base_cvss": 44.0,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [],
-    "intel_score": 54.0,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-146257",
-    "published": "2026-12-22T14:19:31.477",
-    "last_modified": "2026-12-23T06:18:09.623",
-    "cvss_v3": 8.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: smbdirect: don't let MR work requests miss the QP drain\n\nsmbdirect_connection_register_mr_io() and\nsmbdirect_connection_deregister_mr_io() check sc->status under\nmr->mutex and then post IB_WR_REG_MR or IB_WR_LOCAL_INV.\nsmbdirect_socket_destroy() changes the status and drains the QP\nwithout that mutex, it only waits for it later in\nsmbdirect_connection_destroy_mr_list():\n\nCPU0                     CPU1\nregister_mr_io()\n  mutex_lock(&mr->mutex)\n  status == CONNECTED\n                         smbdirect_socket_destroy()\n                           status = DISCONNECTED\n                           ib_drain_qp()\n                           destroy_mr_list()\n                             mutex_lock(&mr->mutex) [waits]\n  ib_post_send(REG_MR)\n  mutex_unlock(&mr->mutex)\n                             disable_locked(mr)\n                             mr->socket = NULL\n                             kref_put(&mr->kref)\n<send cq>\nmr_io_register_done()\n  schedule_cleanup(mr->socket == NULL)\n\nThe work request posted after the drain is flushed asynchronously, so\nits completion handler passes the NULL mr->socket to\nsmbdirect_socket_schedule_cleanup(), and if the caller already dropped\nthe last reference of the mr, the cqe is part of freed memory. The\nsame happens with IB_WR_LOCAL_INV from\nsmbdirect_connection_deregister_mr_io().\n\nTake and release each mr->mutex in smbdirect_socket_destroy() after\nthe status changed and before ib_drain_qp(), so a work request posted\nafter a status check that still saw CONNECTED is posted before the\ndrain, which then also runs its completion while the mr is still\nattached. Later callers see the new status under the mutex and don't\npost anything.",
-    "references": [
-      "https://git.kernel.org/stable/c/6fea946cc9b6c433003e6bdd0afcda49f15e3082",
-      "https://git.kernel.org/stable/c/7ef6c4018d92c0856be64266d34cfeac46a81cdc"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.4,
-    "epss_percentile": 32.0,
-    "score_breakdown": {
-      "base_cvss": 44.0,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [],
-    "intel_score": 54.0,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-146264",
-    "published": "2026-12-22T14:19:32.240",
-    "last_modified": "2026-12-23T06:18:09.807",
-    "cvss_v3": 8.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: smbdirect: don't deregister an MR before its registration completed\n\nIf the connection is no longer connected,\nsmbdirect_connection_deregister_mr_io() disables the mr right away,\nwhich deregisters mr->mr and unmaps its pages. But the QP is only\ndrained later by smbdirect_socket_destroy(), so the IB_WR_REG_MR that\nsmbdirect_connection_register_mr_io() posted for it may still be\npending:\n\nCPU0                                  CPU1\nsmbdirect_connection_register_mr_io()\n  ib_post_send(IB_WR_REG_MR)\n                                      smbdirect_socket_schedule_cleanup()\n                                        sc->status = SMBDIRECT_SOCKET_ERROR\nsmbdirect_connection_deregister_mr_io()\n  smbdirect_mr_io_disable_locked()\n    ib_dereg_mr(mr->mr)\n    ib_dma_unmap_sg()\n                                      the device processes or flushes\n                                      the IB_WR_REG_MR of the freed mr\n\nE.g. the cifs client deregisters the mr of a read or write that failed\nto send its request because the connection is being torn down, before\nsmbd_destroy() drained the QP. Providers like rxe keep the ib_mr\npointer of a pending IB_WR_REG_MR and use it when processing it.\n\nThe same happens if posting the IB_WR_LOCAL_INV fails.\n\nAs the IB_WR_REG_MR is signaled, count the posted ones that are not\nyet completed in mr->reg_pending and wait until it's 0 without holding\nmr->mutex before the mr is disabled. It's a counter and not a\ncompletion, as the IB_WR_REG_MR of an earlier registration of the same\nmr may not be polled yet, if the peer invalidated the mr remotely and\nit was registered again. The completions come from the device or from\nthe drain in smbdirect_socket_destroy(), which can take mr->mutex while\nwe wait.\n\nAlso read mr->socket only under mr->mutex, after checking that the mr\nis not disabled, as smbdirect_connection_destroy_mr_list() clears it.",
-    "references": [
-      "https://git.kernel.org/stable/c/653e9b9cc5c3189a1a06f90cb85dea2ba9e0d995",
-      "https://git.kernel.org/stable/c/889adf190f6b1796d3c665d787d3e001f255d4af"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.4,
-    "epss_percentile": 32.0,
-    "score_breakdown": {
-      "base_cvss": 44.0,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [],
-    "intel_score": 54.0,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-146267",
-    "published": "2026-12-22T14:19:32.543",
-    "last_modified": "2026-12-23T06:18:09.997",
-    "cvss_v3": 8.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: smbdirect: introduce smbdirect_connection_invalidate_rkey() and its logic\n\nWe remember all smbdirect_mr_io structures with their base_tag\nin a per connection xarray to find them again.\n\nThis keeps track of remote invalidations done by the peer\nand skips the IB_WR_LOCAL_INV in such a case.\n\nNote we now ignore the 'need_invalidate' argument\nof smbdirect_connection_register_mr_io(), it will\nbe removed in a follow up commit.\n\nThe logic to let the caller decide and pass in\n'need_invalidate' is wrong as there can be errors\nin the server, so that it may skip the remote invalidation.\n\nNow we explicitly track remote invalidations by\nlooking at the IB_WC_WITH_INVALIDATE flag in\nsmbdirect_connection_recv_io_done().\n\nRemote invalidations we can't match are only logged at the info\nlevel: they are races with our own deregistration or keys we don't\ntrack, the MR is then invalidated locally as before, and as error\nmessages a peer could flood the log with them.\n\nsmbdirect_mr_io_disable_locked() clears need_invalidate under\nsc->mr_io.all.lock before it deregisters mr->mr, so a concurrent\nsmbdirect_connection_invalidate_rkey() for a receive with\nIB_WC_WITH_INVALIDATE never looks at a deregistered mr->mr.",
-    "references": [
-      "https://git.kernel.org/stable/c/3258f5edc0944c0e75950adcfc879959b47b760c",
-      "https://git.kernel.org/stable/c/48ef8375e28fa24b94b360c15cbc0a4c5469f331"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.4,
-    "epss_percentile": 36.5,
-    "score_breakdown": {
-      "base_cvss": 44.0,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [],
-    "intel_score": 54.0,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-146275",
-    "published": "2026-12-22T14:19:33.497",
-    "last_modified": "2026-12-23T06:18:10.507",
-    "cvss_v3": 8.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: compress: fix LZ77 match length on big-endian\n\nlz77_match_len() XORs two 64-bit words read with get_unaligned() and\ntakes count_trailing_zeros(diff) >> 3 as the number of equal leading\nbytes. That is only right when the words are read little-endian. On a\nbig-endian machine the lowest bits hold the last byte of the word, so\nthe result counts equal bytes from the wrong end and can be longer or\nshorter than the real match.\n\nA longer result makes the compressor emit a match that is not in the\ndata. A shorter one is worse. smb_lz77_compress() only checks that the\nfirst four bytes match, so when one of bytes 4-7 differs,\nlz77_match_len() can return 0, 1 or 2, and lz77_encode_match() computes\nlen - 3, which wraps. A length of 0 leaves @srcp where it is, the next\nlookup finds that same position, and the rest of the input is encoded\nas one match at distance 0. A length of 1 or 2 is encoded in 9 or 10\nbytes while the input advances by 1 or 2 bytes. The main loop does not\ncheck @dstp against the end of the buffer, because\nsmb_lz77_compressed_alloc_size() is meant to cover the worst case, so\ninput that hits this often writes far past the buffer.\n\nksmbd compresses READ responses, SMB2 header included, for any client\nthat negotiates LZ77 and sets SMB2_READFLAG_REQUEST_COMPRESSED. On a\nbig-endian server the header alone usually produces such a match, and\nthe response does not decompress to the file data. Most of the header\nfields involved are copied from the request, so a user who can write a\nfile can choose them so that the compressor reaches the file data and\noverflows a kernel heap buffer. The SMB client compresses WRITE data\nwith the same code.\n\nRead the words little-endian. Little-endian builds are unchanged.",
-    "references": [
-      "https://git.kernel.org/stable/c/1adebd887220015c3f32b5cdbe6f915370b8d0d8",
-      "https://git.kernel.org/stable/c/9b62aa64ed00237526f4ac67358d742e192c7a00",
-      "https://git.kernel.org/stable/c/a3607aba98ff084bbdf55ef5d1fc45509ec822cf",
-      "https://git.kernel.org/stable/c/dc0634953db1a606ae86c2a7cfe573a7f43c2005"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.5,
-    "epss_percentile": 44.8,
-    "score_breakdown": {
-      "base_cvss": 44.0,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [],
-    "intel_score": 54.0,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-146327",
-    "published": "2026-12-22T14:19:39.943",
-    "last_modified": "2026-12-23T06:18:13.847",
-    "cvss_v3": 8.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvme-multipath: delete the ANATT timer after draining ana_work\n\nnvme_mpath_stop() deletes the ANATT timer before cancelling ana_work.\nAn ana_work that is already past its controller state check can still\nread the ANA log and arm the timer after the timer was deleted. The\ncontroller is then freed with the timer armed, and nvme_anatt_timeout()\ndereferences the freed controller when it fires.\n\nCancel ana_work before deleting the timer so it cannot be armed again.\nAlso delete the timer in nvme_mpath_uninit() after draining ana_work:\ncommit 9b657c565984 (\"nvme: stop asynchronous event work before ANA\nteardown\") added the work drain there because ana_work has multiple\nproducers and nvme_mpath_stop() is skipped once ana_log_buf is NULL.\nThe timer needs the same treatment before the ANA resources are freed.",
-    "references": [
-      "https://git.kernel.org/stable/c/083775310ce4fa21fa80f82b852f85de05f30329",
-      "https://git.kernel.org/stable/c/63b6eb4810ba60249c83f4622716bae203d2640b",
-      "https://git.kernel.org/stable/c/e94fe4e097ed27d7b11a40153de15772f7af4def"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.4,
-    "epss_percentile": 37.8,
-    "score_breakdown": {
-      "base_cvss": 44.0,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [],
-    "intel_score": 54.0,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-146330",
-    "published": "2026-12-22T14:19:40.290",
-    "last_modified": "2026-12-23T06:18:14.013",
-    "cvss_v3": 8.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvme-fc: fix use-after-free in nvme_fc_match_disconn_ls()\n\nCommit b71cbcf7d170e (\"nvme-fc: don't hold rport lock when putting ctrl\")\ndropped the rport lock inside the loop to put the reference of a\nnon-matching controller, because nvme_fc_ctrl_free() takes the rport\nlock to unlink the controller. But no iterator is sound across that\ndrop: with list_for_each_entry_safe() the prefetched next entry can be\nfreed in the window, and with a plain iterator the loop's own\nnvme_fc_ctrl_put() can be the final reference, freeing the current\nentry before the iterator reads its ->next pointer.\n\nThe reference dance is unnecessary in the first place. An entry cannot\nleave ctrl_list while rport->lock is held, as the final put unlinks it\nunder that very lock, so association_id can be inspected under\nctrl->lock without holding a reference. Take a reference only for the\nmatching controller, still under the rport lock, and hand it to the\ncaller as before. The loop then no longer needs to drop the lock at\nall, which also removes the reason the lock was dropped for in the\nfirst place.",
-    "references": [
-      "https://git.kernel.org/stable/c/02b9aa085f50f0a97d3e52a45a2eea86fbb79be2",
-      "https://git.kernel.org/stable/c/2d712b9bfd7a56b914f57516dfe570e38b923cae",
-      "https://git.kernel.org/stable/c/3b8e3e58b6b190f9b9c410cded9d7eceb66a100e",
-      "https://git.kernel.org/stable/c/afad2704354ac23d518c73fb1d9b1ced65df5d57",
-      "https://git.kernel.org/stable/c/cbee5ba566213b0eb5b0f3e7c01171540316d747",
-      "https://git.kernel.org/stable/c/dc3c0c7b35631959656a9d1b408a5c2a6dbb75a0"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.3,
-    "epss_percentile": 23.7,
     "score_breakdown": {
       "base_cvss": 44.0,
       "freshness": 10,
@@ -21940,36 +22224,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-80335",
-    "published": "2026-11-04T04:17:37.623",
-    "last_modified": "2026-12-23T05:20:00.910",
-    "cvss_v3": 8.4,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Memory Corruption when processing firmware update data in Download mode due to a missing bounds check.",
-    "references": [
-      "https://www.unisoc.com/en/support/product-security-bulletin/2117823464494759937"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.2,
-    "epss_percentile": 13.0,
-    "score_breakdown": {
-      "base_cvss": 42.0,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H",
-    "tags": [],
-    "intel_score": 52.0,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-112549",
     "published": "2026-12-14T22:18:01.423",
     "last_modified": "2026-12-23T18:40:59.057",
@@ -22291,6 +22545,44 @@
     "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
     "tags": [],
     "intel_score": 52.0,
+    "reasons": [
+      "recently modified (last 48h)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-159334",
+    "published": "2026-12-25T01:18:33.670",
+    "last_modified": "2026-12-25T01:18:33.907",
+    "cvss_v3": 8.3,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "A security vulnerability has been detected in HarnessRouter up to 0.44.4. This issue affects some unknown processing of the file ui/src/lib/selfhost-auth.ts of the component Console. The manipulation leads to use of default credentials. The attack may be initiated remotely. The exploit has been disclosed publicly and may be used. Upgrading to version 0.44.5 is capable of addressing this issue. The identifier of the patch is ad67abb6357ef8d1699845cbda12c8692899539d. You should upgrade the affected component.",
+    "references": [
+      "https://github.com/HarnessRouter/harnessrouter/",
+      "https://github.com/HarnessRouter/harnessrouter/commit/ad67abb6357ef8d1699845cbda12c8692899539d",
+      "https://github.com/HarnessRouter/harnessrouter/issues/878",
+      "https://github.com/HarnessRouter/harnessrouter/releases/tag/v0.44.5",
+      "https://github.com/HarnessRouter/harnessrouter/security/advisories/GHSA-r37g-f5m3-523c",
+      "https://vuldb.com/cve/CVE-2026-159334",
+      "https://vuldb.com/submit/1159692",
+      "https://vuldb.com/vuln/464964",
+      "https://vuldb.com/vuln/464964/cti"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 0.6,
+    "epss_percentile": 50.5,
+    "score_breakdown": {
+      "base_cvss": 41.5,
+      "freshness": 10,
+      "components": []
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:L",
+    "tags": [],
+    "intel_score": 51.5,
     "reasons": [
       "recently modified (last 48h)"
     ]
@@ -23317,47 +23609,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-145195",
-    "published": "2026-12-14T05:19:27.687",
-    "last_modified": "2026-12-23T08:20:05.543",
-    "cvss_v3": 7.5,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "A flaw was found in GStreamer's RTSP authentication credential parsing. When an RTSP Digest challenge or Authorization header contains no parameters, a NULL parameter array can be returned and later dereferenced. A remote attacker could cause a denial of service by crashing an RTSP client or digest-authenticating RTSP server.",
-    "references": [
-      "https://access.redhat.com/security/cve/CVE-2026-145195",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2592395",
-      "https://gitlab.freedesktop.org/gstreamer/gstreamer/-/issues/5382",
-      "https://gstreamer.freedesktop.org/security/sa-2026-0111.html"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 1.0,
-    "epss_percentile": 64.9,
-    "score_breakdown": {
-      "base_cvss": 37.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: dos",
-          "points": 3
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-    "tags": [
-      "dos"
-    ],
-    "intel_score": 50.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "dos+3"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-145198",
     "published": "2026-12-17T15:23:27.680",
     "last_modified": "2026-12-25T03:18:01.220",
@@ -23434,68 +23685,6 @@
     "reasons": [
       "recently modified (last 48h)",
       "dos+3"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-146304",
-    "published": "2026-12-22T14:19:37.173",
-    "last_modified": "2026-12-23T06:18:12.830",
-    "cvss_v3": 8.1,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: nxpwifi: validate tid in the RX reorder-table lookup\n\nThe RX reorder code uses the tid passed by its callers to index the\nMAX_NUM_TID-sized rx_reorder_tbl_ptr[] and rx_reorder_tbl_lock[]\narrays.  Several callers take the tid from a received frame or from a\nfirmware event and never validate it, so a tid >= MAX_NUM_TID accesses\nthe arrays out of bounds.\n\nValidate tid in nxpwifi_11n_get_rx_reorder_tbl() itself, so that every\ncaller is covered.  Also validate it at the entry of\nnxpwifi_11n_create_rx_reorder_tbl(): when the lookup returns NULL, the\ncreate path adds a new entry to the tid-indexed rx_reorder_tbl_ptr[]\nlist, which the lookup check cannot cover.\n\nIn nxpwifi_11n_rx_reorder_pkt(), the out-of-window drop check bounds\nseq_num by TWOPOW11 rather than by win_size.  The window advance that\nfollows keeps the computed pkt_index within win_size, but it does not\ntrigger when win_size == 1, so pkt_index can still run past the\nwin_size-sized tbl->rx_reorder_ptr[] flex array.  Bound pkt_index by\nwin_size before the array access.",
-    "references": [
-      "https://git.kernel.org/stable/c/04ce15fe9d4bc261009408c2139955fd6518eb27",
-      "https://git.kernel.org/stable/c/50c68a1b51426e00c6b27cb2361947708287f85a"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.2,
-    "epss_percentile": 16.3,
-    "score_breakdown": {
-      "base_cvss": 40.5,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H",
-    "tags": [],
-    "intel_score": 50.5,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-146310",
-    "published": "2026-12-22T14:19:37.800",
-    "last_modified": "2026-12-23T06:18:13.320",
-    "cvss_v3": 8.1,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: nxpwifi: bound the pairwise-cipher OUI walk to the IE length\n\nnxpwifi_search_oui_in_ie() walks as many 4-byte cipher suites as the\npairwise count in the RSN or WPA element of a beacon says, without\nchecking the count against the element length. An AP can send a short\nelement with a large count and make the walk read up to 1020 bytes past\nthe end of the kmemdup()ed beacon buffer.\n\nPass the number of element bytes available at the suite list and reject\na count that does not fit, as commit e667aee1c192 (\"wifi: mwifiex: bound\nthe pairwise-cipher OUI walk to the IE length\") did for mwifiex.",
-    "references": [
-      "https://git.kernel.org/stable/c/96b20f09d6545a16c5bdbf6b42d5628f55c7fbcb",
-      "https://git.kernel.org/stable/c/f6d742916d3209ec101bcb1aed069dc93a8bc50d"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.2,
-    "epss_percentile": 16.3,
-    "score_breakdown": {
-      "base_cvss": 40.5,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H",
-    "tags": [],
-    "intel_score": 50.5,
-    "reasons": [
-      "recently modified (last 48h)"
     ]
   },
   {
@@ -23635,42 +23824,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-147727",
-    "published": "2026-12-23T05:19:52.587",
-    "last_modified": "2026-12-23T05:19:52.770",
-    "cvss_v3": 8.1,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "The Modula Image Gallery – Photo Grid & Video Gallery plugin for WordPress is vulnerable to unauthorized file deletion in all versions up to, and including, 3.0.22 The vulnerability exists because the `maybe_delete_folder_import_source()` function's authorization gate — `Modula_Folder_Import_Path::authorize_import()` — fails to perform any ownership check on the user-supplied `file` parameter when the path resolves to NULL (an \"orphan\"), returning `true` unconditionally; this occurs because Modula crop derivatives recorded in `image_meta.resized_images` and image-optimizer derivatives such as `.webp` siblings are absent from the attachment catalog built by `resolve_folder_import_attachment()`, causing them to always resolve as orphans. This makes it possible for authenticated attackers with Author-level access and above to delete valid-image files under `wp-content/uploads` that belong to other users — specifically Modula crop derivatives and optimizer derivative files whose URLs are publicly advertised in srcset output — causing cross-user integrity and availability loss of site imagery. Exploitation requires the attacker to own or convert a gallery to Beta status to satisfy the `is_beta_gallery` permission callback on the `/modula/v2/gallery/{id}/upload/import-media-file` REST endpoint; files outside `wp-content/uploads`, including `wp-config.php`, and non-image files cannot be deleted due to the realpath confinement and `media_handle_sideload` image-validation check.",
-    "references": [
-      "https://plugins.trac.wordpress.org/browser/modula-best-grid-gallery/",
-      "https://plugins.trac.wordpress.org/browser/modula-best-grid-gallery/tags/3.0.22/includes/admin/helpers/class-modula-folder-import-path.php#L180",
-      "https://plugins.trac.wordpress.org/browser/modula-best-grid-gallery/tags/3.0.22/includes/admin/helpers/class-modula-gallery-upload.php#L2099",
-      "https://plugins.trac.wordpress.org/browser/modula-best-grid-gallery/tags/3.0.22/includes/admin/helpers/class-modula-gallery-upload.php#L287",
-      "https://plugins.trac.wordpress.org/browser/modula-best-grid-gallery/tags/3.0.22/includes/v2/rest/class-gallery-upload-controller.php#L600",
-      "https://plugins.trac.wordpress.org/changeset/3873002/modula-best-grid-gallery/trunk/includes/admin/helpers/class-modula-gallery-upload.php",
-      "https://www.wordfence.com/threat-intel/vulnerabilities/id/00864706-c4f8-4b17-b027-726a39b235d4?source=cve"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.9,
-    "epss_percentile": 62.3,
-    "score_breakdown": {
-      "base_cvss": 40.5,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:H",
-    "tags": [],
-    "intel_score": 50.5,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-147759",
     "published": "2026-12-23T05:19:52.810",
     "last_modified": "2026-12-23T19:18:06.600",
@@ -23708,44 +23861,6 @@
     "intel_score": 50.5,
     "reasons": [
       "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-138762",
-    "published": "2026-12-23T07:18:03.670",
-    "last_modified": "2026-12-23T07:18:05.510",
-    "cvss_v3": 7.5,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Dell iDRAC Service Module (iSM), versions prior to 6.2.0.0, contains an Integer Overflow to Buffer Overflow vulnerability in the iDRAC Service Module. An unauthenticated attacker with remote access could potentially exploit this vulnerability, leading to Denial of service.",
-    "references": [
-      "https://www.dell.com/support/kbdoc/en-us/000540878/dsa-2026-535-security-update-for-dell-idrac-service-module-vulnerabilities"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.9,
-    "epss_percentile": 61.6,
-    "score_breakdown": {
-      "base_cvss": 37.5,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: dos",
-          "points": 3
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-    "tags": [
-      "dos"
-    ],
-    "intel_score": 50.5,
-    "reasons": [
-      "recently modified (last 48h)",
-      "dos+3"
     ]
   },
   {
@@ -25263,35 +25378,46 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-139082",
-    "published": "2026-11-30T14:18:15.883",
-    "last_modified": "2026-12-23T10:18:30.087",
-    "cvss_v3": 8.0,
+    "cve_id": "CVE-2026-159296",
+    "published": "2026-12-25T00:21:06.067",
+    "last_modified": "2026-12-25T00:21:06.320",
+    "cvss_v3": 7.5,
     "severity": "HIGH",
     "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nBluetooth: L2CAP: hold conn->lock for __l2cap_ecred_conn_rsp_defer\n\n__l2cap_ecred_conn_rsp_defer() > __l2cap_chan_list_id() accesses\nconn->chan_l which is guarded by conn->lock. The lock fails to be held\nwhen calling from l2cap_sock.c.\n\nFix by using l2cap_chan_conn_lock(), and taking the locks in required\norder l2cap_conn::lock > l2cap_chan::lock > sk.  Leave fast path with\nsk->sk_state precheck.  Move the L2CAP defer handling to\nl2cap_sock_defer().\n\nThe code should also take l2cap_chan_lock() for sibling channels, but\nthat needs separate fix due to lock nesting.",
+    "summary": "A vulnerability was detected in Linksys MR7350 1.1.7.216943. This affects an unknown part of the file /etc/init.d/service_httpd/lighttpd-rainier-conf.lua of the component Web Server. The manipulation results in resource consumption. The attack may be performed from remote. The exploit is now public and may be used.",
     "references": [
-      "https://git.kernel.org/stable/c/32d86e048d8efedb7aa6cbbd3c36c3c435401c92",
-      "https://git.kernel.org/stable/c/878dd63b28288fb36acc187e27b7d4f86ffdaac7",
-      "https://git.kernel.org/stable/c/920983ddbb607445e1b5730229f1ab66d9ec7c83"
+      "https://github.com/Xuan-crane/IoT-CVE-Records/tree/main/Linksys/80-linksys-mr7350-dos-maxconn42",
+      "https://vuldb.com/cve/CVE-2026-159296",
+      "https://vuldb.com/submit/1159399",
+      "https://vuldb.com/vuln/464929",
+      "https://vuldb.com/vuln/464929/cti",
+      "https://www.linksys.com/"
     ],
     "source": "NVD",
     "cisa_kev": false,
     "ransomware_campaign": false,
-    "pre_auth": false,
+    "pre_auth": true,
     "weaponized": false,
-    "epss": 0.6,
-    "epss_percentile": 51.2,
+    "epss": 0.8,
+    "epss_percentile": 58.7,
     "score_breakdown": {
-      "base_cvss": 40.0,
+      "base_cvss": 37.5,
       "freshness": 10,
-      "components": []
+      "components": [
+        {
+          "signal": "Tag: dos",
+          "points": 3
+        }
+      ]
     },
-    "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [],
-    "intel_score": 50.0,
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+    "tags": [
+      "dos"
+    ],
+    "intel_score": 50.5,
     "reasons": [
-      "recently modified (last 48h)"
+      "recently modified (last 48h)",
+      "dos+3"
     ]
   },
   {
@@ -25350,38 +25476,6 @@
     "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:L",
     "tags": [],
     "intel_score": 50.0,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-139085",
-    "published": "2026-11-30T14:18:16.300",
-    "last_modified": "2026-12-23T10:18:30.503",
-    "cvss_v3": 7.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nBluetooth: L2CAP: fix race condition in l2cap_sock_shutdown()\n\nl2cap_sock_shutdown() has the race condition\n\n    [Task 1]                      [Task 2]\n    l2cap_sock_shutdown           l2cap_sock_connect\n      l2cap_chan_lock               l2cap_chan_connect\n      conn = ... /* == NULL*/\n      l2cap_chan_unlock ------------> l2cap_chan_lock\n      if (conn) /* false */\n                                      __l2cap_chan_add(conn, chan)\n      l2cap_chan_lock <-------------- l2cap_chan_unlock\n      l2cap_chan_close /* chan->conn->lock not held! */\n\nconn->lock protects conn->chan_l and is not properly held here.\n\nUse the l2cap_chan_close_unlocked() helper that ensures conn->lock is\nheld for l2cap_chan_close().",
-    "references": [
-      "https://git.kernel.org/stable/c/6dbe2ac00eb330be99898cd390be883221d6d156",
-      "https://git.kernel.org/stable/c/79ff49a72c06abdf76872dccc687e2a83c4f407f",
-      "https://git.kernel.org/stable/c/d087cfe0c3896c092dc88d95b6512f368dac8888"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.3,
-    "epss_percentile": 27.1,
-    "score_breakdown": {
-      "base_cvss": 39.0,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [],
-    "intel_score": 49.0,
     "reasons": [
       "recently modified (last 48h)"
     ]
@@ -26917,236 +27011,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-146249",
-    "published": "2026-12-22T14:19:30.497",
-    "last_modified": "2026-12-23T06:18:09.267",
-    "cvss_v3": 7.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/amdgpu: switch vm->tlb_seq to dma_fence_chain handling v4\n\nThe vm->tlb_seq handling for per VMID based TLB invalidation was always\nrather fragile and relied on grabbing the dma_fence spinlock to make sure\nthat callbacks executed in the right order. Otherwise it could happen that\ndifferent callbacks raced with each other (e.g. callback 1 starting\nworker while callback 2 incremented the sequence which is read by\nworker).\n\nAlan now pointed out that even this doesn't work correctly because\ndifferent PTDE/PTE updates might use different locks and their signaling\nis not necessarily in the same order and on the same GPU.\n\nDitch the whole approach and drop the callback, instead use a\ndma_fence_chain to track all PDE/PTE updates and just iterate over them\nto get the last completed one when asked. Also make sure that PDE updates\nuse the same path as PTE updates for consistency.\n\nThis not only fixes rare GPU page faults in the kernel queues but also\npotentially issues with the user queues should a PDE update make a TLB\ninvalidation necessary.\n\nv2: also handle the case where the chain head is already signaled as\n    pointed out by Alan.\nv3: keep stub fence and add NULL pointer check for CPU update\nv4: fix memory leak in amdgpu_vm_update_pdes and improve GC.\n\n(cherry picked from commit d4ff70871a0040681ae577f1a617d54a18cd152c)",
-    "references": [
-      "https://git.kernel.org/stable/c/512bf5c2e57d4b4a139fdc3ab055e069630ac897",
-      "https://git.kernel.org/stable/c/c59b0a0e858292043a357e66c238e8a8d15afdfa"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.2,
-    "epss_percentile": 4.9,
-    "score_breakdown": {
-      "base_cvss": 39.0,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [],
-    "intel_score": 49.0,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-146253",
-    "published": "2026-12-22T14:19:31.040",
-    "last_modified": "2026-12-23T06:18:09.450",
-    "cvss_v3": 7.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nudp: only quit inuse scan early on identical SO_REUSEPORT sockets\n\nCommit df560056d960 (\"udp: inuse checks can quit early for reuseport\")\noptimized udp_lib_lport_inuse() and udp_lib_lport_inuse2() to return 0\nimmediately upon encountering the first same-UID SO_REUSEPORT socket\nthat matches under wildcard conflict rules.\n\nHowever, a socket that matches under wildcard rules (or shares only a\nrelaxed subset of bind attributes) does not guarantee that the remaining\nsockets in hslot->head or hslot2->head are conflict-free for the new\nsocket. Because IPv4 UDP sockets prepend to the head of the hash chain,\nan unprivileged local user can bind a non-conflicting SO_REUSEPORT\nsocket (e.g., 127.0.0.2:PORT) ahead of another user's exclusive\n127.0.0.1:PORT UDP listener, then bind 0.0.0.0:PORT (returning early on\n127.0.0.2:PORT without reaching the exclusive listener), and finally\nbind 127.0.0.1:PORT at the head of hslot2->head to intercept cross-UID\nUDP datagrams.\n\nOnly take the O(1) early exit when sk and sk2 share the exact same\nconflict domain (sk_family, ipv6_only_sock(), sk_bound_dev_if,\nsk_reuse, and exact receive address via inet_rcv_saddr_equal() with\nmatch_wildcard=false), and continue scanning the hash chain otherwise.\nThis preserves O(1) bind scaling for identical SO_REUSEPORT groups while\npreventing cross-UID conflict checks from being skipped.\n\nThis issue was discovered with an AI-assisted code review tool (ARTIST)\nand reproduced in QEMU/KVM on an unmodified v7.4-rc3 kernel without\nkernel modifications or error injection; a standalone reproducer is\navailable on request. This revised exact-match fastpath patch was\ncompile-tested with -Werror and checked with checkpatch.pl --strict; it\nhas not yet been runtime-tested against the reproducer or kernel\nselftests.",
-    "references": [
-      "https://git.kernel.org/stable/c/4c12ee54adde78eb77e4ba0e91c2736df3cee6cf",
-      "https://git.kernel.org/stable/c/d77700039d09479f81f0bc8b73002af8ec95d3f7",
-      "https://git.kernel.org/stable/c/d9a0161cfc6ada586c691a9ada3936c672d37df9"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.2,
-    "epss_percentile": 7.4,
-    "score_breakdown": {
-      "base_cvss": 39.0,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [],
-    "intel_score": 49.0,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-146303",
-    "published": "2026-12-22T14:19:37.073",
-    "last_modified": "2026-12-23T10:18:31.000",
-    "cvss_v3": 7.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmisc: fastrpc: avoid duplicate DMA mappings in fastrpc_create_maps()\n\nDMA handles passed as invoke arguments (scalars beyond nbufs) may refer\nto the same dma_buf fd as an input/output buffer argument. Taking an\nextra reference for such DMA handle maps leads to duplicate mappings and\nan unbalanced reference count, since DMA handle maps are released\nseparately when the DSP returns the fd through the fdlist.\n\nFix this by not taking an extra reference for DMA handle arguments\n(take_ref = false) and tagging them with FASTRPC_MAP_DMA_HANDLE. As\nthese maps are borrowed references, fastrpc_get_args() re-validates the\nmap via fastrpc_map_lookup() before dereferencing it, so it is not used\nafter being freed. fastrpc_put_args() only releases maps flagged as\nFASTRPC_MAP_DMA_HANDLE and clears the flag to guarantee the map is freed\nexactly once.",
-    "references": [
-      "https://git.kernel.org/stable/c/2c63a72be4d33b806288947c514d41516626a7c3",
-      "https://git.kernel.org/stable/c/74f6b5d3dfdfe1924a892827b8e7413428c9de5d",
-      "https://git.kernel.org/stable/c/f116b7202308edfe857ce95e9de5f806fbb6448e"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.2,
-    "epss_percentile": 5.2,
-    "score_breakdown": {
-      "base_cvss": 39.0,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [],
-    "intel_score": 49.0,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-146339",
-    "published": "2026-12-22T14:19:41.510",
-    "last_modified": "2026-12-23T06:18:14.373",
-    "cvss_v3": 7.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmemstick: mspro_block: wait for running dispatches in mspro_block_stop()\n\nmspro_block_stop() only calls blk_mq_stop_hw_queues() once it sees that\nmsb->block_req is NULL. That marks the queues stopped so that no new\ndispatch starts, but does not wait for dispatches that are already\nrunning. In this case, a request can start just after\nmspro_block_stop() has returned, causing a race condition.\n\nStop the queues before checking msb->block_req, and use\nblk_mq_wait_quiesce_done() to wait for running ->queue_rq() calls to\nreturn. The existing loop then waits for the current request to finish\nbefore mspro_block_stop() returns.",
-    "references": [
-      "https://git.kernel.org/stable/c/2b2932df3f8e7dcc5f07563d93562036d7ec2972",
-      "https://git.kernel.org/stable/c/82a4c99546ad5c4d8cd24e9c9b76008c938e81f6",
-      "https://git.kernel.org/stable/c/9b92bafdcdb5b6661cd701508a7d464ad713aae7",
-      "https://git.kernel.org/stable/c/9e1facd658066e9b3bb4f2176eeb67aa93fac7ee",
-      "https://git.kernel.org/stable/c/b2500658fed1be1b79bee3a819164e5f05ae3e26"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.2,
-    "epss_percentile": 5.4,
-    "score_breakdown": {
-      "base_cvss": 39.0,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [],
-    "intel_score": 49.0,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-146340",
-    "published": "2026-12-22T14:19:41.623",
-    "last_modified": "2026-12-23T06:18:14.543",
-    "cvss_v3": 7.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmemstick: mspro_block: don't hand a finished request back to the host\n\nWhen a block request ends, mspro_block_complete_req() clears\nmsb->block_req, completes card->mrq_complete and returns 0.\nHost drivers take a 0 return from memstick_next_req() to mean that\n*mrq holds a new request, so the host issues card->current_mrq again\neven though it has already finished.\n\nAt the same time, msb->block_req being NULL allows mspro_queue_rq() to\npass the check and queue another request, causing a race condition\nthat rewrites card->current_mrq while the host is executing it.\n\nReturn -EAGAIN instead, as the function already does when there is no\nblock request.",
-    "references": [
-      "https://git.kernel.org/stable/c/09a84430061d5f4cd546de77913ba2881926529a",
-      "https://git.kernel.org/stable/c/1f05a79118b93d601bce2e54608f61f4d234f41b",
-      "https://git.kernel.org/stable/c/252de7c884408e500e14a628f3ad0df5704ebbe4",
-      "https://git.kernel.org/stable/c/60eccabe90ec6e43b80ce0a7687f94dbb7dd3552",
-      "https://git.kernel.org/stable/c/e9003c64510d41ffd1cd4ae1bae11648571587c1",
-      "https://git.kernel.org/stable/c/fbdc2a1561132a2324abad5f1f8778081eaed5e2"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.2,
-    "epss_percentile": 5.5,
-    "score_breakdown": {
-      "base_cvss": 39.0,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [],
-    "intel_score": 49.0,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-146341",
-    "published": "2026-12-22T14:19:41.750",
-    "last_modified": "2026-12-23T06:18:14.723",
-    "cvss_v3": 7.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: intel/ipu6: serialize vma_list accesses in the DMA ops\n\nThe ipu6 driver's vma_list data structure may be accessed from several\nprocesses simultaneously but there was no attempt made to serialise access\nto it. Do that now to avoid possible corruption.",
-    "references": [
-      "https://git.kernel.org/stable/c/870d766e75582759e2cb3d214a4c39aad4b031ea",
-      "https://git.kernel.org/stable/c/8961d5d2685c8728bdceeb919a324379603f50f1",
-      "https://git.kernel.org/stable/c/e7afe5eb378419beab412e30ad8d9b163032cb48",
-      "https://git.kernel.org/stable/c/f61fac1e87bba0f089d0a494fd155916f3f983fa"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.2,
-    "epss_percentile": 5.4,
-    "score_breakdown": {
-      "base_cvss": 39.0,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [],
-    "intel_score": 49.0,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-146343",
-    "published": "2026-12-22T14:19:41.983",
-    "last_modified": "2026-12-23T06:18:15.077",
-    "cvss_v3": 7.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: videobuf2: publish buffers in bufs_bitmap under mmap_lock\n\nvb2_mmap() only takes q->mmap_lock, not the main queue lock (q->lock).\nTo keep vb2_mmap() safe, newly allocated buffers must not become visible\nin vb2_get_buffer() until they are fully initialized and q->mmap_lock is\nheld.\n\nCommit a286b0837e13 (\"media: core: Add bitmap manage bufs array entries\")\nstarted setting q->bufs_bitmap inside __vb2_queue_alloc() before buffer\nmemory is allocated and without holding q->mmap_lock. As a result:\n\n- A concurrent mmap() can find a half-initialized buffer, and if buffer\n  allocation or .buf_init() fails, __vb2_queue_alloc() frees that buffer\n  without holding q->mmap_lock, causing a use-after-free in vb2_mmap().\n- If fewer buffers are allocated than requested, they are already\n  counted as active in q->bufs_bitmap before .queue_setup() checks\n  whether the smaller count is acceptable.\n\nFix this by keeping new buffers only in q->bufs[] during allocation and\nsetting their bits in q->bufs_bitmap under q->mmap_lock once allocation\nand .queue_setup() succeed, and let __vb2_queue_free() read q->bufs[]\ndirectly when cleaning up unexposed buffers.",
-    "references": [
-      "https://git.kernel.org/stable/c/11f186f4d3138575ed0a1a4bf9a4974b92fbef1a",
-      "https://git.kernel.org/stable/c/7bfb037c6e65ba090e90418890784ad7a2c8fd92",
-      "https://git.kernel.org/stable/c/912164ca7927eb09a72da0919078c0770f67cb3a",
-      "https://git.kernel.org/stable/c/a91d60d1dd521b905130b7d9a1cc1c2a581c02d3"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.2,
-    "epss_percentile": 4.9,
-    "score_breakdown": {
-      "base_cvss": 39.0,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [],
-    "intel_score": 49.0,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-102743",
     "published": "2026-12-22T22:19:42.867",
     "last_modified": "2026-12-23T15:20:21.210",
@@ -27423,69 +27287,6 @@
     "weaponized": false,
     "epss": 0.3,
     "epss_percentile": 29.4,
-    "score_breakdown": {
-      "base_cvss": 38.5,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H",
-    "tags": [],
-    "intel_score": 48.5,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-152760",
-    "published": "2026-12-15T19:19:36.547",
-    "last_modified": "2026-12-23T11:18:05.963",
-    "cvss_v3": 7.7,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "A flaw was found in org.jgroups:jgroups. The X509Token authentication protocol uses a shared Cipher instance without synchronization, which can produce incorrect decryption results when multiple members join concurrently. Join tokens are not bound to a nonce, timestamp, or sender address, so a captured AUTH message can be replayed to impersonate a cluster member, and decrypted secrets are compared case-insensitively while RSA (PKCS#1 v1.5) is used by default. Exploitation requires AUTH to be explicitly configured with X509Token without transport-layer encryption.",
-    "references": [
-      "https://access.redhat.com/security/cve/CVE-2026-152760",
-      "https://bugzilla.redhat.com/show_bug.cgi?id=2599659",
-      "https://github.com/belaban/JGroups/tree/jgroups-5.5.8.Final"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.3,
-    "epss_percentile": 30.1,
-    "score_breakdown": {
-      "base_cvss": 38.5,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:L",
-    "tags": [],
-    "intel_score": 48.5,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-146307",
-    "published": "2026-12-22T14:19:37.487",
-    "last_modified": "2026-12-23T06:18:13.160",
-    "cvss_v3": 7.7,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: nxpwifi: validate command response size against buffer length\n\nnxpwifi_process_cmdresp() reads the firmware-provided resp->size field\nand passes it to individual command handlers that use it to determine\nhow much data to process, but never validates it against the actual\nresponse buffer length. A firmware response with an inflated size\nfield causes subsequent handlers to read past the buffer.\n\nAdd a check early in command response processing that validates the\ndeclared response size fits within the response skb.",
-    "references": [
-      "https://git.kernel.org/stable/c/e41728c9be375487dbe72297249910a70201b480",
-      "https://git.kernel.org/stable/c/e6af8fff2c954ea19f49fefc8b016489716a9ef3"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.2,
-    "epss_percentile": 5.8,
     "score_breakdown": {
       "base_cvss": 38.5,
       "freshness": 10,
@@ -28707,173 +28508,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-146284",
-    "published": "2026-12-22T14:19:34.670",
-    "last_modified": "2026-12-23T06:18:10.870",
-    "cvss_v3": 7.5,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: wake up blocked senders when no sf left\n\nWhen an MPTCP socket moves to TCP_CLOSE because its last subflow is\nclosed, after the close timeout or not, sk_shutdown was not updated, and\nno error was set in most cases. A thread blocked in send() was then\nnever woken up for good.\n\nSet SEND_SHUTDOWN in these cases: no more data can be sent. The blocked\nsend() then returns EPIPE, as a send() called after the close timeout\nalready does. Reporting another error first, e.g. ETIMEDOUT as TCP does\nafter a timeout, would change the behaviour seen by the applications:\nthis is left for net-next.\n\nThis was reported on GitHub, with a reproducer: the only subflow dies by\nRTO, and send() was never woken up, while it returned ETIMEDOUT after a\nfew seconds with TCP. With this patch, send() returns EPIPE after the\nsubflow timeout (like TCP) and the close timeout (by default at 60\nseconds). This is also validated with new Packetdrill tests, with the\nclose timeout, and with a reset received in CLOSE_WAIT. Without this\npatch, send() stayed blocked in both cases:\n\n  close_timeout_blocked_send.pkt:24: runtime error: exiting while a blocking system call is in progress\n  close_wait_reset_blocked_send.pkt:25: runtime error: exiting while a blocking system call is in progress",
-    "references": [
-      "https://git.kernel.org/stable/c/275e48ea847114e82b7ec9d65ae2226c39131a6f",
-      "https://git.kernel.org/stable/c/305827d15e56be77d525cc339829d1181ac81fc0",
-      "https://git.kernel.org/stable/c/9b69b178aa4a78e7ef4f14e3624fbf7d1ebed2bc",
-      "https://git.kernel.org/stable/c/b4772b4e58f14afc4773a86a1d64f649b711ba19",
-      "https://git.kernel.org/stable/c/e196467dd90521b41c24dc58d386f7d87543c8b5"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.5,
-    "epss_percentile": 46.9,
-    "score_breakdown": {
-      "base_cvss": 37.5,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-    "tags": [],
-    "intel_score": 47.5,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-146288",
-    "published": "2026-12-22T14:19:35.177",
-    "last_modified": "2026-12-23T06:18:11.760",
-    "cvss_v3": 7.5,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: count orphans as TCP does\n\nThe MPTCP sockets orphaned by close() were not counted in\ntcp_orphan_count, contrary to TCP: tcp_max_orphans did not limit them,\nand they were not visible in /proc/net/sockstat.\n\nThis is all the more needed since commit \"mptcp: keep an orphan while it\ncan send its data\": an orphan can then be kept longer than its close\ntimeout, e.g., as Sashiko noticed, by a peer acking the data at the TCP\nlevel only, without moving the DATA_ACK.\n\nCount them, and as TCP does, reset an orphan when there are too many\norphans, or when TCP uses too much memory: at close(), and when its\nclose timeout expires while it is kept to send its data. This is similar\nto what tcp_out_of_resources() does from the TCP timers, without the\nstricter limit for the stalled orphans. These resets are counted in\nTCPAbortOnMemory, not in a new MPTCP counter: the MPTCP orphans now\nshare the TCP orphan count and limits.\n\nThis has been found by a review agent, and validated with a script\nclosing 8 connections whose peer doesn't read, with tcp_max_orphans set\nto 4: the MPTCP orphans were all kept, without being counted, while\nother orphans were reset. Now, only 5 or 6 are kept, vs 4 or 5 with TCP,\nwhich also checks the limit from the timers of its orphans.",
-    "references": [
-      "https://git.kernel.org/stable/c/268d209749faeaddd6dc8223a837d70f777ebe38",
-      "https://git.kernel.org/stable/c/31771436ca783b6da136f21fa38dd97027ec8126",
-      "https://git.kernel.org/stable/c/8d0127f2d6f4e1e9c72649e76bde3953516bb163"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.5,
-    "epss_percentile": 45.7,
-    "score_breakdown": {
-      "base_cvss": 37.5,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-    "tags": [],
-    "intel_score": 47.5,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-146289",
-    "published": "2026-12-22T14:19:35.290",
-    "last_modified": "2026-12-23T06:18:12.063",
-    "cvss_v3": 7.5,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: limit an orphan probing a zero window\n\nSince the previous commit, an orphan with data to send is kept while\nthe peer acks something, at least the window probes: a peer keeping its\nwindow closed, e.g. not reading, could then keep the orphan forever.\n\nTCP limits this for its orphans: tcp_probe_timer() aborts them instead\nof probing again after the max interval. The subflows of an MPTCP orphan\nare not orphaned: they probe again then, and back off once more, up to\ntcp_retries2. So check if TCP would have aborted them, when the close\ntimeout expires. Same with data in flight, when the peer has shrunk its\nwindow to zero: tcp_retransmit_timer() only aborts orphans then.\n\nTwo corner cases needing non-default settings are not covered, which is\nfine: an idle subflow refreshed by keepalives still keeps the orphan\nwhen the stale detection is disabled, and tcp_orphan_retries is ignored.\n\nThis was found by an AI code review agent, while reviewing the previous\ncommit. With its reproducer and a long pause, the orphan was kept until\nthe end of the pause. It is now reset as TCP does, respecting\ntcp_retries2.\n\nNote for the backports: this patch is needed with the previous one, and\nbefore v6.15, tcp_rto_max() can be replaced by TCP_RTO_MAX.",
-    "references": [
-      "https://git.kernel.org/stable/c/0d3e282cfc3542f17a6e5dc1726a3ceca358a90e",
-      "https://git.kernel.org/stable/c/151a4ec1475fe4b54d2ac3aa8178ec44cc951c40",
-      "https://git.kernel.org/stable/c/b3d69f39eef383dcb7c2a9998dd6432767bf7a51"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.5,
-    "epss_percentile": 45.7,
-    "score_breakdown": {
-      "base_cvss": 37.5,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-    "tags": [],
-    "intel_score": 47.5,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-146325",
-    "published": "2026-12-22T14:19:39.690",
-    "last_modified": "2026-12-23T06:18:13.477",
-    "cvss_v3": 7.5,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvme: bound the reservation report retry loop\n\nnvme_pr_read_reservation() first reads the reservation status header to\nlearn the number of registrants, allocates a buffer of that size, and\nthen reads the full status.  If the registrant count changed in between,\nit frees the buffer and jumps back to get_num_regs.  There is no limit on\nthe number of retries:\n\n\tif (num_regs != get_unaligned_le16(&rse->regctl)) {\n\t\tkfree(rse);\n\t\tgoto get_num_regs;\n\t}\n\nThe count comes from the controller and a target that keeps flipping it\n(possible for a malicious NVMe-oF target) makes the ioctl loop forever.\nEach iteration issues two Reservation Report commands and allocates up\nto struct_size(..., 65535) bytes, and the calling process ends up in an\nuninterruptible loop that cannot be killed.  Daemons that issue this\nioctl, such as cluster lock managers, get stuck with it.\n\nAllow the retry only a few times and report -EAGAIN when the controller\nstill does not provide a consistent report.",
-    "references": [
-      "https://git.kernel.org/stable/c/0e4a03256fa381bda5df79ba52fba271147dffc5",
-      "https://git.kernel.org/stable/c/8040f1a9e15e97576e5dddc663b78e82b66efb01",
-      "https://git.kernel.org/stable/c/990d125f3d6b828d92ee026444d6d588ac79695c",
-      "https://git.kernel.org/stable/c/db524f4081b8321b2fc9bede7449732327ec466e",
-      "https://git.kernel.org/stable/c/e02b31c13e4e19e41daee4920f427b3800b7f28d"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.5,
-    "epss_percentile": 47.3,
-    "score_breakdown": {
-      "base_cvss": 37.5,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-    "tags": [],
-    "intel_score": 47.5,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-146326",
-    "published": "2026-12-22T14:19:39.817",
-    "last_modified": "2026-12-23T06:18:13.660",
-    "cvss_v3": 7.5,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvme-tcp: avoid overflow in the R2T length check\n\nnvme_tcp_handle_r2t() checks the R2T length with\n\n\tif (unlikely(req->data_sent + r2t_length > req->data_len))\n\ndata_sent is a size_t, which is 32 bits wide on 32-bit architectures,\nand r2t_length comes from the controller. A large r2t_length can make\nthe sum wrap around and pass the check. Compare against the remaining\nlength instead; data_sent never exceeds data_len, so the subtraction\ncannot underflow.",
-    "references": [
-      "https://git.kernel.org/stable/c/08be423d20e892e2606172cf69015d34ac170786",
-      "https://git.kernel.org/stable/c/24a4b8425302cd39fce9e30046c376b261ea5f78",
-      "https://git.kernel.org/stable/c/68b74e1a5094beeb1cdb12cfcdf41e61ec43fc29",
-      "https://git.kernel.org/stable/c/b318eac2b68c3706e6634b6d11e36461d01e299a",
-      "https://git.kernel.org/stable/c/cf5e023267988b3b0a1332081109b9315f0923b2",
-      "https://git.kernel.org/stable/c/d5e25831de78dcfb32c002d85ed3374855479d36"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.6,
-    "epss_percentile": 49.5,
-    "score_breakdown": {
-      "base_cvss": 37.5,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-    "tags": [],
-    "intel_score": 47.5,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-156914",
     "published": "2026-12-22T17:19:12.260",
     "last_modified": "2026-12-24T20:19:25.003",
@@ -29280,40 +28914,6 @@
     "weaponized": false,
     "epss": 0.6,
     "epss_percentile": 49.4,
-    "score_breakdown": {
-      "base_cvss": 37.5,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-    "tags": [],
-    "intel_score": 47.5,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-158151",
-    "published": "2026-12-23T06:18:20.653",
-    "last_modified": "2026-12-23T06:18:20.870",
-    "cvss_v3": 7.5,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "A vulnerability was determined in Netcore POWER 8L 3.0.8.904. This affects the function detect_connect_type/nc_uiname2if of the file get_wan_type.cgi of the component Get WAN Type CGI Action Handler. This manipulation of the argument uiname causes null pointer dereference. The attack may be initiated remotely. The exploit has been publicly disclosed and may be utilized. The vendor was contacted early about this disclosure but did not respond in any way.",
-    "references": [
-      "https://github.com/nenghun/IoT/blob/main/Netcore%20POWER%208L/Netcore%20POWER%208L_DOS4.md",
-      "https://vuldb.com/cve/CVE-2026-158151",
-      "https://vuldb.com/submit/1122219",
-      "https://vuldb.com/vuln/463934",
-      "https://vuldb.com/vuln/463934/cti"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.7,
-    "epss_percentile": 55.9,
     "score_breakdown": {
       "base_cvss": 37.5,
       "freshness": 10,
@@ -29837,6 +29437,76 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-159363",
+    "published": "2026-12-25T07:18:33.180",
+    "last_modified": "2026-12-25T07:18:33.647",
+    "cvss_v3": 7.5,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "A weakness has been identified in OpenAirInterface oai-cn5g-amf up to 2.2.2. This affects the function n1_n2_message_transfer of the file src/sbi/impl/N1N2MessageCollectionDocumentApiImpl.cpp of the component AMF SBI Interface. This manipulation causes uncaught exception. It is possible to initiate the attack remotely. The vendor was contacted early about this disclosure but did not respond in any way.",
+    "references": [
+      "https://vuldb.com/cve/CVE-2026-159363",
+      "https://vuldb.com/submit/1122458",
+      "https://vuldb.com/vuln/464990",
+      "https://vuldb.com/vuln/464990/cti"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 0.8,
+    "epss_percentile": 57.7,
+    "score_breakdown": {
+      "base_cvss": 37.5,
+      "freshness": 10,
+      "components": []
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+    "tags": [],
+    "intel_score": 47.5,
+    "reasons": [
+      "recently modified (last 48h)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-159364",
+    "published": "2026-12-25T07:18:33.707",
+    "last_modified": "2026-12-25T07:18:34.207",
+    "cvss_v3": 7.5,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "A security vulnerability has been detected in OpenAirInterface oai-cn5g-amf up to 2.2.1. This impacts the function n1_n2_message_transfer of the file src/sbi/impl/N1N2MessageCollectionDocumentApiImpl.cpp. Such manipulation of the argument bcEmptyAreaList leads to uncaught exception. It is possible to launch the attack remotely. Upgrading to version 2.2.2 will fix this issue. The name of the patch is 3be7ba23d207fd90b75299bfbf1d8c2cbb1d6b12. It is advisable to upgrade the affected component.",
+    "references": [
+      "https://github.com/openairinterface/oai-cn5g-amf/",
+      "https://github.com/openairinterface/oai-cn5g-amf/commit/3be7ba23d207fd90b75299bfbf1d8c2cbb1d6b12",
+      "https://github.com/openairinterface/oai-cn5g-amf/pull/3",
+      "https://github.com/openairinterface/oai-cn5g-amf/releases/tag/v2.2.2",
+      "https://vuldb.com/cve/CVE-2026-159364",
+      "https://vuldb.com/submit/1122461",
+      "https://vuldb.com/vuln/464991",
+      "https://vuldb.com/vuln/464991/cti"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 0.9,
+    "epss_percentile": 60.7,
+    "score_breakdown": {
+      "base_cvss": 37.5,
+      "freshness": 10,
+      "components": []
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+    "tags": [],
+    "intel_score": 47.5,
+    "reasons": [
+      "recently modified (last 48h)"
+    ]
+  },
+  {
     "cve_id": "CVE-2026-89058",
     "published": "2026-09-18T08:17:01.653",
     "last_modified": "2026-12-23T16:19:53.937",
@@ -29909,38 +29579,6 @@
       "components": []
     },
     "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [],
-    "intel_score": 47.0,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-146293",
-    "published": "2026-12-22T14:19:35.740",
-    "last_modified": "2026-12-23T06:18:12.283",
-    "cvss_v3": 7.4,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\npmdomain: core: Wait for device link removals before dropping genpd->dev\n\ngenpd->dev is embedded in struct generic_pm_domain and its release\nfunction is empty, so providers free the containing genpd with a plain\nkfree() once of_genpd_remove_last() returns, ignoring its refcount.\n\nSince genpd->dev is registered on the genpd provider bus, fw_devlink\ncreates device links to it, and those are torn down asynchronously.\nNothing made genpd_remove() wait for those teardowns, so the provider\ncould free the memory backing genpd->dev while the queued workers still\nused it.\n\nThis is reachable at boot on qrb2210, where the firmware rejects PC mode\nand psci_cpuidle_domain_probe() removes all the CPU PM domains before\nreturning -EPROBE_DEFER. The bug is asymptomatic on defconfig, but shows\nup when enabling KASAN or INIT_ON_FREE_DEFAULT_ON. In some builds, it\ncauses the kernel to crash a few hundred ms into the boot.\n\nCall device_link_wait_removal() before dropping the final reference. All\nlink removal work is queued from device_del(), via\ndevice_links_driver_cleanup() and device_links_purge(), which precedes\ngenpd_free_data(), and flush_workqueue() waits for it to complete.",
-    "references": [
-      "https://git.kernel.org/stable/c/5dd81b4cdc513860086d7c3bf5f9875595d812ff",
-      "https://git.kernel.org/stable/c/e279833a5362089b65aa512299782fccfc66e1ea",
-      "https://git.kernel.org/stable/c/f4191d4b022c8d0acaf061ed2005cacf7ae17b7e"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.2,
-    "epss_percentile": 5.9,
-    "score_breakdown": {
-      "base_cvss": 37.0,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
     "tags": [],
     "intel_score": 47.0,
     "reasons": [
@@ -30604,41 +30242,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-158532",
-    "published": "2026-12-23T12:18:18.627",
-    "last_modified": "2026-12-23T12:18:18.873",
-    "cvss_v3": 7.3,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "A vulnerability was determined in eosphoros-ai DB-GPT up to 0.8.3. This affects an unknown part of the file packages/dbgpt-app/src/dbgpt_app/openapi/api_v1/editor/api_editor_v1.py of the component Editor API. This manipulation of the argument db_name causes missing authorization. The attack is possible to be carried out remotely. The exploit has been publicly disclosed and may be utilized. The vendor was contacted early about this disclosure but did not respond in any way.",
-    "references": [
-      "https://github.com/eosphoros-ai/DB-GPT/",
-      "https://github.com/eosphoros-ai/DB-GPT/pull/3362",
-      "https://vuldb.com/cve/CVE-2026-158532",
-      "https://vuldb.com/submit/1123009",
-      "https://vuldb.com/vuln/464258",
-      "https://vuldb.com/vuln/464258/cti"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 0.5,
-    "epss_percentile": 45.8,
-    "score_breakdown": {
-      "base_cvss": 36.5,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
-    "tags": [],
-    "intel_score": 46.5,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-158554",
     "published": "2026-12-23T19:18:24.850",
     "last_modified": "2026-12-23T19:18:25.127",
@@ -30816,6 +30419,184 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-159295",
+    "published": "2026-12-25T00:21:05.680",
+    "last_modified": "2026-12-25T00:21:05.987",
+    "cvss_v3": 7.3,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "A security vulnerability has been detected in D-Link DIR-1260 up to 4.5.2. Affected by this issue is the function cpe_end_point of the file anweb. The manipulation of the argument Password leads to missing authentication. The attack is possible to be carried out remotely. The exploit has been disclosed publicly and may be used.",
+    "references": [
+      "https://github.com/Xuan-crane/IoT-CVE-Records/tree/main/D-Link/53-d-link-dir-1260-unauth-dmsd",
+      "https://vuldb.com/cve/CVE-2026-159295",
+      "https://vuldb.com/submit/1159394",
+      "https://vuldb.com/vuln/464928",
+      "https://vuldb.com/vuln/464928/cti",
+      "https://www.dlink.com/"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 1.0,
+    "epss_percentile": 64.2,
+    "score_breakdown": {
+      "base_cvss": 36.5,
+      "freshness": 10,
+      "components": []
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+    "tags": [],
+    "intel_score": 46.5,
+    "reasons": [
+      "recently modified (last 48h)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-159331",
+    "published": "2026-12-25T00:21:06.880",
+    "last_modified": "2026-12-25T00:21:07.180",
+    "cvss_v3": 7.3,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "A vulnerability was identified in Securo-Finance Securo up to 0.19.0. Affected by this issue is some unknown functionality of the file backend/app/core/config.py of the component JWT Authentication. Such manipulation leads to use of hard-coded cryptographic key\r . It is possible to launch the attack remotely. Upgrading to version 0.20.0 can resolve this issue. The name of the patch is 7e9ade1e97f8b6cf71143a61b3c0cf401e796f6d. It is recommended to upgrade the affected component.",
+    "references": [
+      "https://github.com/securo-finance/securo/",
+      "https://github.com/securo-finance/securo/commit/7e9ade1e97f8b6cf71143a61b3c0cf401e796f6d",
+      "https://github.com/securo-finance/securo/issues/1173",
+      "https://github.com/securo-finance/securo/pull/1467",
+      "https://github.com/securo-finance/securo/releases/tag/v0.20.0",
+      "https://vuldb.com/cve/CVE-2026-159331",
+      "https://vuldb.com/submit/1159682",
+      "https://vuldb.com/vuln/464961",
+      "https://vuldb.com/vuln/464961/cti"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 0.8,
+    "epss_percentile": 59.7,
+    "score_breakdown": {
+      "base_cvss": 36.5,
+      "freshness": 10,
+      "components": []
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+    "tags": [],
+    "intel_score": 46.5,
+    "reasons": [
+      "recently modified (last 48h)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-159336",
+    "published": "2026-12-25T01:18:34.203",
+    "last_modified": "2026-12-25T01:18:34.417",
+    "cvss_v3": 7.3,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "A flaw has been found in itsourcecode Stock Management System 1.0. The affected element is an unknown function of the file php_action/core.php. This manipulation causes missing authentication. Remote exploitation of the attack is possible. The exploit has been published and may be used.",
+    "references": [
+      "https://github.com/Kr1smi1e/submit/issues/22",
+      "https://itsourcecode.com/",
+      "https://vuldb.com/cve/CVE-2026-159336",
+      "https://vuldb.com/submit/1159725",
+      "https://vuldb.com/vuln/464966",
+      "https://vuldb.com/vuln/464966/cti"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 0.7,
+    "epss_percentile": 54.4,
+    "score_breakdown": {
+      "base_cvss": 36.5,
+      "freshness": 10,
+      "components": []
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+    "tags": [],
+    "intel_score": 46.5,
+    "reasons": [
+      "recently modified (last 48h)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-159342",
+    "published": "2026-12-25T02:19:17.663",
+    "last_modified": "2026-12-25T02:19:17.887",
+    "cvss_v3": 7.3,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "A weakness has been identified in PENTAMIS MIS-Final-Project up to 700fdefad283a7778efce8ee5d40ada43cf7543a. Affected by this issue is some unknown functionality of the file project_file_upload.php. This manipulation causes unrestricted upload. The attack can be initiated remotely. The exploit has been made available to the public and could be used for attacks. Continious delivery with rolling releases is used by this product. Therefore, no version details of affected nor updated releases are available. The project was informed of the problem early through an issue report but has not responded yet.",
+    "references": [
+      "https://github.com/PENTAMIS/MIS-Final-Project/",
+      "https://github.com/PENTAMIS/MIS-Final-Project/issues/4",
+      "https://vuldb.com/cve/CVE-2026-159342",
+      "https://vuldb.com/submit/1160067",
+      "https://vuldb.com/vuln/464972",
+      "https://vuldb.com/vuln/464972/cti"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 0.5,
+    "epss_percentile": 44.0,
+    "score_breakdown": {
+      "base_cvss": 36.5,
+      "freshness": 10,
+      "components": []
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+    "tags": [],
+    "intel_score": 46.5,
+    "reasons": [
+      "recently modified (last 48h)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-159350",
+    "published": "2026-12-25T04:18:09.677",
+    "last_modified": "2026-12-25T04:18:09.903",
+    "cvss_v3": 7.3,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "A vulnerability was identified in ImageCMS up to 4.12.1. This affects an unknown function of the file application/third_party/filemanager/config/config.php of the component Bundled Responsive FileManager. Such manipulation of the argument akey leads to missing authentication. The attack may be performed from remote. The exploit is publicly available and might be used. The project was informed of the problem early through an issue report but has not responded yet.",
+    "references": [
+      "https://github.com/imagecms/ImageCMS/",
+      "https://github.com/imagecms/ImageCMS/issues/112",
+      "https://vuldb.com/cve/CVE-2026-159350",
+      "https://vuldb.com/submit/1160540",
+      "https://vuldb.com/vuln/464979",
+      "https://vuldb.com/vuln/464979/cti"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": false,
+    "epss": 0.7,
+    "epss_percentile": 54.5,
+    "score_breakdown": {
+      "base_cvss": 36.5,
+      "freshness": 10,
+      "components": []
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+    "tags": [],
+    "intel_score": 46.5,
+    "reasons": [
+      "recently modified (last 48h)"
+    ]
+  },
+  {
     "cve_id": "CVE-2026-156000",
     "published": "2026-12-20T21:16:32.137",
     "last_modified": "2026-12-24T20:19:24.833",
@@ -30845,40 +30626,6 @@
       "components": []
     },
     "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [],
-    "intel_score": 46.0,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-146282",
-    "published": "2026-12-22T14:19:34.410",
-    "last_modified": "2026-12-23T06:18:10.687",
-    "cvss_v3": 7.2,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nselinux: prevent stale AVC insertions after policy changes\n\nA cache miss can compute a decision under the old policy and pass the\nlatest_notif check in avc_insert(), then be delayed until after a policy\nchange has flushed the AVC and updated latest_notif.  Inserting the old\ndecision at that point allows subsequent cache hits to keep using the\nold permissions, including permissions revoked by the new policy.\n\nKeep security_compute_av() and avc_insert() in one RCU read-side\ncritical section.  Both selinux_policy_commit() and security_set_bools()\npublish the new policy and wait for an RCU grace period before flushing\nthe AVC.  This ensures that insertions based on the old policy finish\nbefore the flush.  The sequence-number check alone cannot provide that\nguarantee, even when it takes the notification lock.\n\nThe insertion path uses nonblocking allocations and already runs under\nRCU when called from avc_has_extended_perms(), where the new read-side\ncritical section simply nests within the existing one.",
-    "references": [
-      "https://git.kernel.org/stable/c/1579a8e2fb79531824f378b36fe48ebc551ff566",
-      "https://git.kernel.org/stable/c/25c1ca537d7baaec72976f71cd3000b357cd35d5",
-      "https://git.kernel.org/stable/c/de870d5d7396362b521d790cf4c0c70ba4c43d08",
-      "https://git.kernel.org/stable/c/f8faa86e547e5370b759c8b28493f36ae542b924",
-      "https://git.kernel.org/stable/c/fa9ebafe0b4c3ad365f695d318e601971466d128"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.1,
-    "epss_percentile": 4.0,
-    "score_breakdown": {
-      "base_cvss": 36.0,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:C/C:H/I:H/A:N",
     "tags": [],
     "intel_score": 46.0,
     "reasons": [
@@ -31167,167 +30914,6 @@
       "components": []
     },
     "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:H",
-    "tags": [],
-    "intel_score": 45.5,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-146273",
-    "published": "2026-12-22T14:19:33.290",
-    "last_modified": "2026-12-23T06:18:10.337",
-    "cvss_v3": 7.1,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nksmbd: ignore the allocation size create context on a read-only share\n\nOn a read-only share, ksmbd refuses writes over SMB, even from a user\nwhose account could write the files in the underlying filesystem. Such\na user can still open an existing file for write on the share, but the\nWRITE requests that follow are refused.\n\nIf the open carries an SMB2_CREATE_ALLOCATION_SIZE create context,\nsmb2_open() still calls vfs_fallocate() on the file, and the filesystem\nallows it because of the user's write permission. The user can thereby\nreserve any amount of disk space through the read-only share, up to\nfilling the filesystem. The file's size and data do not change.\n\nIgnore the context on read-only shares. It requests space for a file\nbeing created or overwritten, and such a share permits neither.",
-    "references": [
-      "https://git.kernel.org/stable/c/6e969698c9eb6bcd4ec2c96f06a48f1b7ec5cf05",
-      "https://git.kernel.org/stable/c/6f25323b0a8a75824bd78f97b121b167932f5b2d",
-      "https://git.kernel.org/stable/c/fecd3599f21255553989b4a4303de77ec05ac556"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.4,
-    "epss_percentile": 36.9,
-    "score_breakdown": {
-      "base_cvss": 35.5,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:H",
-    "tags": [],
-    "intel_score": 45.5,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-146305",
-    "published": "2026-12-22T14:19:37.283",
-    "last_modified": "2026-12-23T06:18:12.993",
-    "cvss_v3": 7.1,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: nxpwifi: validate TID in ADDBA and DELBA command responses\n\nThe TID field in ADDBA and DELBA management frames is four bits wide, so a\npeer can put any value in the range 0-15 in it.  The firmware forwards the\nparsed frames to the driver as command responses and events, and\nnxpwifi_ret_11n_delba(), nxpwifi_ret_11n_addba_req() and\nnxpwifi_11n_delete_ba_stream() use that TID without validating it.\n\nThe TID is then used to index arrays that only have MAX_NUM_TID (8)\nentries: rx_reorder_tbl_ptr[], rx_reorder_tbl_lock[],\ntx_ba_stream_tbl_ptr[], tx_ba_stream_tbl_lock[] and aggr_prio_tbl[].  A\nTID in the range 8-15 therefore reads or writes past the end of these\narrays.  In particular, nxpwifi_del_ba_tbl() takes a spinlock at\npriv->tx_ba_stream_tbl_lock[tid] and nxpwifi_get_ba_tbl() walks a list at\npriv->tx_ba_stream_tbl_ptr[tid], so a peer can make the driver operate on\nunrelated memory.\n\nReject out-of-range TIDs at the entry of the three handlers.  This covers\nthe DELBA response, the ADDBA response and the DELBA event paths; the RX\nreorder data path has its own checks.",
-    "references": [
-      "https://git.kernel.org/stable/c/4f16fb6b01620c9e7f04f01643dbfc483ba13662",
-      "https://git.kernel.org/stable/c/7433b6cc9afcd26fb2211a837f977770efdf9033"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.2,
-    "epss_percentile": 13.5,
-    "score_breakdown": {
-      "base_cvss": 35.5,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H",
-    "tags": [],
-    "intel_score": 45.5,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-146336",
-    "published": "2026-12-22T14:19:41.087",
-    "last_modified": "2026-12-23T06:18:14.203",
-    "cvss_v3": 7.1,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmemstick: ms_block: don't erase the old block of an unmapped LBA\n\nmsb_update_block() checks for MS_BLOCK_INVALID before it sets the update\nflag on the old block, but then erases the old block unconditionally. For\nan LBA without a block, this tries to erase block 65535.\n\nmsb_erase_block() then calls msb_mark_block_unused() and sets the bit in\nerased_blocks_bitmap with pba 65535, so used_blocks_bitmap,\nfree_block_count[] and erased_blocks_bitmap are accessed out of bounds.\n\nUBSAN reported free_block_count[127] on the int[16] array.\n\nOnly erase the old block if there is one.",
-    "references": [
-      "https://git.kernel.org/stable/c/036a0be706251ec3c6460f53bf79ed28af26d93c",
-      "https://git.kernel.org/stable/c/67bc7e1ebb4c7c362e135bbf10edfe1ccb0f99a6",
-      "https://git.kernel.org/stable/c/6acaba380530e118ead695ab9b1ada0019775a0b",
-      "https://git.kernel.org/stable/c/7bd450521dc3a6e9aa1cdcfe3aa128fc9564512a",
-      "https://git.kernel.org/stable/c/a4b78fd9dd7aea9fe5a4e471de883b81563fc3f8",
-      "https://git.kernel.org/stable/c/a73aa0a1e3b7ce35ac1a70b0265c3fbd156f4c3d"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.2,
-    "epss_percentile": 5.1,
-    "score_breakdown": {
-      "base_cvss": 35.5,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:H",
-    "tags": [],
-    "intel_score": 45.5,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-146342",
-    "published": "2026-12-22T14:19:41.863",
-    "last_modified": "2026-12-23T06:18:14.900",
-    "cvss_v3": 7.1,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: intel/ipu6: move busy check to ipu6_isys_vidioc_s_fmt_vid_cap()\n\nipu6_isys_vidioc_try_fmt_vid_cap() rejected calls with -EBUSY when\nbuffers were allocated on the queue (vb2_is_busy()), although the V4L2\nspecification states that VIDIOC_TRY_FMT can be called at any time and\nnever returns EBUSY.\n\nConversely, ipu6_isys_vidioc_s_fmt_vid_cap() lacked the vb2_is_busy()\ncheck (unlike ipu6_isys_vidioc_s_fmt_meta_cap()) and ignored the return\nvalue of ipu6_isys_vidioc_try_fmt_vid_cap(). As a result, when a client\nissued VIDIOC_S_FMT while the queue was busy, try_fmt returned -EBUSY\nbefore clamping fields or computing bytesperline and sizeimage, and\ns_fmt copied the unvalidated user format into av->pix_fmt.\n\nCorrupting av->pix_fmt while buffers are allocated breaks subsequent\nbuffer preparation in ipu6_isys_buf_prepare(): if user-space left\nsizeimage as 0, the size > vb2_plane_size(vb, 0) check is bypassed and a\nmismatched bytesperline * height passed to vb2_set_plane_payload() can\ntrigger WARN_ON_ONCE(size > vb->planes[plane_no].length), or if\nVIDIOC_STREAMON follows, program the firmware to DMA a larger frame into\nsmaller buffers.\n\nMove the vb2_is_busy() check from ipu6_isys_vidioc_try_fmt_vid_cap() to\nipu6_isys_vidioc_s_fmt_vid_cap(), matching the meta capture callbacks.",
-    "references": [
-      "https://git.kernel.org/stable/c/06ace3d487f622b41f80026414c71c1a3d837afc",
-      "https://git.kernel.org/stable/c/361c975dcc65cd81106136704881e3647dc2fd9e",
-      "https://git.kernel.org/stable/c/37dde99e229c0fcaacbc406e9cc13a057744bb00",
-      "https://git.kernel.org/stable/c/494803a13a52e02ed8df87d41b2257bad924a3ae"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.2,
-    "epss_percentile": 6.2,
-    "score_breakdown": {
-      "base_cvss": 35.5,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:H",
-    "tags": [],
-    "intel_score": 45.5,
-    "reasons": [
-      "recently modified (last 48h)"
-    ]
-  },
-  {
-    "cve_id": "CVE-2026-130388",
-    "published": "2026-12-22T21:18:05.060",
-    "last_modified": "2026-12-23T05:19:45.713",
-    "cvss_v3": 7.1,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "A user with the Editor role who can edit a dashboard can move it into a folder they administer, gain Admin on it and grant themselves lasting permission to manage it, even after moving it back (improper privilege management).",
-    "references": [
-      "https://grafana.com/security/security-advisories/cve-2026-130388"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": false,
-    "epss": 0.4,
-    "epss_percentile": 38.0,
-    "score_breakdown": {
-      "base_cvss": 35.5,
-      "freshness": 10,
-      "components": []
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:H/A:N",
     "tags": [],
     "intel_score": 45.5,
     "reasons": [
@@ -32598,6 +32184,49 @@
     "weaponized": false,
     "epss": 0.2,
     "epss_percentile": 5.0,
+    "score_breakdown": {
+      "base_cvss": 35.0,
+      "freshness": 10,
+      "components": []
+    },
+    "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [],
+    "intel_score": 45.0,
+    "reasons": [
+      "recently modified (last 48h)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-159651",
+    "published": "2026-12-25T00:21:07.937",
+    "last_modified": "2026-12-25T18:18:57.640",
+    "cvss_v3": 7.0,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "anacron 2.3-46 through 2.3-53, including 2.3-50ubuntu1 in Ubuntu 26.10 (Stonking), has a local code-execution backdoor, exploitable by a user able to create /tmp content that matches a specific SHA-256 hash. This backdoored software executes by default, as root, in a current production non-LTS Linux desktop distribution. A mitigating factor is that exploitation generally requires local access, and the content that matches the specific hash may realistically only be known by the backdoor's author. 2.3-53.1 is a fixed version.",
+    "references": [
+      "https://archive.ubuntu.com/ubuntu/pool/main/a/anacron/anacron_2.3-50ubuntu1.debian.tar.xz",
+      "https://archive.ubuntu.com/ubuntu/pool/main/a/anacron/anacron_2.3-50ubuntu1_amd64.deb",
+      "https://salsa.debian.org/debian/anacron/-/commit/2a7124685dac58b8b3667e986593d77a60d7b5a7",
+      "https://salsa.debian.org/debian/anacron/-/commit/2ae4c0027845700e4ac8a9031c1804a0b318c8eb",
+      "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+      "https://archive.kali.org/kali/pool/main/a/anacron/anacron_2.3-53.debian.tar.xz",
+      "https://archive.kali.org/kali/pool/main/a/anacron/anacron_2.3-53_amd64.deb",
+      "https://github.com/ul0gic/anacron-check",
+      "https://lefteros.com/en/blog/anacron-backdoor-cve-2026-159651/",
+      "https://news.ycombinator.com/item?id=51041924",
+      "https://shattered.io/anacron-root-backdoor-cve-2026-159651-ubuntu-26-10-debian-forky-sid-dec-25/",
+      "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+      "https://www.pruva.dev/reproductions/REPRO-2026-00464",
+      "https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": false,
+    "weaponized": false,
+    "epss": 0.2,
+    "epss_percentile": 7.1,
     "score_breakdown": {
       "base_cvss": 35.0,
       "freshness": 10,
