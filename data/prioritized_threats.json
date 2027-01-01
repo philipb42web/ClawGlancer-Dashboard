@@ -700,64 +700,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-152654",
-    "published": "2026-12-17T20:18:28.637",
-    "last_modified": "2026-12-29T13:04:46.627",
-    "cvss_v3": 9.8,
-    "severity": "CRITICAL",
-    "affected": [],
-    "summary": "The management console REST API of SonicWall SMA 1000 Series appliances running firmware version 12.4.x has an authentication bypass vulnerability. A remote, unauthenticated attacker who can reach the management interface can read the appliance configuration, including can change security-relevant settings. On appliances where SSH is reachable, the attacker may be able to take control of the underlying operating system.",
-    "references": [
-      "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024",
-      "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-152654"
-    ],
-    "source": "NVD",
-    "cisa_kev": true,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": false,
-    "epss": 7.4,
-    "epss_percentile": 94.8,
-    "score_breakdown": {
-      "base_cvss": 49.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: edge_perimeter",
-          "points": 35
-        },
-        {
-          "signal": "Tag: auth_bypass",
-          "points": 25
-        },
-        {
-          "signal": "Pre-Auth Remote Execution",
-          "points": 25
-        },
-        {
-          "signal": "CISA KEV Active Exploit",
-          "points": 40
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "tags": [
-      "auth_bypass",
-      "cisa_kev",
-      "edge_perimeter",
-      "in_the_wild",
-      "pre_auth"
-    ],
-    "intel_score": 184.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "edge_perimeter+35",
-      "auth_bypass+25",
-      "Pre-Auth Remote Execution (+25)",
-      "CISA KEV active exploitation (+40)"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-58122",
     "published": "2026-07-09T22:17:09.363",
     "last_modified": "2026-12-30T03:25:42.300",
@@ -2566,6 +2508,66 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-160554",
+    "published": "2026-12-27T14:19:41.520",
+    "last_modified": "2027-01-01T14:18:42.627",
+    "cvss_v3": 7.5,
+    "severity": "HIGH",
+    "affected": [],
+    "summary": "ZanborPanel through 2.5 contains an SQL injection vulnerability in api/callback_zarinpal.php that allows unauthenticated attackers to inject SQL via the code GET parameter. Attackers can request the callback with crafted code, price and from_id parameters to read database contents, including user records and payment gateway settings.",
+    "references": [
+      "https://github.com/ZanborPanel/ZanborPanel/blob/2.5/api/callback_zarinpal.php#L3-L8",
+      "https://github.com/ZanborPanel/ZanborPanel/issues/18",
+      "https://github.com/ZanborPanel/ZanborPanel/releases/tag/2.5",
+      "https://www.vulncheck.com/advisories/zanborpanel-through-2.5-sql-injection-via-code-parameter-in-callback-zarinpal-php",
+      "https://github.com/ZanborPanel/ZanborPanel/issues/18"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": true,
+    "epss": 0.9,
+    "epss_percentile": 60.3,
+    "score_breakdown": {
+      "base_cvss": 37.5,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: edge_perimeter",
+          "points": 35
+        },
+        {
+          "signal": "Tag: sqli",
+          "points": 18
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+    "tags": [
+      "edge_perimeter",
+      "pre_auth",
+      "sqli",
+      "weaponized"
+    ],
+    "intel_score": 150.5,
+    "reasons": [
+      "recently modified (last 48h)",
+      "edge_perimeter+35",
+      "sqli+18",
+      "Pre-Auth Remote Execution (+25)",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
     "cve_id": "CVE-2026-107101",
     "published": "2026-12-14T20:18:33.380",
     "last_modified": "2026-12-31T05:19:34.173",
@@ -3832,6 +3834,59 @@
     ]
   },
   {
+    "cve_id": "CVE-2026-82515",
+    "published": "2026-12-29T14:19:58.973",
+    "last_modified": "2026-12-30T19:19:00.927",
+    "cvss_v3": 9.8,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "Pulumi MCP Server (@pulumi/mcp-server) from 0.1.6 and prior to 0.3.0 contains a missing authentication vulnerability in its HTTP transport, which binds to all interfaces by default and mints MCP sessions without any credential, combined with registry tools that pass a caller-supplied provider value to 'pulumi package get-schema', which fetches and runs the named provider. Unauthenticated remote attackers can make the server load and execute a provider of their choosing, achieving code execution as the server process with access to the operator's Pulumi access token and cloud credentials.",
+    "references": [
+      "https://registry.npmjs.org/@pulumi/mcp-server/-/mcp-server-0.3.0.tgz",
+      "https://www.npmjs.com/package/@pulumi/mcp-server/v/0.3.0",
+      "https://www.pulumi.com/docs/iac/using-pulumi/mcp-server/",
+      "https://www.vulncheck.com/advisories/pulumi-mcp-server-0.3.0-unauthenticated-remote-code-execution-via-http-transport"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": true,
+    "epss": 1.7,
+    "epss_percentile": 79.2,
+    "score_breakdown": {
+      "base_cvss": 49.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: rce",
+          "points": 30
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [
+      "pre_auth",
+      "rce",
+      "weaponized"
+    ],
+    "intel_score": 139.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "rce+30",
+      "Pre-Auth Remote Execution (+25)",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
     "cve_id": "CVE-2018-8544",
     "published": "2018-11-14T01:29:00.927",
     "last_modified": "2026-12-29T19:19:08.963",
@@ -4641,60 +4696,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-161331",
-    "published": "2026-12-29T02:25:28.837",
-    "last_modified": "2026-12-29T13:18:10.067",
-    "cvss_v3": 8.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "Slidev through 53.5.2 contains a cross-site request forgery vulnerability that allows remote attackers to overwrite slide files by submitting POST requests to /__slidev/slides/<n>.json without Origin or Content-Type checks. Attackers can lure dev server users to a malicious page that submits a text/plain form setting src frontmatter to overwrite files like uno.config.ts, gaining code execution on CLI restart.",
-    "references": [
-      "https://github.com/slidevjs/slidev/blob/v53.5.2/packages/slidev/node/vite/loaders.ts#L148-L182",
-      "https://github.com/slidevjs/slidev/blob/v53.5.2/plans/018-server-side-remote-auth.md#L26-L38",
-      "https://github.com/slidevjs/slidev/pull/3031",
-      "https://www.vulncheck.com/advisories/slidev-through-53.5.2-cross-site-request-forgery-via-slide-save-api",
-      "https://github.com/slidevjs/slidev/blob/v53.5.2/plans/018-server-side-remote-auth.md#L26-L38"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": true,
-    "weaponized": true,
-    "epss": 0.6,
-    "epss_percentile": 49.3,
-    "score_breakdown": {
-      "base_cvss": 44.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: rce",
-          "points": 30
-        },
-        {
-          "signal": "Pre-Auth Remote Execution",
-          "points": 25
-        },
-        {
-          "signal": "Verified Weaponized Exploit",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [
-      "pre_auth",
-      "rce",
-      "weaponized"
-    ],
-    "intel_score": 134.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "rce+30",
-      "Pre-Auth Remote Execution (+25)",
-      "Weaponized Exploit / Public PoC verified (+25)"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-161356",
     "published": "2026-12-29T02:25:34.437",
     "last_modified": "2026-12-30T19:18:23.677",
@@ -5274,59 +5275,6 @@
     ]
   },
   {
-    "cve_id": "CVE-2026-161564",
-    "published": "2026-12-29T12:19:28.783",
-    "last_modified": "2026-12-29T13:18:12.957",
-    "cvss_v3": 7.8,
-    "severity": "HIGH",
-    "affected": [],
-    "summary": "SpeechBrain through 1.1.2 contains an unsafe deserialization vulnerability in MiniBatchKMeansSklearn.load() that allows attackers to execute code by supplying malicious k-means checkpoints loaded via joblib.load without class restrictions. Attackers can provide a crafted checkpoint directory used by the LibriSpeech or LJSpeech discrete SSL quantization recipes, executing code when a user recovers from it.",
-    "references": [
-      "https://github.com/speechbrain/speechbrain/blob/v1.1.2/speechbrain/integrations/audio_tokenizers/kmeans.py#L81-L93",
-      "https://github.com/speechbrain/speechbrain/issues/3179",
-      "https://www.vulncheck.com/advisories/speechbrain-through-1.1.2-unsafe-deserialization-via-minibatchkmeanssklearn-checkpoint-loader",
-      "https://github.com/speechbrain/speechbrain/issues/3179"
-    ],
-    "source": "NVD",
-    "cisa_kev": false,
-    "ransomware_campaign": false,
-    "pre_auth": false,
-    "weaponized": true,
-    "epss": 0.4,
-    "epss_percentile": 34.8,
-    "score_breakdown": {
-      "base_cvss": 39.0,
-      "freshness": 10,
-      "components": [
-        {
-          "signal": "Tag: edge_perimeter",
-          "points": 35
-        },
-        {
-          "signal": "Tag: deserialization",
-          "points": 20
-        },
-        {
-          "signal": "Verified Weaponized Exploit",
-          "points": 25
-        }
-      ]
-    },
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "tags": [
-      "deserialization",
-      "edge_perimeter",
-      "weaponized"
-    ],
-    "intel_score": 129.0,
-    "reasons": [
-      "recently modified (last 48h)",
-      "edge_perimeter+35",
-      "deserialization+20",
-      "Weaponized Exploit / Public PoC verified (+25)"
-    ]
-  },
-  {
     "cve_id": "CVE-2026-54367",
     "published": "2026-07-30T13:16:51.770",
     "last_modified": "2026-12-30T03:25:03.420",
@@ -5706,6 +5654,58 @@
       "https://supportannouncement.us.dlink.com/security/publication.aspx?name=SAP10512",
       "https://www.dlink.com/middle-east/en/products/dwr-m961-4g-ac1200-lte-router",
       "https://www.vulncheck.com/advisories/d-link-dwr-m961-command-injection-via-boafrm-formltefotaupgradequectel"
+    ],
+    "source": "NVD",
+    "cisa_kev": false,
+    "ransomware_campaign": false,
+    "pre_auth": true,
+    "weaponized": true,
+    "epss": 2.1,
+    "epss_percentile": 82.7,
+    "score_breakdown": {
+      "base_cvss": 49.0,
+      "freshness": 10,
+      "components": [
+        {
+          "signal": "Tag: command_injection",
+          "points": 18
+        },
+        {
+          "signal": "Pre-Auth Remote Execution",
+          "points": 25
+        },
+        {
+          "signal": "Verified Weaponized Exploit",
+          "points": 25
+        }
+      ]
+    },
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "tags": [
+      "command_injection",
+      "pre_auth",
+      "weaponized"
+    ],
+    "intel_score": 127.0,
+    "reasons": [
+      "recently modified (last 48h)",
+      "command_injection+18",
+      "Pre-Auth Remote Execution (+25)",
+      "Weaponized Exploit / Public PoC verified (+25)"
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-71945",
+    "published": "2026-08-08T17:16:47.710",
+    "last_modified": "2026-12-30T03:29:34.287",
+    "cvss_v3": 9.8,
+    "severity": "CRITICAL",
+    "affected": [],
+    "summary": "D-Link DWR-M961 devices with hardware version C1 and firmware version before 1.1.5_C1_202607071108 contain a command injection vulnerability in the /boafrm/formLtefotaUpgradeFibocom interface. A remote attacker can inject arbitrary malicious commands into the fota_url field, resulting in command execution with root privileges.",
+    "references": [
+      "https://supportannouncement.us.dlink.com/security/publication.aspx?name=SAP10512",
+      "https://www.dlink.com/middle-east/en/products/dwr-m961-4g-ac1200-lte-router",
+      "https://www.vulncheck.com/advisories/d-link-dwr-m961-command-injection-via-boafrm-formltefotaupgradefibocom"
     ],
     "source": "NVD",
     "cisa_kev": false,
